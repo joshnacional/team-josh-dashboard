@@ -3273,6 +3273,121 @@ img.yor-fabimg.yor-float{animation:yorFloat 3.4s ease-in-out infinite}
   .yor-particles{display:none}
 }
 
+
+/* ===================== UHM — CS Activity Tracker Issue Reporting (v165.7) ===================== */
+.csat-report-btn{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:700;color:#5D36FF;background:#fff;border:1.4px solid #5D36FF;border-radius:7px;padding:5px 11px;cursor:pointer;box-shadow:0 0 7px rgba(93,54,255,.18);transition:background .15s,box-shadow .15s}
+.csat-report-btn:hover{background:#F2EEFF;box-shadow:0 0 11px rgba(93,54,255,.3)}
+.csat-report-btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html[data-theme="dark"] .csat-report-btn{background:#fff}
+
+/* overlay + right drawer */
+.csat-ov{position:fixed;inset:0;z-index:1400;background:rgba(24,14,52,.4);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.csat-ov.open{opacity:1;visibility:visible}
+.csat-drawer{position:fixed;top:0;right:0;height:100%;width:536px;max-width:94vw;z-index:1401;background:#fff;box-shadow:-14px 0 40px rgba(29,19,64,.28);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1)}
+.csat-ov.open .csat-drawer{transform:translateX(0)}
+.csat-dh{position:relative;padding:18px 20px 14px;background:linear-gradient(160deg,#FBF9FF,#F1ECFF);border-bottom:1px solid #E6DEFF}
+.csat-dh:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#6B2FD6,#8A4BEF)}
+.csat-dh h3{margin:0;font-size:18px;font-weight:800;color:#2E1F6B;font-family:Georgia,serif}
+.csat-dh p{margin:4px 0 0;font-size:11px;color:#6B5CA5;line-height:1.45;max-width:440px}
+.csat-x{position:absolute;top:14px;right:16px;width:30px;height:30px;border:none;border-radius:50%;background:#EDE6FF;color:#6B2FD6;font-size:18px;line-height:1;cursor:pointer}
+.csat-x:hover{background:#DDD2F7}
+.csat-body{flex:1;overflow:auto;padding:16px 20px 20px}
+.csat-sec{margin-bottom:18px}
+.csat-sec-h{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.csat-sec-n{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#6B2FD6,#8A4BEF);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.csat-sec-t{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#4327B8}
+.csat-sec-c{margin-left:auto;font-size:9px;font-weight:700;color:#8A6FD0}
+.csat-fld{margin-bottom:11px}
+.csat-fld label{display:block;font-size:10.5px;font-weight:800;color:#2E1F6B;margin:0 0 4px}
+.csat-fld .hint{font-size:8.5px;color:#9B8FC0;margin-top:3px}
+.csat-input,.csat-select,.csat-area{width:100%;font:inherit;font-size:12px;color:#2E1F6B;background:#fff;border:1px solid #D9CFF7;border-radius:8px;padding:8px 10px;box-sizing:border-box}
+.csat-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B2FD6' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.csat-input:focus,.csat-select:focus,.csat-area:focus{outline:none;border-color:#6B2FD6;box-shadow:0 0 0 3px rgba(107,47,214,.14)}
+.csat-area{min-height:58px;resize:vertical;line-height:1.45}
+.csat-row{display:flex;gap:10px}
+.csat-row>div{flex:1}
+.csat-time{display:flex;gap:5px}
+.csat-time select{flex:1}
+.csat-chk{display:flex;align-items:center;gap:7px;font-size:10.5px;color:#4A3B72;margin-top:6px;cursor:pointer}
+.csat-chk input{width:15px;height:15px;accent-color:#6B2FD6}
+.csat-entry{border:1px solid #E6DEFF;border-radius:11px;padding:12px;margin-bottom:11px;background:#FBF9FF}
+.csat-entry-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.csat-entry-tag{font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#6B2FD6;background:#EDE6FF;border-radius:20px;padding:3px 10px}
+.csat-entry-rm{margin-left:auto;font-size:10px;font-weight:800;color:#C0366B;background:none;border:none;cursor:pointer}
+.csat-entry-rm:disabled{color:#C9BEDA;cursor:not-allowed}
+.csat-dep[hidden]{display:none}
+.csat-na{display:inline-flex;align-items:center;gap:5px;font-size:9px;color:#6B5CA5;margin-top:4px;cursor:pointer}
+.csat-add{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#5D36FF;background:#fff;border:1.4px solid #C9BEF2;border-radius:9px;padding:8px 14px;cursor:pointer}
+.csat-add:hover{background:#F2EEFF}
+.csat-add-note{font-size:9px;color:#9B8FC0;margin-left:8px}
+.csat-after{margin-top:14px;background:#F7F3FF;border:1px solid #EDE6FF;border-radius:10px;padding:10px 12px}
+.csat-after .k{font-size:8.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#8A6FD0}
+.csat-after .v{font-size:10.5px;color:#4A3B72;margin-top:3px;line-height:1.4}
+.csat-foot{border-top:1px solid #E6DEFF;background:#F7F3FF;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.csat-foot .spacer{flex:1}
+.csat-btn{font:inherit;font-size:12px;font-weight:800;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid #D9CFF7;background:#fff;color:#4327B8}
+.csat-btn:hover{background:#F2EEFF}
+.csat-btn-primary{border:none;background:linear-gradient(135deg,#6B2FD6,#8A4BEF);color:#fff;box-shadow:0 4px 14px rgba(107,47,214,.3)}
+.csat-btn-primary:hover{filter:brightness(1.07)}
+.csat-btn-primary:disabled{filter:grayscale(.4) opacity(.7);cursor:not-allowed}
+.csat-btn-ghost{border:1.4px solid #C9BEF2;color:#5D36FF;background:#fff}
+.csat-err{color:#C0366B;font-size:10.5px;font-weight:700;margin-top:8px;display:none}
+.csat-err.show{display:block}
+
+/* reports dialog */
+.csat-dlg-ov{position:fixed;inset:0;z-index:1500;background:rgba(18,22,26,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:3vh 2vw}
+.csat-dlg-ov.open{display:flex}
+.csat-dlg{position:relative;width:88vw;max-width:1240px;height:84vh;background:#fff;border-radius:16px;box-shadow:0 24px 70px rgba(16,20,30,.4);display:flex;flex-direction:column;overflow:hidden}
+.csat-dlg:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,#17A589,#2EC5A6)}
+.csat-dlg-h{padding:18px 22px 12px;border-bottom:1px solid #ECE5FF}
+.csat-dlg-h .row1{display:flex;align-items:flex-start;gap:12px}
+.csat-dlg-h h3{margin:0;font-size:20px;font-weight:800;color:#2E1F6B;font-family:Georgia,serif}
+.csat-dlg-h p{margin:3px 0 0;font-size:11px;color:#6B5CA5}
+.csat-tlbadge{margin-left:auto;font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#6B2FD6;background:#EEE9FF;border:1px solid #DDD2F7;border-radius:20px;padding:5px 12px;white-space:nowrap}
+.csat-dlg-x{position:absolute;top:12px;right:14px;width:30px;height:30px;border:none;border-radius:50%;background:#EDE6FF;color:#6B2FD6;font-size:18px;cursor:pointer;z-index:2}
+.csat-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}
+.csat-filters .fg{display:flex;flex-direction:column;gap:3px}
+.csat-filters .fg.grow{flex:1;min-width:200px}
+.csat-filters label{font-size:8.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#8A6FD0}
+.csat-filters input,.csat-filters select{font:inherit;font-size:11.5px;color:#2E1F6B;background:#fff;border:1px solid #D9CFF7;border-radius:8px;padding:7px 9px}
+.csat-reset{border:none;background:linear-gradient(135deg,#6B2FD6,#8A4BEF);color:#fff;font-weight:800;font-size:11px;border-radius:8px;padding:8px 16px;cursor:pointer}
+.csat-dlg-b{flex:1;overflow:auto;padding:14px 22px 22px}
+.csat-recent{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px}
+.csat-recent .t{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#4327B8}
+.csat-recent .n{font-size:10px;color:#8A6FD0}
+.csat-rep{border:1px solid #E6DEFF;border-radius:13px;margin-bottom:14px;overflow:hidden}
+.csat-rep-h{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:#FBF9FF}
+.csat-rep-h .meta .nm{font-size:14px;font-weight:800;color:#2E1F6B}
+.csat-rep-h .meta .sub{font-size:10.5px;color:#6B5CA5;margin-top:3px}
+.csat-badge{margin-left:auto;font-size:9px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;border-radius:20px;padding:6px 13px;white-space:nowrap}
+.csat-badge.pending{background:#FCEFC7;color:#8A6410;border:1px solid #F0DDAE}
+.csat-badge.partial{background:#FCEFC7;color:#8A6410;border:1px solid #F0DDAE}
+.csat-badge.reported{background:#D7F2E1;color:#1F7A44;border:1px solid #AEDDC0}
+.csat-entries{padding:4px 12px 12px}
+.csat-ent{display:flex;align-items:flex-start;gap:12px;background:#F7F4FF;border:1px solid #ECE5FF;border-radius:10px;padding:11px 13px;margin-top:8px}
+.csat-ent .num{width:30px;height:30px;flex:none;border-radius:8px;background:#EDE6FF;color:#6B2FD6;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.csat-ent .ec{flex:1;min-width:0}
+.csat-ent .act{font-size:12.5px;font-weight:800;color:#2E1F6B}
+.csat-ent .dep{font-size:10.5px;color:#6B5CA5;margin-top:1px}
+.csat-ent .det{font-size:10.5px;color:#4A3B72;margin-top:5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.csat-ent .ecode{font-size:10px;color:#6B5CA5;margin-top:4px}
+.csat-ent .ecode b{color:#2E1F6B}
+.csat-ent .side{flex:none;width:188px;text-align:right}
+.csat-ent-status{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;border-radius:20px;padding:4px 11px}
+.csat-ent-status.pending{background:#FCEFC7;color:#8A6410;border:1px solid #F0DDAE}
+.csat-ent-status.reported{background:#D7F2E1;color:#1F7A44;border:1px solid #AEDDC0}
+.csat-ent .stamp{font-size:8.5px;color:#8A6FD0;margin-top:5px}
+.csat-mini{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;border-radius:7px;padding:5px 10px;cursor:pointer;margin:6px 0 0 6px;border:1px solid #C9BEF2;background:#fff;color:#5D36FF}
+.csat-mini:hover{background:#F2EEFF}
+.csat-mini.go{border:none;background:linear-gradient(135deg,#6B2FD6,#8A4BEF);color:#fff}
+.csat-mini.warn{border-color:#F0C9AE;color:#B5660F}
+.csat-rep-f{display:flex;justify-content:flex-end;gap:8px;padding:0 14px 14px}
+.csat-empty{text-align:center;color:#8A6FD0;font-size:12px;padding:40px 10px}
+.csat-toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:1600;background:#17543E;color:#fff;font-size:12.5px;font-weight:700;padding:11px 20px;border-radius:12px;box-shadow:0 12px 34px rgba(16,40,30,.4);opacity:0;transition:opacity .25s;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:86vw}
+.csat-toast.err{background:#7A1F3A}
+.csat-toast.show{opacity:1}
+@media(max-width:620px){.csat-ent{flex-wrap:wrap}.csat-ent .side{width:100%;text-align:left}}
+@media(prefers-reduced-motion:reduce){.csat-drawer{transition:none}.csat-ov{transition:none}}
 </style>
 </head>
 <body>
@@ -3648,6 +3763,7 @@ img.yor-fabimg.yor-float{animation:yorFloat 3.4s ease-in-out infinite}
         <span class="uhm-badge uhm-badge-manual">Manually uploaded</span>
         <span class="uhm-badge" id="uhm-updated-badge">Last updated: &mdash;</span>
         <div class="uhm-actions">
+          <button class="csat-report-btn" id="csat-report-btn" onclick="csatOpenDrawer()" data-tip="Report an error or discrepancy in your CS Activity Tracker"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Report CS Tracker Issue</button>
           <a class="cse-btn tj-cta-beat" href="https://app.powerbi.com/groups/me/reports/58a96fe4-2bc6-47c4-a168-8e52c7e34a8f/7e2ecad2e4f966750dc3?experience=power-bi&amp;bookmarkGuid=ed9fd39520a44b7c645f" target="_blank" rel="noopener noreferrer" data-tip="Open the Reporting Team&#39;s Utilization Dashboard (opens in a new tab)">
             <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Open Utilization Dashboard
@@ -4460,7 +4576,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.6';
+const DASHBOARD_BUILD_VERSION = 'V165.7';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -16234,6 +16350,308 @@ for(var _yk in _yorAPI){ try{ window[_yk]=_yorAPI[_yk]; }catch(e){} }
 
 })();
 
+</script>
+<div id="csat-root"></div>
+<script>
+/* ===================== UHM — CS Activity Tracker Issue Reporting =====================
+   Self-contained module. Shared storage: team-josh-cs-activity-issues.json in the
+   existing "Team Josh Dashboard Data" folder via the established delegated Graph
+   pattern (mirrors Peer Appreciation). Status changes + copy are Josh-only in the UI
+   (visual role control only; the shared JSON is technically editable by members with
+   file-level Edit access). */
+(function(){
+'use strict';
+var CSAT_FILE='team-josh-cs-activity-issues.json';
+var CSAT_ACTS=['CS Consult','CS Exception','Call Conversation','Call Preparation / MOM','Calibration Session','Case Review / External Email','Collaboration Hours','Email Management','Expedite/Processing Reports','Huddles / Team Meetings','Internal Review / Email','On Break','Online Available','OT - Expedite/Processing Reports','Performance Coaching','Touchbase - Monthly','Training','WorkZone Update','Other'];
+var CSAT_COND={
+ 'Case Review / External Email':{label:'Sub-Activity',opts:['Audit Accuracy Issue','SLA/Processing Time Issue','Audit Profile Change/Review/Questions','Client Expedite Request','General Inquiry - Non CS/Audit Related','System issue','Other']},
+ 'Call Conversation':{label:'Sub-Activity',opts:['Monthly Touchbase','CEAP','CPAP','iCare','Synergy','Focus Client','Client Call - External/Outbound/Inbound Call','Client Call - Internal/Outbound Call','Other (specify in comment)']},
+ 'Call Preparation / MOM':{label:'Sub-Activity',opts:['Client - Call Prep','Minutes of the Meeting','Internal - Call Prep']},
+ 'Collaboration Hours':{label:'Department',opts:['Audit Support','Client Services Specialists','CS Consultants','Client Success Partners','Expense Support','Implementation','Invoice Support','Onboarding Team','Audit Operations','QTP Team','R&D','Service Administration','Sr. Leadership Team','Training Team','User Support Desk','Other']},
+ 'Internal Review / Email':{label:'Sub-Activity',opts:['Audit Operations','Audit Support','Client Services Specialists','CS Consultants','Client Success Partners','Expense Support','Implementation','Invoice Support','Onboarding Team','QTP Team','R&D','Service Administration','Sr. Leadership Team/OM/','Training Team','User Support Desk','Other']}
+};
+var ST_PENDING='Pending', ST_REPORTED='Reported to Reporting Team';
+var _csatDrive=null,_csatItem=null,_csatStore=null,_csatBusy=false,_csatCid=0,_csatBuilt=false,_csatLastSig='';
+
+/* ---------- storage (mirrors Peer Appreciation) ---------- */
+async function csatResolve(token){
+  if(_csatDrive&&_csatItem) return;
+  try{ if(typeof excelDriveId!=='undefined'&&excelDriveId&&excelItemId){ if(!lpDataFolderId) await lpResolveDataFolder(token);
+      var meta=await graphGet('/drives/'+excelDriveId+'/items/'+lpDataFolderId+':/'+CSAT_FILE+'?$select=id,parentReference',token);
+      if(meta&&meta.id){ _csatItem=meta.id; _csatDrive=(meta.parentReference&&meta.parentReference.driveId)||excelDriveId; return; } }
+  }catch(eA){}
+  try{ var sw=await graphGet('/me/drive/sharedWithMe',token); var items=(sw&&sw.value)||[];
+    for(var i=0;i<items.length;i++){ var it=items[i]; if(it&&it.remoteItem&&it.name&&it.name.toLowerCase()===CSAT_FILE.toLowerCase()){ var ri=it.remoteItem; _csatItem=ri.id; _csatDrive=(ri.parentReference&&ri.parentReference.driveId)||null; if(_csatDrive&&_csatItem) return; } }
+  }catch(eB){}
+  throw new Error('Could not locate '+CSAT_FILE+' in "Team Josh Dashboard Data". Ask Josh to create the file and share it (Can edit) with you.');
+}
+async function csatRead(token){
+  await csatResolve(token);
+  var r=await fetch('https://graph.microsoft.com/v1.0/drives/'+_csatDrive+'/items/'+_csatItem+'/content',{headers:{'Authorization':'Bearer '+token}});
+  if(!r.ok) throw new Error('read HTTP '+r.status);
+  var t=await r.text(),d; try{ d=JSON.parse(t||'{}'); }catch(e){ d={}; }
+  if(!d||typeof d!=='object') d={}; if(!d.schema) d.schema=1; if(!Array.isArray(d.reports)) d.reports=[];
+  return d;
+}
+async function csatWrite(token,store){
+  await csatResolve(token);
+  var r=await fetch('https://graph.microsoft.com/v1.0/drives/'+_csatDrive+'/items/'+_csatItem+'/content',{method:'PUT',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(store,null,2)});
+  if(!r.ok) throw new Error('write HTTP '+r.status);
+}
+
+/* ---------- helpers ---------- */
+function csatUid(p){ return p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function csatEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function csatIsJosh(){ try{ return _isJoshUser(); }catch(e){ return false; } }
+function csatAuthed(){ try{ return TK.hasAny(); }catch(e){ return false; } }
+function csatFmtDate(iso){ if(!iso) return ''; var p=String(iso).split('-'); if(p.length!==3) return iso; var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; var mi=parseInt(p[1],10)-1; return (M[mi]||p[1])+' '+parseInt(p[2],10)+', '+p[0]; }
+function csatFmtStamp(iso){ if(!iso) return ''; try{ var d=new Date(iso); return new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(d); }catch(e){ return iso; } }
+function csatToast(msg,isErr){ var t=document.getElementById('csat-toast'); if(!t){ t=document.createElement('div'); t.id='csat-toast'; t.className='csat-toast'; document.body.appendChild(t); } t.className='csat-toast'+(isErr?' err':''); t.textContent=msg; void t.offsetWidth; t.classList.add('show'); if(t._to) clearTimeout(t._to); t._to=setTimeout(function(){ t.classList.remove('show'); },2600); }
+
+/* ---------- DOM build ---------- */
+function csatBuild(){
+  if(_csatBuilt) return; var root=document.getElementById('csat-root'); if(!root) return; _csatBuilt=true;
+  var pseudoOpts=(typeof QUAL_PSEUDOS!=='undefined'?QUAL_PSEUDOS:[]).map(function(x){ return '<option value="'+csatEsc(x)+'"></option>'; }).join('');
+  var timeHours=''; for(var hH=1;hH<=12;hH++){ timeHours+='<option value="'+hH+'">'+hH+'</option>'; }
+  var timeMins=''; for(var mM=0;mM<60;mM+=5){ var mm=('0'+mM).slice(-2); timeMins+='<option value="'+mm+'">'+mm+'</option>'; }
+  function timeSel(id){ return '<div class="csat-time"><select class="csat-select" id="'+id+'-h"><option value="">hh</option>'+timeHours+'</select><select class="csat-select" id="'+id+'-m"><option value="">mm</option>'+timeMins+'</select><select class="csat-select" id="'+id+'-ap"><option value="">AM/PM</option><option value="AM">AM</option><option value="PM">PM</option></select></div>'; }
+  var html=''
+   +'<div class="csat-ov" id="csat-ov" onclick="csatOverlayClick(event)"><div class="csat-drawer" role="dialog" aria-modal="true" aria-labelledby="csat-title" onclick="event.stopPropagation()">'
+     +'<div class="csat-dh"><button class="csat-x" onclick="csatCloseDrawer()" aria-label="Close" title="Close">\u00d7</button>'
+       +'<h3 id="csat-title">Report CS Activity Tracker Issue</h3><p>Report any errors or discrepancies encountered in your CS Activity Tracker.</p></div>'
+     +'<div class="csat-body">'
+       +'<div class="csat-sec"><div class="csat-sec-h"><span class="csat-sec-n">1</span><span class="csat-sec-t">Shift Details</span></div>'
+         +'<div class="csat-fld"><label>Pseudocode</label><input class="csat-input" id="csat-pseudo" list="csat-pseudo-list" placeholder="Search and select your pseudocode" autocomplete="off"><datalist id="csat-pseudo-list">'+pseudoOpts+'</datalist><div class="hint">Choose the pseudocode assigned to the shift being reported.</div></div>'
+         +'<div class="csat-row"><div class="csat-fld"><label>Shift Date</label><input class="csat-input" type="date" id="csat-date"></div></div>'
+         +'<div class="csat-row"><div class="csat-fld"><label>Start Time</label>'+timeSel('csat-start')+'</div><div class="csat-fld"><label>End Time</label>'+timeSel('csat-end')+'</div></div>'
+         +'<label class="csat-chk"><input type="checkbox" id="csat-overnight"> End time falls on the following day (overnight shift)</label>'
+       +'</div>'
+       +'<div class="csat-sec"><div class="csat-sec-h"><span class="csat-sec-n">2</span><span class="csat-sec-t">Tracker Issue Entries</span><span class="csat-sec-c" id="csat-count">1 entry</span></div>'
+         +'<div id="csat-entries"></div>'
+         +'<button class="csat-add" onclick="csatAddEntry()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add Another Issue</button><span class="csat-add-note">Multiple issues can be grouped under one shift report.</span>'
+       +'</div>'
+       +'<div class="csat-after"><div class="k">After submission</div><div class="v">Team-visible status starts as <strong>Pending</strong>. Josh can copy each entry for the Reporting Ticket and mark it as <strong>Reported to Reporting Team</strong>.</div></div>'
+       +'<div class="csat-err" id="csat-err"></div>'
+     +'</div>'
+     +'<div class="csat-foot"><button class="csat-btn csat-btn-ghost" onclick="csatOpenReports()">View Team Issue Reports</button><span class="spacer"></span>'
+       +'<button class="csat-btn" onclick="csatCloseDrawer()">Cancel</button>'
+       +'<button class="csat-btn csat-btn-primary" id="csat-submit" onclick="csatSubmit()">Submit Issue Report</button></div>'
+   +'</div></div>'
+   /* reports dialog */
+   +'<div class="csat-dlg-ov" id="csat-dlg-ov" onclick="csatDlgOverlayClick(event)"><div class="csat-dlg" role="dialog" aria-modal="true" onclick="event.stopPropagation()">'
+     +'<button class="csat-dlg-x" onclick="csatCloseReports()" aria-label="Close" title="Close">\u00d7</button>'
+     +'<div class="csat-dlg-h"><div class="row1"><div><h3>CS Activity Tracker Issue Reports</h3><p>View tracker issues reported by Team Josh members and check their reporting status.</p></div><span class="csat-tlbadge" id="csat-tlbadge" style="display:none">Josh / TL View</span></div>'
+       +'<div class="csat-filters">'
+         +'<div class="fg grow"><label>Search</label><input id="csat-f-q" oninput="csatRenderReports()" placeholder="Search CSS member, pseudocode, entity code\u2026"></div>'
+         +'<div class="fg"><label>Reporting Status</label><select id="csat-f-status" onchange="csatRenderReports()"><option value="">All statuses</option><option value="pending">Pending</option><option value="reported">Reported to Reporting Team</option></select></div>'
+         +'<div class="fg"><label>Activity</label><select id="csat-f-act" onchange="csatRenderReports()"><option value="">All tracker items</option>'+CSAT_ACTS.map(function(a){return '<option value="'+csatEsc(a)+'">'+csatEsc(a)+'</option>';}).join('')+'</select></div>'
+         +'<div class="fg"><label>Shift Date</label><input type="date" id="csat-f-date" onchange="csatRenderReports()"></div>'
+         +'<button class="csat-reset" onclick="csatResetFilters()">Reset filters</button>'
+       +'</div></div>'
+     +'<div class="csat-dlg-b"><div class="csat-recent"><span class="t">Recent Reports</span><span class="n">Newest first</span></div><div id="csat-reports"></div></div>'
+   +'</div></div>';
+  root.innerHTML=html;
+}
+
+/* ---------- entry cards ---------- */
+function csatEntryHtml(cid){
+  var acts=CSAT_ACTS.map(function(a){return '<option value="'+csatEsc(a)+'">'+csatEsc(a)+'</option>';}).join('');
+  return '<div class="csat-entry" data-cid="'+cid+'">'
+    +'<div class="csat-entry-h"><span class="csat-entry-tag">Entry '+cid+'</span><button class="csat-entry-rm" onclick="csatRemoveEntry('+cid+')">Remove</button></div>'
+    +'<div class="csat-fld"><label>Activity</label><select class="csat-select" id="csat-act-'+cid+'" onchange="csatActChange('+cid+')"><option value="">Select activity</option>'+acts+'</select></div>'
+    +'<div class="csat-dep" id="csat-dep-'+cid+'" hidden></div>'
+    +'<div class="csat-row"><div class="csat-fld"><label>Entity Code</label><input class="csat-input" id="csat-ent-'+cid+'" placeholder="Enter entity code" autocomplete="off"><label class="csat-na"><input type="checkbox" id="csat-na-'+cid+'" onchange="csatNaToggle('+cid+')"> No entity code (N/A)</label></div>'
+      +'<div class="csat-fld" style="flex:1.4"><label>Issue Details / Error Description</label><textarea class="csat-area" id="csat-det-'+cid+'" placeholder="Describe the tracker error, discrepancy, or what needs correcting\u2026"></textarea></div></div>'
+    +'</div>';
+}
+function csatUpdateCount(){ var n=document.querySelectorAll('#csat-entries .csat-entry').length; var el=document.getElementById('csat-count'); if(el) el.textContent=n+(n===1?' entry':' entries'); var rms=document.querySelectorAll('#csat-entries .csat-entry-rm'); rms.forEach(function(b){ b.disabled=(n<=1); }); }
+window.csatAddEntry=function(){ var c=document.getElementById('csat-entries'); if(!c) return; _csatCid++; c.insertAdjacentHTML('beforeend',csatEntryHtml(_csatCid)); csatUpdateCount(); };
+window.csatRemoveEntry=function(cid){ var n=document.querySelectorAll('#csat-entries .csat-entry').length; if(n<=1) return; var card=document.querySelector('#csat-entries .csat-entry[data-cid="'+cid+'"]'); if(card) card.parentNode.removeChild(card); csatUpdateCount(); };
+window.csatActChange=function(cid){ var sel=document.getElementById('csat-act-'+cid), dep=document.getElementById('csat-dep-'+cid); if(!sel||!dep) return; var cfg=CSAT_COND[sel.value];
+  if(cfg){ var opts=cfg.opts.map(function(o){return '<option value="'+csatEsc(o)+'">'+csatEsc(o)+'</option>';}).join(''); dep.innerHTML='<div class="csat-fld"><label>'+cfg.label+'</label><select class="csat-select" id="csat-depsel-'+cid+'" data-label="'+cfg.label+'"><option value="">Select '+cfg.label.toLowerCase()+'</option>'+opts+'</select></div>'; dep.hidden=false; }
+  else { dep.innerHTML=''; dep.hidden=true; } };
+window.csatNaToggle=function(cid){ var chk=document.getElementById('csat-na-'+cid), inp=document.getElementById('csat-ent-'+cid); if(!chk||!inp) return; if(chk.checked){ inp.value='N/A'; inp.disabled=true; } else { inp.value=''; inp.disabled=false; inp.focus(); } };
+
+/* ---------- open / close drawer ---------- */
+window.csatOpenDrawer=function(){
+  if(!csatAuthed()){ csatToast('Please sign in on the Performance Dashboard tab first.',true); return; }
+  csatBuild(); var ov=document.getElementById('csat-ov'); if(!ov) return;
+  var ents=document.getElementById('csat-entries'); if(ents && !ents.children.length){ _csatCid=0; csatAddEntry(); }
+  ov.classList.add('open'); document.getElementById('csat-err').classList.remove('show');
+  try{ var p=document.getElementById('csat-pseudo'); if(p) setTimeout(function(){ p.focus(); },120); }catch(e){}
+};
+window.csatCloseDrawer=function(){ var ov=document.getElementById('csat-ov'); if(ov) ov.classList.remove('open'); };
+window.csatOverlayClick=function(ev){ if(ev.target&&ev.target.id==='csat-ov') csatCloseDrawer(); };
+
+/* ---------- submit ---------- */
+function csatGetTime(id){ var h=document.getElementById(id+'-h'),m=document.getElementById(id+'-m'),a=document.getElementById(id+'-ap'); if(!h||!m||!a) return ''; if(!h.value||!m.value||!a.value) return ''; return h.value+':'+m.value+' '+a.value; }
+function csatCollect(){
+  var rep={ reportId:csatUid('rep'), memberDisplayName:(TK.name&&TK.name())||'', memberEmail:((TK.email&&TK.email())||'').trim(), pseudocode:(document.getElementById('csat-pseudo').value||'').trim(), shiftDate:document.getElementById('csat-date').value||'', startTime:csatGetTime('csat-start'), endTime:csatGetTime('csat-end'), overnightShift:!!document.getElementById('csat-overnight').checked, createdAt:new Date().toISOString(), entries:[] };
+  var cards=document.querySelectorAll('#csat-entries .csat-entry');
+  cards.forEach(function(card){ var cid=card.getAttribute('data-cid');
+    var act=(document.getElementById('csat-act-'+cid)||{}).value||'';
+    var depSel=document.getElementById('csat-depsel-'+cid); var depVal=depSel?depSel.value:''; var depLabel=depSel?depSel.getAttribute('data-label'):'';
+    var entv=(document.getElementById('csat-ent-'+cid)||{}).value||''; var det=(document.getElementById('csat-det-'+cid)||{}).value||'';
+    rep.entries.push({ entryId:csatUid('ent'), activity:act, subActivity:(depLabel==='Sub-Activity'?depVal:''), department:(depLabel==='Department'?depVal:''), entityCode:entv.trim(), issueDetails:det.trim(), status:ST_PENDING, reportedAt:'', reportedBy:'' });
+  });
+  return rep;
+}
+function csatValidate(rep){
+  if(!rep.pseudocode) return 'Please select your pseudocode.';
+  if(!rep.shiftDate) return 'Please choose the shift date.';
+  if(!rep.startTime) return 'Please select a complete start time (hour, minute, AM/PM).';
+  if(!rep.endTime) return 'Please select a complete end time (hour, minute, AM/PM).';
+  if(!rep.entries.length) return 'Please add at least one issue entry.';
+  for(var i=0;i<rep.entries.length;i++){ var e=rep.entries[i]; var n=i+1;
+    if(!e.activity) return 'Entry '+n+': please choose an Activity.';
+    var cfg=CSAT_COND[e.activity]; if(cfg){ var has=(cfg.label==='Department')?e.department:e.subActivity; if(!has) return 'Entry '+n+': please choose a '+cfg.label+'.'; }
+    if(!e.entityCode) return 'Entry '+n+': enter an Entity Code or tick "No entity code (N/A)".';
+    if(!e.issueDetails) return 'Entry '+n+': Issue Details is required.';
+  }
+  return '';
+}
+function csatShowErr(msg){ var e=document.getElementById('csat-err'); if(e){ e.textContent=msg; e.classList.add('show'); } }
+window.csatSubmit=async function(){
+  if(_csatBusy) return;
+  var rep=csatCollect(); var err=csatValidate(rep);
+  if(err){ csatShowErr(err); return; }
+  var sig=rep.memberEmail+'|'+rep.shiftDate+'|'+rep.startTime+'|'+rep.entries.length;
+  if(sig===_csatLastSig){ csatShowErr('This looks like a duplicate of your last submission.'); return; }
+  document.getElementById('csat-err').classList.remove('show');
+  _csatBusy=true; var btn=document.getElementById('csat-submit'); if(btn){ btn.disabled=true; btn.textContent='Submitting\u2026'; }
+  try{
+    var token=await getToken();
+    var store=await csatRead(token);           /* read latest */
+    store.reports.push(rep);                     /* merge (preserve others) */
+    await csatWrite(token,store);
+    var verify=await csatRead(token);            /* verify persisted */
+    var ok=verify.reports.some(function(r){ return r.reportId===rep.reportId; });
+    if(!ok) throw new Error('not persisted');
+    _csatStore=verify; _csatLastSig=sig;
+    csatToast('Issue report submitted successfully.');
+    _csatCid=0; var ents=document.getElementById('csat-entries'); if(ents){ ents.innerHTML=''; csatAddEntry(); }
+    csatCloseDrawer(); csatOpenReports();        /* refresh team data */
+  }catch(e){ csatShowErr('Could not save: '+(e&&e.message||'unknown error')+'. Please try again.'); csatToast('Submission failed.',true); }
+  finally{ _csatBusy=false; if(btn){ btn.disabled=false; btn.textContent='Submit Issue Report'; } }
+};
+
+/* ---------- reports dialog ---------- */
+window.csatOpenReports=async function(){
+  csatBuild(); var ov=document.getElementById('csat-dlg-ov'); if(!ov) return;
+  var tl=document.getElementById('csat-tlbadge'); if(tl) tl.style.display=csatIsJosh()?'':'none';
+  ov.classList.add('open');
+  var box=document.getElementById('csat-reports'); if(box) box.innerHTML='<div class="csat-empty">Loading team reports\u2026</div>';
+  try{ var token=await getToken(); _csatStore=await csatRead(token); }catch(e){ if(box) box.innerHTML='<div class="csat-empty">Could not load reports. '+csatEsc(e&&e.message||'')+'</div>'; return; }
+  csatRenderReports();
+};
+window.csatCloseReports=function(){ var ov=document.getElementById('csat-dlg-ov'); if(ov) ov.classList.remove('open'); };
+window.csatDlgOverlayClick=function(ev){ if(ev.target&&ev.target.id==='csat-dlg-ov') csatCloseReports(); };
+window.csatResetFilters=function(){ ['csat-f-q','csat-f-status','csat-f-act','csat-f-date'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; }); csatRenderReports(); };
+
+function csatRepOverall(rep){ var n=rep.entries.length, rpt=0; rep.entries.forEach(function(e){ if(e.status===ST_REPORTED) rpt++; }); if(rpt===0) return {cls:'pending',txt:'Pending'}; if(rpt===n) return {cls:'reported',txt:'Reported to Reporting Team'}; return {cls:'partial',txt:'Partially Reported'}; }
+function csatDepText(e){ return e.subActivity||e.department||''; }
+
+window.csatRenderReports=function(){
+  var box=document.getElementById('csat-reports'); if(!box) return; var store=_csatStore||{reports:[]};
+  var q=((document.getElementById('csat-f-q')||{}).value||'').trim().toLowerCase();
+  var fs=(document.getElementById('csat-f-status')||{}).value||'';
+  var fa=(document.getElementById('csat-f-act')||{}).value||'';
+  var fd=(document.getElementById('csat-f-date')||{}).value||'';
+  var reports=store.reports.slice().sort(function(a,b){ return (b.createdAt||'').localeCompare(a.createdAt||''); });
+  var josh=csatIsJosh();
+  var out='';
+  reports.forEach(function(rep){
+    if(fd && rep.shiftDate!==fd) return;
+    var ents=rep.entries.filter(function(e){
+      if(fa && e.activity!==fa) return false;
+      if(fs==='pending' && e.status===ST_REPORTED) return false;
+      if(fs==='reported' && e.status!==ST_REPORTED) return false;
+      return true;
+    });
+    if(!ents.length && (fa||fs)) return;
+    if(q){ var hay=(rep.memberDisplayName+' '+rep.pseudocode+' '+rep.entries.map(function(e){return e.entityCode+' '+e.activity+' '+csatDepText(e)+' '+e.issueDetails;}).join(' ')).toLowerCase(); if(hay.indexOf(q)<0) return; }
+    var show=ents.length?ents:rep.entries;
+    var ov=csatRepOverall(rep);
+    var shift=csatEsc(rep.startTime)+' \u2013 '+csatEsc(rep.endTime)+(rep.overnightShift?' (+1 day)':'');
+    out+='<div class="csat-rep"><div class="csat-rep-h"><div class="meta"><div class="nm">'+csatEsc(rep.memberDisplayName||'(unknown)')+'</div>'
+      +'<div class="sub">Pseudocode: '+csatEsc(rep.pseudocode)+' \u2022 Shift date: '+csatEsc(csatFmtDate(rep.shiftDate))+' \u2022 Shift: '+shift+' \u2022 '+rep.entries.length+(rep.entries.length===1?' issue entry':' issue entries')+'</div></div>'
+      +'<span class="csat-badge '+ov.cls+'">'+ov.txt+'</span></div><div class="csat-entries">';
+    show.forEach(function(e){
+      var idx=rep.entries.indexOf(e)+1;
+      var scls=(e.status===ST_REPORTED)?'reported':'pending';
+      var stxt=(e.status===ST_REPORTED)?'Reported':'Pending';
+      var dep=csatDepText(e);
+      out+='<div class="csat-ent"><span class="num">#'+idx+'</span><div class="ec">'
+        +'<div class="act">'+csatEsc(e.activity)+'</div>'+(dep?'<div class="dep">'+csatEsc(dep)+'</div>':'')
+        +'<div class="ecode">Entity Code: <b>'+csatEsc(e.entityCode||'N/A')+'</b></div>'
+        +'<div class="det">'+csatEsc(e.issueDetails)+'</div></div>'
+        +'<div class="side"><span class="csat-ent-status '+scls+'">'+stxt+'</span>'
+        +(e.status===ST_REPORTED&&e.reportedBy?'<div class="stamp">Reported by '+csatEsc(e.reportedBy)+(e.reportedAt?(' \u2022 '+csatEsc(csatFmtStamp(e.reportedAt))):'')+'</div>':'');
+      if(josh){
+        if(e.status===ST_REPORTED) out+='<div><button class="csat-mini warn" onclick="csatSetStatus(\''+rep.reportId+'\',\''+e.entryId+'\',false)">Revert to Pending</button></div>';
+        else out+='<div><button class="csat-mini go" onclick="csatSetStatus(\''+rep.reportId+'\',\''+e.entryId+'\',true)">Mark as Reported</button></div>';
+        out+='<div><button class="csat-mini" onclick="csatCopyEntry(\''+rep.reportId+'\',\''+e.entryId+'\')">Copy This Entry</button></div>';
+      }
+      out+='</div></div>';
+    });
+    out+='</div>';
+    if(josh) out+='<div class="csat-rep-f"><button class="csat-mini" onclick="csatCopyReport(\''+rep.reportId+'\')">Copy This CSS Shift Report</button></div>';
+    out+='</div>';
+  });
+  box.innerHTML=out||'<div class="csat-empty">No reports match your filters yet.</div>';
+};
+
+/* ---------- Josh-only status update (read latest / merge / write) ---------- */
+window.csatSetStatus=async function(reportId,entryId,reported){
+  if(!csatIsJosh()){ csatToast('Only Josh can update reporting status.',true); return; }
+  if(!reported){ if(!window.confirm('Revert this issue back to Pending? This will clear its reported timestamp.')) return; }
+  try{
+    var token=await getToken(); var store=await csatRead(token);
+    var rep=store.reports.filter(function(r){return r.reportId===reportId;})[0]; if(!rep) throw new Error('report not found');
+    var e=rep.entries.filter(function(x){return x.entryId===entryId;})[0]; if(!e) throw new Error('entry not found');
+    if(reported){ e.status=ST_REPORTED; e.reportedAt=new Date().toISOString(); e.reportedBy=(TK.name&&TK.name())||((TK.email&&TK.email())||'Josh'); }
+    else { e.status=ST_PENDING; e.reportedAt=''; e.reportedBy=''; }
+    await csatWrite(token,store); _csatStore=store; csatRenderReports();
+    csatToast(reported?'Marked as Reported to Reporting Team.':'Reverted to Pending.');
+  }catch(e2){ csatToast('Status update failed: '+(e2&&e2.message||''),true); }
+};
+
+/* ---------- Josh-only copy to Reporting Ticket ---------- */
+function csatEntryBlock(e,num){
+  var L=[]; L.push('========================================'); L.push('ISSUE ENTRY #'+num); L.push('========================================'); L.push('');
+  if(e.activity) L.push('Activity: '+e.activity);
+  if(e.subActivity) L.push('Sub-Activity: '+e.subActivity);
+  if(e.department) L.push('Department: '+e.department);
+  if(e.entityCode) L.push('Entity Code: '+e.entityCode);
+  L.push(''); L.push('Issue Details:'); L.push(e.issueDetails||'');
+  return L.join('\n');
+}
+function csatReportText(rep,entriesSubset){
+  var H=[]; H.push('CS ACTIVITY TRACKER ISSUE REPORT'); H.push('');
+  if(rep.memberDisplayName) H.push('CSS Member: '+rep.memberDisplayName);
+  if(rep.pseudocode) H.push('Pseudocode: '+rep.pseudocode);
+  if(rep.shiftDate) H.push('Shift Date: '+csatFmtDate(rep.shiftDate));
+  if(rep.startTime) H.push('Start Time: '+rep.startTime);
+  if(rep.endTime) H.push('End Time: '+rep.endTime+(rep.overnightShift?' (+1 day)':''));
+  H.push('');
+  var ents=entriesSubset||rep.entries;
+  var blocks=ents.map(function(e,i){ return csatEntryBlock(e,i+1); });
+  return H.join('\n')+'\n'+blocks.join('\n\n')+'\n';
+}
+function csatDoCopy(text){
+  function done(){ csatToast('Copied to clipboard successfully.'); }
+  function fail(){ csatToast('Could not copy to clipboard. Please copy manually.',true); }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){ csatFallbackCopy(text,done,fail); }); }
+    else csatFallbackCopy(text,done,fail);
+  }catch(e){ csatFallbackCopy(text,done,fail); }
+}
+function csatFallbackCopy(text,done,fail){ try{ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.focus(); ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta); ok?done():fail(); }catch(e){ fail(); } }
+function csatFindRep(id){ var s=_csatStore||{reports:[]}; return s.reports.filter(function(r){return r.reportId===id;})[0]; }
+window.csatCopyEntry=function(reportId,entryId){ if(!csatIsJosh()) return; var rep=csatFindRep(reportId); if(!rep) return; var e=rep.entries.filter(function(x){return x.entryId===entryId;})[0]; if(!e) return; csatDoCopy(csatReportText(rep,[e])); };
+window.csatCopyReport=function(reportId){ if(!csatIsJosh()) return; var rep=csatFindRep(reportId); if(!rep) return; csatDoCopy(csatReportText(rep,rep.entries)); };
+
+})();
 </script>
 </body>
 </html>
