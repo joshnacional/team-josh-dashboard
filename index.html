@@ -3265,7 +3265,7 @@ img.yor-fabimg.yor-float{animation:yorFloat 3.4s ease-in-out infinite}
 @keyframes yorSpot{0%{box-shadow:0 0 0 0 rgba(107,47,214,0),0 0 0 0 rgba(255,196,0,0)}18%{box-shadow:0 0 0 4px rgba(107,47,214,.55),0 0 26px 6px rgba(255,196,0,.5)}70%{box-shadow:0 0 0 4px rgba(107,47,214,.45),0 0 22px 5px rgba(255,196,0,.4)}100%{box-shadow:0 0 0 0 rgba(107,47,214,0),0 0 0 0 rgba(255,196,0,0)}}
 
 @media(prefers-reduced-motion:reduce){
-  .yor-float,.yor-eye,.yor-particles i,.yor-fab .yor-tail,.yor-fab .yor-ear,.yor-fab .yor-wing,.yor-fab.yor-sleep .yor-zzz,.yor-fab.yor-wake>svg,.yor-fab.yor-happy>svg,.yor-fab.yor-eat>svg,.yor-fab.yor-wake>img,.yor-fab.yor-happy>img,.yor-fab.yor-eat>img,.yor-spot{animation:none!important}
+  .yor-fab.yor-amb,.yor-float,.yor-eye,.yor-particles i,.yor-fab .yor-tail,.yor-fab .yor-ear,.yor-fab .yor-wing,.yor-fab.yor-sleep .yor-zzz,.yor-fab.yor-wake>svg,.yor-fab.yor-happy>svg,.yor-fab.yor-eat>svg,.yor-fab.yor-wake>img,.yor-fab.yor-happy>img,.yor-fab.yor-eat>img,.yor-spot{animation:none!important}
   .yor-fx{display:none}
   .yor-aura{animation:none;opacity:.5}
   .yor-fab.yor-sleep>img.yor-fabimg{animation:none!important}
@@ -3438,6 +3438,24 @@ html[data-theme="dark"] .csat-report-btn{background:#fff}
 .cma-toast.err{background:#7A1F3A}
 .cma-toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){.cma-drawer,.cma-ov{transition:none}}
+
+/* ===================== YOR Ambient Movement (v165.9) =====================
+   Decorative transform-only wander on the fab element (saved position = left/top,
+   untouched). Child float/wake/happy/eat live on the inner img/svg, so no conflict.
+   Pauses on sleep, drag, and overlays/hidden (yor-hidden); browser throttles on
+   hidden tab. Strictly visual: no synthetic input / focus / timer manipulation. */
+.yor-fab.yor-amb{animation:yorWanderB 9s ease-in-out infinite;will-change:transform}
+.yor-fab.yor-amb.yor-w-a{animation:yorWanderA 7.5s ease-in-out infinite}   /* fire/electric — energetic hop */
+.yor-fab.yor-amb.yor-w-b{animation:yorWanderB 9s   ease-in-out infinite}   /* water/ice — gentle bob */
+.yor-fab.yor-amb.yor-w-c{animation:yorWanderC 11s  ease-in-out infinite}   /* earth/nature/shadow — slow drift */
+.yor-fab.yor-amb.yor-w-d{animation:yorWanderD 10s  ease-in-out infinite}   /* wind/light/cosmic — airy float */
+@keyframes yorWanderA{0%{transform:translate(0,0)}18%{transform:translate(4px,-3px)}34%{transform:translate(-3px,-7px)}40%{transform:translate(-3px,0)}55%{transform:translate(5px,-2px)}72%{transform:translate(2px,-6px)}88%{transform:translate(-4px,-2px)}100%{transform:translate(0,0)}}
+@keyframes yorWanderB{0%{transform:translate(0,0)}25%{transform:translate(3px,-4px)}50%{transform:translate(0,-6px)}75%{transform:translate(-3px,-3px)}100%{transform:translate(0,0)}}
+@keyframes yorWanderC{0%{transform:translate(0,0)}30%{transform:translate(-5px,-2px)}50%{transform:translate(-6px,-4px)}65%{transform:translate(-2px,-1px)}82%{transform:translate(4px,-3px)}100%{transform:translate(0,0)}}
+@keyframes yorWanderD{0%{transform:translate(0,0)}20%{transform:translate(4px,-3px)}40%{transform:translate(6px,-6px)}60%{transform:translate(0,-8px)}80%{transform:translate(-5px,-4px)}100%{transform:translate(0,0)}}
+.yor-fab.yor-amb.yor-sleep{animation-play-state:paused}
+.yor-fab.yor-amb.dragging{animation:none}
+.yor-fab.yor-amb.yor-hidden{animation:none}
 </style>
 </head>
 <body>
@@ -4627,7 +4645,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.8';
+const DASHBOARD_BUILD_VERSION = 'V165.10';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -6665,6 +6683,18 @@ var WHATS_NEW_RELEASES = [
         text:'Double-click any client row in the Client Assignment File to open the right-side drawer and view the complete client details. Use Request Update to access the Client Status Monitoring Form in the designated MS Teams channel — a confirmation prompt appears before it opens.' },
       { n:10, title:'Peer Appreciation Victor', tab:'peer', target:'#tab-btn-peer',
         text:'Replacing our former Thankful Fridays initiative, Peer Appreciation Victor gives Team Josh members a new way to recognize teammates who make a difference. Whether through case assistance, OOO support, knowledge sharing, client help, or simply going the extra mile, every act of support deserves appreciation. A little thank-you goes a long way \u2014 let\u2019s celebrate the people who make our team stronger!' }
+    ]
+  },
+  {
+    id: '2026-11-r3',
+    rev: 1,
+    title: "What's New",
+    window: { start: '2026-11-14', end: '2026-11-28' },
+    items: [
+      { n:1, title:'Meet YOR — Your Companion!', target:null,
+        text:'Meet YOR, your friendly dashboard companion! Choose your own magical companion and let it accompany you while navigating the dashboard. You can ask YOR questions about dashboard features and supported workflows, explore helpful answers, pet your companion, or give it a treat. You can also change your companion anytime through the YOR panel. Open your YOR companion and say hello!' },
+      { n:2, title:'New! CS Activity Tracker Issue Reporting', tab:'performance', target:'[data-tour="uhm"]',
+        text:'Encountered an issue with your CS Activity Tracker? You can now report it directly through the UHM section of the dashboard. Submit one or multiple tracker issues under the same shift report, select the corresponding Activity and Sub-Activity, and provide the Entity Code and issue details. You can also view your teammates\u2019 submitted reports and check whether an issue has already been reported to the Reporting Team. No need to send a separate email to report your tracker issues!' }
     ]
   }
 ];
@@ -16252,6 +16282,7 @@ function yorRenderFab(){
   if(!p){ fab.classList.add('yor-hidden'); return; }
   fab.innerHTML=yorFxHtml(p)+yorArt(p,'fab')+'<span class="yor-zzz"><b>z</b><b>z</b><b>z</b></span>';
   var svg=fab.querySelector('svg'); if(svg) svg.classList.add('yor-float');
+  try{ fab.classList.remove('yor-w-a','yor-w-b','yor-w-c','yor-w-d'); fab.classList.add('yor-amb','yor-w-'+({fire:'a',electric:'a',water:'b',ice:'b',earth:'c',nature:'c',shadow:'c',wind:'d',light:'d',cosmic:'d'}[yorFxKey(p)]||'b')); }catch(e){}
   yorSyncVis(); yorResetSleep();
 }
 
