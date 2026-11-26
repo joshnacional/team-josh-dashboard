@@ -3388,6 +3388,56 @@ html[data-theme="dark"] .csat-report-btn{background:#fff}
 .csat-toast.show{opacity:1}
 @media(max-width:620px){.csat-ent{flex-wrap:wrap}.csat-ent .side{width:100%;text-align:left}}
 @media(prefers-reduced-motion:reduce){.csat-drawer{transition:none}.csat-ov{transition:none}}
+
+/* ===================== Case Productivity — MTD Average mirror (v165.8) ===================== */
+.cma-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cma-manage-btn{display:inline-flex;align-items:center;gap:5px;font-size:8.5px;font-weight:700;color:#5D36FF;background:#fff;border:1.3px solid #5D36FF;border-radius:7px;padding:4px 9px;cursor:pointer;box-shadow:0 0 6px rgba(93,54,255,.16);transition:background .15s,box-shadow .15s}
+.cma-manage-btn:hover{background:#F2EEFF;box-shadow:0 0 10px rgba(93,54,255,.28)}
+.cma-manage-btn svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cma-src{font-size:8px;color:#8A6FD0;line-height:1.4;margin:3px 0 6px;opacity:.95}
+.cma-src b{font-weight:700;color:#6B5CA5}
+.cma-miss{color:#B5660F;font-weight:700}
+.badge.cma-miss-badge{background:#FCEFC7;color:#8A6410}
+
+/* left drawer */
+.cma-ov{position:fixed;inset:0;z-index:1400;background:rgba(24,14,52,.4);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.cma-ov.open{opacity:1;visibility:visible}
+.cma-drawer{position:fixed;top:0;left:0;height:100%;width:520px;max-width:92vw;z-index:1401;background:#fff;box-shadow:14px 0 40px rgba(29,19,64,.28);display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .26s cubic-bezier(.4,0,.2,1)}
+.cma-ov.open .cma-drawer{transform:translateX(0)}
+.cma-dh{position:relative;padding:18px 20px 14px;background:linear-gradient(160deg,#FBF9FF,#F1ECFF);border-bottom:1px solid #E6DEFF}
+.cma-dh:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#6B2FD6,#8A4BEF)}
+.cma-dh h3{margin:0;font-size:18px;font-weight:800;color:#2E1F6B;font-family:Georgia,serif}
+.cma-dh p{margin:4px 0 0;font-size:11px;color:#6B5CA5;line-height:1.45;max-width:440px}
+.cma-srcbadge{display:inline-block;margin-top:8px;font-size:8.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#6B2FD6;background:#EDE6FF;border:1px solid #DDD2F7;border-radius:20px;padding:4px 10px}
+.cma-x{position:absolute;top:14px;right:16px;width:30px;height:30px;border:none;border-radius:50%;background:#EDE6FF;color:#6B2FD6;font-size:18px;line-height:1;cursor:pointer}
+.cma-x:hover{background:#DDD2F7}
+.cma-body{flex:1;overflow:auto;padding:16px 20px 20px}
+.cma-fld{margin-bottom:12px}
+.cma-fld label{display:block;font-size:10.5px;font-weight:800;color:#2E1F6B;margin:0 0 4px}
+.cma-fld .hint{font-size:8.5px;color:#9B8FC0;margin-top:3px}
+.cma-input{width:100%;font:inherit;font-size:12px;color:#2E1F6B;background:#fff;border:1px solid #D9CFF7;border-radius:8px;padding:8px 10px;box-sizing:border-box}
+.cma-input:focus{outline:none;border-color:#6B2FD6;box-shadow:0 0 0 3px rgba(107,47,214,.14)}
+.cma-row{display:flex;gap:10px}
+.cma-row>div{flex:1}
+.cma-mem{display:flex;align-items:center;gap:10px;border:1px solid #ECE5FF;border-radius:10px;padding:8px 12px;margin-bottom:8px;background:#FBF9FF}
+.cma-mem .nm{flex:1;font-size:12.5px;font-weight:800;color:#2E1F6B}
+.cma-mem input{width:110px;font:inherit;font-size:13px;text-align:right;color:#2E1F6B;background:#fff;border:1px solid #D9CFF7;border-radius:8px;padding:7px 9px}
+.cma-mem input:focus{outline:none;border-color:#6B2FD6;box-shadow:0 0 0 3px rgba(107,47,214,.14)}
+.cma-sec-t{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#4327B8;margin:14px 0 8px}
+.cma-note{font-size:9px;color:#9B8FC0;margin-top:6px;line-height:1.5}
+.cma-err{color:#C0366B;font-size:10.5px;font-weight:700;margin-top:8px;display:none}
+.cma-err.show{display:block}
+.cma-foot{border-top:1px solid #E6DEFF;background:#F7F3FF;padding:12px 20px;display:flex;align-items:center;gap:10px}
+.cma-foot .spacer{flex:1}
+.cma-btn{font:inherit;font-size:12px;font-weight:800;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid #D9CFF7;background:#fff;color:#4327B8}
+.cma-btn:hover{background:#F2EEFF}
+.cma-btn-primary{border:none;background:linear-gradient(135deg,#6B2FD6,#8A4BEF);color:#fff;box-shadow:0 4px 14px rgba(107,47,214,.3)}
+.cma-btn-primary:hover{filter:brightness(1.07)}
+.cma-btn-primary:disabled{filter:grayscale(.4) opacity(.7);cursor:not-allowed}
+.cma-toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:1600;background:#17543E;color:#fff;font-size:12.5px;font-weight:700;padding:11px 20px;border-radius:12px;box-shadow:0 12px 34px rgba(16,40,30,.4);opacity:0;transition:opacity .25s;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:86vw}
+.cma-toast.err{background:#7A1F3A}
+.cma-toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.cma-drawer,.cma-ov{transition:none}}
 </style>
 </head>
 <body>
@@ -3561,7 +3611,8 @@ html[data-theme="dark"] .csat-report-btn{background:#fff}
         </div>
 
         <div class="card-divider"></div>
-        <div class="sec-hdr">MTD Average</div>
+        <div class="sec-hdr cma-hdr"><span>MTD Average</span><button class="cma-manage-btn" id="cma-manage-btn" style="display:none" onclick="cmaOpenDrawer()" title="Mirror the monthly Case Prod MTD Average from the Reporting Team dashboard"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Manage Case MTD Average</button></div>
+        <div class="cma-src" id="cma-src"></div>
         <div class="chart-wrap h175"><canvas id="chartCpAvg"></canvas></div>
         <div class="legend">
           <div class="leg-item"><div class="leg-dot" style="background:#C2C9D2"></div>Insufficient &lt;1.00</div>
@@ -4576,7 +4627,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.7';
+const DASHBOARD_BUILD_VERSION = 'V165.8';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -10390,11 +10441,13 @@ function processData(D) {
   const cpCl = cpA.map(r => r.client_created);
   const smap = {};
   D.case_productivity.forEach(r => smap[r.name] = r);
-  const cpAI = cpLb.map(n => smap[n].status==='Insufficient'  ? smap[n].avg : 0);
-  const cpAP = cpLb.map(n => smap[n].status==='Progressing'   ? smap[n].avg : 0);
-  const cpAS = cpLb.map(n => smap[n].status==='Successful'    ? smap[n].avg : 0);
-  const cpAO = cpLb.map(n => smap[n].status==='Outstanding'   ? smap[n].avg : 0);
-  const cpAE = cpLb.map(n => smap[n].status==='Extraordinary' ? smap[n].avg : 0);
+  /* v165.8: MTD Average mirrored from Reporting Team dashboard (missing => 0 => no bar) */
+  const _cmaD = n => (window.cmaDisplay ? window.cmaDisplay(n) : {missing:true});
+  const cpAI = cpLb.map(n => { var d=_cmaD(n); return (!d.missing && d.status==='Insufficient')  ? d.avg : 0; });
+  const cpAP = cpLb.map(n => { var d=_cmaD(n); return (!d.missing && d.status==='Progressing')   ? d.avg : 0; });
+  const cpAS = cpLb.map(n => { var d=_cmaD(n); return (!d.missing && d.status==='Successful')    ? d.avg : 0; });
+  const cpAO = cpLb.map(n => { var d=_cmaD(n); return (!d.missing && d.status==='Outstanding')   ? d.avg : 0; });
+  const cpAE = cpLb.map(n => { var d=_cmaD(n); return (!d.missing && d.status==='Extraordinary') ? d.avg : 0; });
 
   const em = D.touch_base.emails_sorted;
   const ca = D.touch_base.calls_sorted;
@@ -10505,16 +10558,23 @@ function _cpCasesNeededCell(r) {
 
 function renderCpTable(cpA) {
   document.getElementById('cp-tbody').innerHTML = cpA.map(r => {
-    const s = STATUS_STYLE[r.status] || { bg:'#EEF2F7', fg:'#1D2329' };
+    var d = (window.cmaDisplay ? window.cmaDisplay(r.name) : {missing:true});     /* v165.8: mirrored MTD source */
+    var st = d.missing ? null : d.status;
+    const s = STATUS_STYLE[st] || { bg:'#EEF2F7', fg:'#1D2329' };
+    var mtdCell = d.missing
+      ? '<td class="cp-n"><span class="cma-miss" title="Not yet mirrored from the Reporting Team dashboard">\u2014</span></td>'
+      : '<td class="cp-n">' + d.avg.toFixed(2) + '</td>';
+    var stCell = d.missing
+      ? '<td class="cp-s"><span class="badge cma-miss-badge" title="MTD Average not yet mirrored">Not updated</span></td>'
+      : '<td class="cp-s"><span class="badge" style="background:' + s.bg + ';color:' + s.fg + '">' + st + '</span></td>';
     return '<tr>' +
       '<td class="cp-name">' + r.name + '</td>' +
       '<td class="cp-n">'   + r.cs_created     + '</td>' +
       '<td class="cp-n">'   + r.client_created + '</td>' +
       '<td class="cp-n">'   + r.total          + '</td>' +
-      '<td class="cp-n">'   + r.avg.toFixed(2) + '</td>' +
+      mtdCell +
       _cpCasesNeededCell(r) +
-      '<td class="cp-s"><span class="badge" style="background:' + s.bg + ';color:' + s.fg + '">' +
-        r.status + '</span></td>' +
+      stCell +
       '</tr>';
   }).join('');
 }
@@ -11006,6 +11066,19 @@ function buildCharts(p) {
     };
   });
   mkChart('chartCpAvg', avgCfg);
+  window._cmaAvgRebuild = function(){
+    var D2 = n => (window.cmaDisplay ? window.cmaDisplay(n) : {missing:true});
+    var mk = (st) => cpLb.map(n => { var d=D2(n); return (!d.missing && d.status===st) ? d.avg : 0; });
+    var ds2 = [
+      { label:'Insufficient',  data:mk('Insufficient'),  backgroundColor:'#C2C9D2', borderRadius:2 },
+      { label:'Progressing',   data:mk('Progressing'),   backgroundColor:'#8A97A6', borderRadius:2 },
+      { label:'Successful',    data:mk('Successful'),    backgroundColor:'#5B738B', borderRadius:2 },
+      { label:'Outstanding',   data:mk('Outstanding'),   backgroundColor:'#B894FF', borderRadius:2 },
+      { label:'Extraordinary', data:mk('Extraordinary'), backgroundColor:'#5D36FF', borderRadius:2 }
+    ];
+    ds2.forEach(function(d2){ var dl=(d2.label==='Insufficient')?'#1D2329':'#FFFFFF'; d2.datalabels={ anchor:'center', align:'center', color:dl, font:{ family:F, size:9, weight:'700' }, display:function(c){ return c.dataset.data[c.dataIndex] > 0; }, formatter:function(v){ return v > 0 ? v.toFixed(2) : ''; } }; });
+    mkChart('chartCpAvg', stackedCfg(cpLb, ds2, ax.avg_max, 0, ttCpAvg));
+  };
 
   /* ── Touch Base Emails ─────────────────────────────────────────────── */
   mkChart('chartEmails', baseCfg(
@@ -11110,6 +11183,7 @@ function buildDashboard(D) {
   var _tR0 = PERF.now();
   renderHeader(p.cfg);
   renderCpTable(p.cpA);
+  window._cpLastA = p.cpA; try{ if(typeof cmaAfterBuild==='function') cmaAfterBuild(); }catch(e){}
   try{ uhmRenderDisplay(); }catch(e){}   /* v129: utilization snapshot for selected month */
   renderSvTable(p.svRaw, p.cfgForSv);
   try{ survRenderDisplay(); }catch(e){}   /* v140 (E2): CSAT view for Nov-2026+ */
@@ -16650,6 +16724,180 @@ function csatFallbackCopy(text,done,fail){ try{ var ta=document.createElement('t
 function csatFindRep(id){ var s=_csatStore||{reports:[]}; return s.reports.filter(function(r){return r.reportId===id;})[0]; }
 window.csatCopyEntry=function(reportId,entryId){ if(!csatIsJosh()) return; var rep=csatFindRep(reportId); if(!rep) return; var e=rep.entries.filter(function(x){return x.entryId===entryId;})[0]; if(!e) return; csatDoCopy(csatReportText(rep,[e])); };
 window.csatCopyReport=function(reportId){ if(!csatIsJosh()) return; var rep=csatFindRep(reportId); if(!rep) return; csatDoCopy(csatReportText(rep,rep.entries)); };
+
+})();
+</script>
+<div id="cma-root"></div>
+<script>
+/* ===================== Case Productivity — MTD Average mirror =====================
+   Manually mirrors the Reporting Team dashboard's Case Prod MTD Average per month.
+   Shared storage: team-josh-case-mtd-averages.json in "Team Josh Dashboard Data"
+   (Josh = Can edit; CSS = Can view). UI management + Save are Josh-only (visual role
+   control; the JSON stays view-only for members at the file-permission level). The
+   displayed MTD Average + its Status are fed from these mirrored values. Closed Case
+   Count, CS/Client Created, and Cases Needed are UNCHANGED. */
+(function(){
+'use strict';
+var CMA_FILE='team-josh-case-mtd-averages.json';
+var _cmaDrive=null,_cmaItem=null,_cmaStore={schema:1,months:{}},_cmaBuilt=false,_cmaBusy=false;
+
+/* exact replica of the dashboard's avgStatus thresholds (v100 5-tier) */
+function cmaStatus(avg){ if(avg>=2.505)return 'Extraordinary'; if(avg>=2.005)return 'Outstanding'; if(avg>=1.495)return 'Successful'; if(avg>=1.005)return 'Progressing'; return 'Insufficient'; }
+function cmaMonth(){ try{ return (typeof _reportingMonth!=='undefined'&&_reportingMonth)?_reportingMonth:''; }catch(e){ return ''; } }
+function cmaRoster(){ try{ return (typeof _paEligible==='function')?_paEligible():['Dhean','Hannah','Hart','Oliver','Roanne','Rob','Thor']; }catch(e){ return ['Dhean','Hannah','Hart','Oliver','Roanne','Rob','Thor']; } }
+function cmaIsJosh(){ try{ return _isJoshUser(); }catch(e){ return false; } }
+function cmaEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* ---- the display source for MTD Average + Status (null => not yet mirrored) ---- */
+window.cmaDisplay=function(name){
+  try{
+    var mo=_cmaStore&&_cmaStore.months&&_cmaStore.months[cmaMonth()];
+    var rec=mo&&mo.members&&mo.members[name];
+    if(!rec || rec.average===null || rec.average===undefined || isNaN(Number(rec.average))) return {missing:true,avg:null,status:null};
+    var v=Number(rec.average);
+    return {missing:false,avg:v,status:cmaStatus(v)};
+  }catch(e){ return {missing:true,avg:null,status:null}; }
+};
+
+/* ---- storage (mirrors Peer Appreciation) ---- */
+async function cmaResolve(token){
+  if(_cmaDrive&&_cmaItem) return;
+  try{ if(typeof excelDriveId!=='undefined'&&excelDriveId&&excelItemId){ if(!lpDataFolderId) await lpResolveDataFolder(token);
+      var meta=await graphGet('/drives/'+excelDriveId+'/items/'+lpDataFolderId+':/'+CMA_FILE+'?$select=id,parentReference',token);
+      if(meta&&meta.id){ _cmaItem=meta.id; _cmaDrive=(meta.parentReference&&meta.parentReference.driveId)||excelDriveId; return; } }
+  }catch(eA){}
+  try{ var sw=await graphGet('/me/drive/sharedWithMe',token); var items=(sw&&sw.value)||[];
+    for(var i=0;i<items.length;i++){ var it=items[i]; if(it&&it.remoteItem&&it.name&&it.name.toLowerCase()===CMA_FILE.toLowerCase()){ var ri=it.remoteItem; _cmaItem=ri.id; _cmaDrive=(ri.parentReference&&ri.parentReference.driveId)||null; if(_cmaDrive&&_cmaItem) return; } }
+  }catch(eB){}
+  throw new Error('Could not locate '+CMA_FILE+' in "Team Josh Dashboard Data". Ask Josh to create it and share it (Can view) with you.');
+}
+async function cmaRead(token){
+  await cmaResolve(token);
+  var r=await fetch('https://graph.microsoft.com/v1.0/drives/'+_cmaDrive+'/items/'+_cmaItem+'/content',{headers:{'Authorization':'Bearer '+token}});
+  if(!r.ok) throw new Error('read HTTP '+r.status);
+  var t=await r.text(),d; try{ d=JSON.parse(t||'{}'); }catch(e){ d={}; }
+  if(!d||typeof d!=='object') d={}; if(!d.schema) d.schema=1; if(!d.months||typeof d.months!=='object') d.months={};
+  return d;
+}
+async function cmaWrite(token,store){
+  await cmaResolve(token);
+  var r=await fetch('https://graph.microsoft.com/v1.0/drives/'+_cmaDrive+'/items/'+_cmaItem+'/content',{method:'PUT',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(store,null,2)});
+  if(!r.ok) throw new Error('write HTTP '+r.status);
+}
+async function cmaLoad(){
+  try{ var token=await getToken(); _cmaStore=await cmaRead(token); }
+  catch(e){ console.warn('[CMA] load failed:',e&&e.message); if(!_cmaStore||!_cmaStore.months) _cmaStore={schema:1,months:{}}; }
+}
+window.cmaLoad=cmaLoad;
+
+/* ---- indicator + re-render ---- */
+function cmaSrcText(){
+  var el=document.getElementById('cma-src'); if(!el) return;
+  var mo=_cmaStore&&_cmaStore.months&&_cmaStore.months[cmaMonth()];
+  if(mo && mo.members){
+    var asOf=mo.sourceDataAsOf?cmaEsc(mo.sourceDataAsOf.replace('T',' ')):'\u2014';
+    var upd=mo.lastUpdatedAt?cmaEsc(mo.lastUpdatedAt.replace('T',' ').slice(0,16)):'\u2014';
+    var by=cmaEsc(mo.lastUpdatedBy||'Josh Nacional');
+    el.innerHTML='<b>Source:</b> Reporting Team Dashboard &nbsp;|&nbsp; <b>Data as of:</b> '+asOf+'<br><b>Last mirrored:</b> '+upd+' by '+by;
+  } else {
+    el.innerHTML='<b>Source:</b> Reporting Team Dashboard &nbsp;|&nbsp; Not yet mirrored for this reporting month.';
+  }
+}
+window.cmaRerender=function(){
+  cmaSrcText();
+  try{ if(window._cpLastA && typeof renderCpTable==='function') renderCpTable(window._cpLastA); }catch(e){}
+  try{ if(typeof window._cmaAvgRebuild==='function') window._cmaAvgRebuild(); }catch(e){}
+  cmaSyncBtn();
+};
+function cmaSyncBtn(){ var b=document.getElementById('cma-manage-btn'); if(b) b.style.display=cmaIsJosh()?'':'none'; }
+window.cmaSyncBtn=cmaSyncBtn;
+window.cmaAfterBuild=function(){ cmaSyncBtn(); cmaSrcText(); cmaLoad().then(function(){ try{ window.cmaRerender(); }catch(e){} }); };
+
+/* ---- toast ---- */
+function cmaToast(msg,isErr){ var t=document.getElementById('cma-toast'); if(!t){ t=document.createElement('div'); t.id='cma-toast'; t.className='cma-toast'; document.body.appendChild(t); } t.className='cma-toast'+(isErr?' err':''); t.textContent=msg; void t.offsetWidth; t.classList.add('show'); if(t._to) clearTimeout(t._to); t._to=setTimeout(function(){ t.classList.remove('show'); },2800); }
+
+/* ---- drawer ---- */
+function cmaBuild(){
+  if(_cmaBuilt) return; var root=document.getElementById('cma-root'); if(!root) return; _cmaBuilt=true;
+  var html='<div class="cma-ov" id="cma-ov" onclick="cmaOverlayClick(event)"><div class="cma-drawer" role="dialog" aria-modal="true" aria-labelledby="cma-title" onclick="event.stopPropagation()">'
+    +'<div class="cma-dh"><button class="cma-x" onclick="cmaCloseDrawer()" aria-label="Close" title="Close">\u00d7</button>'
+      +'<h3 id="cma-title">Manage Case MTD Average</h3><p>Manually mirror the monthly Case Prod Average values from the Reporting Team dashboard.</p>'
+      +'<span class="cma-srcbadge">Source: Reporting Team Dashboard</span></div>'
+    +'<div class="cma-body">'
+      +'<div class="cma-row"><div class="cma-fld"><label>Reporting Month</label><input class="cma-input" type="month" id="cma-month" onchange="cmaMonthChange()"></div>'
+        +'<div class="cma-fld"><label>Source Data As Of</label><input class="cma-input" type="datetime-local" id="cma-asof"><div class="hint">When the Reporting Team snapshot was captured.</div></div></div>'
+      +'<div class="cma-sec-t">Case Prod MTD Average by CSS member</div>'
+      +'<div id="cma-members"></div>'
+      +'<div class="cma-note">Enter the Case Prod Score shown for each member on the Reporting Team dashboard. Leave blank for members not yet updated \u2014 blanks are stored as missing, never as zero.</div>'
+      +'<div class="cma-err" id="cma-err"></div>'
+    +'</div>'
+    +'<div class="cma-foot"><span class="spacer"></span><button class="cma-btn" onclick="cmaCloseDrawer()">Cancel</button><button class="cma-btn cma-btn-primary" id="cma-save" onclick="cmaSave()">Save Changes</button></div>'
+  +'</div></div>';
+  root.innerHTML=html;
+}
+function cmaRenderMembers(monthKey){
+  var box=document.getElementById('cma-members'); if(!box) return;
+  var mo=_cmaStore&&_cmaStore.months&&_cmaStore.months[monthKey];
+  var mem=(mo&&mo.members)||{};
+  box.innerHTML=cmaRoster().map(function(n){
+    var rec=mem[n]; var val=(rec&&rec.average!==null&&rec.average!==undefined&&!isNaN(Number(rec.average)))?Number(rec.average).toFixed(2):'';
+    return '<div class="cma-mem"><span class="nm">'+cmaEsc(n)+'</span><input type="number" step="0.01" inputmode="decimal" placeholder="\u2014" id="cma-v-'+cmaEsc(n)+'" value="'+val+'"></div>';
+  }).join('');
+}
+window.cmaMonthChange=function(){
+  var m=document.getElementById('cma-month'); if(!m) return;
+  cmaRenderMembers(m.value);
+  var mo=_cmaStore&&_cmaStore.months&&_cmaStore.months[m.value];
+  var asof=document.getElementById('cma-asof'); if(asof) asof.value=(mo&&mo.sourceDataAsOf)?mo.sourceDataAsOf.slice(0,16):'';
+};
+window.cmaOpenDrawer=function(){
+  if(!cmaIsJosh()){ cmaToast('Only Josh can manage the Case MTD Average.',true); return; }
+  cmaBuild(); var ov=document.getElementById('cma-ov'); if(!ov) return;
+  var m=document.getElementById('cma-month'); if(m) m.value=cmaMonth();
+  cmaMonthChange(); document.getElementById('cma-err').classList.remove('show');
+  ov.classList.add('open');
+};
+window.cmaCloseDrawer=function(){ var ov=document.getElementById('cma-ov'); if(ov) ov.classList.remove('open'); };
+window.cmaOverlayClick=function(ev){ if(ev.target&&ev.target.id==='cma-ov') cmaCloseDrawer(); };
+function cmaErr(msg){ var e=document.getElementById('cma-err'); if(e){ e.textContent=msg; e.classList.add('show'); } }
+
+window.cmaSave=async function(){
+  if(_cmaBusy) return;
+  if(!cmaIsJosh()){ cmaToast('Only Josh can save.',true); return; }
+  var monthKey=(document.getElementById('cma-month')||{}).value||'';
+  var asof=(document.getElementById('cma-asof')||{}).value||'';
+  if(!monthKey){ cmaErr('Please select a reporting month.'); return; }
+  if(!asof){ cmaErr('Please set the Source Data As Of date and time.'); return; }
+  var members={};
+  var bad='';
+  cmaRoster().forEach(function(n){
+    var raw=((document.getElementById('cma-v-'+n)||{}).value||'').trim();
+    if(raw===''){ return; }                 /* blank => missing (not stored, not zero) */
+    var num=Number(raw);
+    if(isNaN(num)){ bad=n; return; }
+    members[n]={ displayName:n, average:Math.round(num*100)/100 };
+  });
+  if(bad){ cmaErr('Invalid number for '+bad+'. Use decimals like 2.65 (or leave blank).'); return; }
+  document.getElementById('cma-err').classList.remove('show');
+  var existed=!!(_cmaStore&&_cmaStore.months&&_cmaStore.months[monthKey]&&_cmaStore.months[monthKey].members);
+  if(existed && !window.confirm('Values already exist for '+monthKey+'. Overwrite this month\u2019s saved snapshot?')) return;
+  _cmaBusy=true; var btn=document.getElementById('cma-save'); if(btn){ btn.disabled=true; btn.textContent='Saving\u2026'; }
+  var rec={ source:'Reporting Team Dashboard', sourceDataAsOf:asof, lastUpdatedAt:new Date().toISOString(), lastUpdatedBy:(TK.name&&TK.name())||'Josh Nacional', lastUpdatedByEmail:((TK.email&&TK.email())||'').trim(), members:members };
+  try{
+    var token=await getToken();
+    var store=await cmaRead(token);            /* read latest */
+    if(!store.months) store.months={};
+    store.months[monthKey]=rec;                 /* update only this month */
+    await cmaWrite(token,store);
+    var verify=await cmaRead(token);            /* verify persisted */
+    if(!verify.months||!verify.months[monthKey]) throw new Error('not persisted');
+    _cmaStore=verify;
+    cmaToast('Case MTD Average saved for '+monthKey+'.');
+    window.cmaRerender();
+    cmaCloseDrawer();
+  }catch(e){ cmaErr('Could not save: '+(e&&e.message||'unknown error')+'. Your entries are kept \u2014 please try again.'); cmaToast('Save failed.',true); }
+  finally{ _cmaBusy=false; if(btn){ btn.disabled=false; btn.textContent='Save Changes'; } }
+};
 
 })();
 </script>
