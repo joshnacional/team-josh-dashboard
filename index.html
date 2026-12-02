@@ -4076,7 +4076,7 @@ html[data-theme="dark"] .csat-report-btn{background:#fff}
             <span class="sm-desc">Access your assigned learning courses through SAP SuccessMap.</span>
           </div>
           <div class="el-successmap-cta">
-            <a class="lp-fiori-link lp-pulse-btn" href="https://apps.powerapps.com/play/e/default-42f7676c-f455-423c-82f6-dc2d99791af7/a/586ba56d-48fc-4e17-9bef-a77b4160bfb3?tenantId=42f7676c-f455-423c-82f6-dc2d99791af7&amp;hint=4a54112a-c23e-4e2a-9600-dfc43e64b69a&amp;source=sharebutton&amp;sourcetime=1780615185680" target="_blank" rel="noopener noreferrer" title="Open Chino&#39;s eLearning Tracker in a new tab"><svg class="lp-hb" viewBox="0 0 36 16" aria-hidden="true"><polyline points="0,8 7,8 10,3 14,13 18,5 21,8 36,8"></polyline></svg><span>Click here &mdash; Chino&rsquo;s eLearning Tracker &#8599;</span></a>
+            <a class="lp-fiori-link lp-pulse-btn" data-tour="chino-elearning-tracker" href="https://apps.powerapps.com/play/e/default-42f7676c-f455-423c-82f6-dc2d99791af7/a/586ba56d-48fc-4e17-9bef-a77b4160bfb3?tenantId=42f7676c-f455-423c-82f6-dc2d99791af7&amp;hint=4a54112a-c23e-4e2a-9600-dfc43e64b69a&amp;source=sharebutton&amp;sourcetime=1780615185680" target="_blank" rel="noopener noreferrer" title="Open Chino&#39;s eLearning Tracker in a new tab"><svg class="lp-hb" viewBox="0 0 36 16" aria-hidden="true"><polyline points="0,8 7,8 10,3 14,13 18,5 21,8 36,8"></polyline></svg><span>Click here &mdash; Chino&rsquo;s eLearning Tracker &#8599;</span></a>
             <span class="sm-desc">Track your eLearning progress in Chino&rsquo;s eLearning Tracker.</span>
           </div>
           </div>
@@ -4653,7 +4653,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.11';
+const DASHBOARD_BUILD_VERSION = 'V165.15';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -5826,7 +5826,9 @@ async function tbMgrOpen(){
   var ov=document.getElementById('tb-mgr-overlay'); if(!ov) return;
   var sel=document.getElementById('tb-m-css');
   if(sel){ var mem=(typeof CAF_CSS!=='undefined'?CAF_CSS:['Dhean','Hannah','Hart','Oliver','Rob','Roanne','Thor']); sel.innerHTML=mem.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join(''); }
-  var mo=document.getElementById('tb-m-month'); if(mo && !mo.value) mo.value=(typeof _reportingMonth!=='undefined'?_reportingMonth:'');
+  /* v165.15 FIX: always sync the modal to the dashboard's CURRENT Reporting Month on open
+     (previously only synced when empty, leaving a stale month that mis-keyed saves). */
+  var mo=document.getElementById('tb-m-month'); if(mo){ mo.value=(typeof _reportingMonth!=='undefined' && _reportingMonth) ? _reportingMonth : (mo.value||''); }
   tbMgrStatus('',false);
   ov.classList.remove('hidden');
   var body=document.getElementById('tb-mgr-body'); if(body) body.scrollTop=0;
@@ -6703,6 +6705,16 @@ var WHATS_NEW_RELEASES = [
         text:'Meet YOR, your friendly dashboard companion! Choose your own magical companion and let it accompany you while navigating the dashboard. You can ask YOR questions about dashboard features and supported workflows, explore helpful answers, pet your companion, or give it a treat. You can also change your companion anytime through the YOR panel. Open your YOR companion and say hello!' },
       { n:2, title:'New! CS Activity Tracker Issue Reporting', tab:'performance', target:'[data-tour="uhm"]',
         text:'Encountered an issue with your CS Activity Tracker? You can now report it directly through the UHM section of the dashboard. Submit one or multiple tracker issues under the same shift report, select the corresponding Activity and Sub-Activity, and provide the Entity Code and issue details. You can also view your teammates\u2019 submitted reports and check whether an issue has already been reported to the Reporting Team. No need to send a separate email to report your tracker issues!' }
+    ]
+  },
+  {
+    id: '2026-11-r4',
+    rev: 2,
+    title: "What's New",
+    window: { start: '2026-11-27', end: '2026-11-28' },
+    items: [
+      { n:1, title:'New! Chino\u2019s eLearning Tracker', tab:'el', target:'[data-tour="chino-elearning-tracker"]',
+        text:'A new shortcut is now available in the eLearning Compliance section! You can now access Chino\u2019s eLearning Tracker directly through the new button in the Course Compliance panel, alongside the existing SAP SuccessMap shortcut. Click the button to open Chino\u2019s eLearning Tracker and access the application through Power Apps.' }
     ]
   }
 ];
@@ -10485,7 +10497,15 @@ function processData(D) {
   const qLb  = ql.sorted.map(r => r.pseudo || QUALITY_PSEUDO[r.name] || r.name);  /* Quality-only pseudonym */
   const qPct = ql.sorted.map(r => r.pct);
   const qCol = ql.sorted.map(r => qlRatingColor(r.pct));
-  const qMin = ql.all_null ? 0  : 70;
+  /* v165.14 FIX: the Quality x-axis floor was hardcoded to 70, so an average
+     that legitimately falls below 70 (e.g. a 0% review dragging Support 0263 to
+     66%) rendered a zero-length (invisible) bar and its clamped datalabel pinned
+     over the category label. Keep the familiar 70 baseline when EVERY plotted
+     score is >=70 (other members' bars unchanged), but drop the floor just below
+     the lowest score when any average dips under 70 so its bar stays visible. */
+  const _qScores = (ql.sorted || []).filter(r => r.rating != null).map(r => r.pct);
+  const _qLo     = _qScores.length ? Math.min.apply(null, _qScores) : 70;
+  const qMin = ql.all_null ? 0  : (_qLo < 70 ? Math.max(0, Math.floor((_qLo - 5) / 5) * 5) : 70);
   const qMax = ql.all_null ? 10 : 105;
 
   const pf   = D.pftc.sorted;
@@ -11156,6 +11176,16 @@ function buildCharts(p) {
     formatter: v   => v > 0 ? v + '%' : ''
   };
   mkChart('chartQuality', qCfg);
+  /* v165.14: grow the quality chart area with the roster so additional CSS members
+     never overlap or clip the last entry. Identical to before at the usual count
+     (n*24+22 == 190 at 7 members); only increases when more members are added. */
+  (function(){
+    try {
+      var _qcv = document.getElementById('chartQuality');
+      var _qwrap = _qcv && _qcv.closest('.chart-wrap');
+      if (_qwrap) { _qwrap.style.height = Math.max(190, qLb.length * 24 + 22) + 'px'; }
+    } catch (e) { /* non-fatal */ }
+  })();
 
   /* ── PFTC ──────────────────────────────────────────────────────────── */
   const pfCfg = stackedCfg(
