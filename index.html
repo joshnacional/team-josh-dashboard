@@ -3460,6 +3460,55 @@ html[data-theme="dark"] .csat-report-btn{background:#fff}
 .yor-fab.yor-amb.yor-sleep{animation-play-state:paused}
 .yor-fab.yor-amb.dragging{animation:none}
 .yor-fab.yor-amb.yor-hidden{animation:none}
+
+/* ===================== Adoption & Engagement (v165.16) ===================== */
+/* v165.16: Adoption opens as a top-down Dashboard Tools drawer (overlay/z-index mirror CSAT/CMA drawers) */
+/* v165.17: Adoption is a centered modal panel over a FULLY BLURRED dashboard (header+nav+content). */
+.adopt-ov{position:fixed;inset:0;z-index:1400;background:rgba(46,24,92,.42);backdrop-filter:blur(5px) saturate(1.04);-webkit-backdrop-filter:blur(5px) saturate(1.04);opacity:0;visibility:hidden;transition:opacity .24s,visibility .24s;display:flex;align-items:flex-start;justify-content:center;padding:6vh 3vw;box-sizing:border-box}
+.adopt-ov.open{opacity:1;visibility:visible}
+.adopt-drawer{position:relative;width:94vw;max-width:94vw;height:88vh;max-height:88vh;z-index:1401;background:var(--db,#fff);border-radius:16px;box-shadow:0 26px 70px rgba(29,19,64,.44),0 0 0 1px rgba(255,255,255,.35);display:flex;flex-direction:column;overflow:hidden;transform:translateY(-118%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.adopt-ov.open .adopt-drawer{transform:translateY(0)}
+.adopt-dh{flex:none;display:flex;align-items:center;gap:10px;padding:14px 20px;background:linear-gradient(160deg,#FBF9FF,#EFE7FF);border-bottom:1px solid #E6DEFF}
+html[data-theme="dark"] .adopt-dh{background:#231744;border-bottom-color:#3a2a63}
+.adopt-dh h3{margin:0;font-size:18px;font-weight:800;color:#2E1F6B;font-family:Georgia,serif;display:flex;align-items:center;gap:9px}
+.adopt-dh h3 svg{width:20px;height:20px;fill:#5D36FF;flex:none}
+html[data-theme="dark"] .adopt-dh h3{color:#E7DEFF}
+.adopt-dh .sp{flex:1}
+.adopt-x{width:32px;height:32px;border:none;border-radius:50%;background:#EDE6FF;color:#6B2FD6;font-size:18px;line-height:1;cursor:pointer}
+.adopt-x:hover{background:#DDD2F7}
+.adopt-body{flex:1;overflow:auto;padding:18px 22px 24px}
+@media(max-width:700px){.adopt-ov{padding:3vh 2vw}.adopt-drawer{width:96vw;max-width:96vw;height:92vh;max-height:92vh}}
+@media(prefers-reduced-motion:reduce){.adopt-drawer,.adopt-ov{transition:none}}
+.adopt-disclaimer{font-size:10.5px;line-height:1.5;color:#5B4B86;background:#F4F0FF;border:1px solid #DED2FA;border-left:4px solid #5D36FF;border-radius:8px;padding:10px 14px;margin:0 0 14px}
+.adopt-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.adopt-bar label{font-size:11px;font-weight:800;color:#2E1F6B}
+.adopt-bar select{font:inherit;font-size:12px;color:#2E1F6B;background:#fff;border:1px solid #D9CFF7;border-radius:8px;padding:6px 10px}
+.adopt-status{font-size:10px;color:#8A7FB0;margin-left:auto}
+.adopt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+.adopt-kpi{display:flex;align-items:flex-start;gap:12px;min-height:84px;background:#fff;border:1px solid #E6DEF5;border-radius:12px;padding:13px 15px;box-sizing:border-box}
+html[data-theme="dark"] .adopt-kpi{background:#1f1640;border-color:#372a63}
+.adopt-kpi .ic{flex:none;width:38px;height:38px;border-radius:10px;background:#F0EAFF;display:flex;align-items:center;justify-content:center}
+.adopt-kpi .ic svg{width:20px;height:20px;fill:#5D36FF}
+.adopt-kpi .tx{display:flex;flex-direction:column;min-width:0}
+.adopt-kpi .k{font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#8A7FB0;line-height:1.3}
+.adopt-kpi .v{font-size:26px;font-weight:800;color:#2E1F6B;font-family:Georgia,serif;line-height:1.1;margin-top:3px}
+html[data-theme="dark"] .adopt-kpi .v{color:#E7DEFF}
+.adopt-kpi .s{font-size:9.5px;color:#9B8FC0;margin-top:3px;line-height:1.35}
+.adopt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:880px){.adopt-grid{grid-template-columns:1fr}}
+.adopt-card{background:#fff;border:1px solid #E6DEF5;border-radius:12px;padding:14px}
+.adopt-card .sec-hdr{font-size:12px;font-weight:800;color:#2E1F6B;margin-bottom:8px}
+.adopt-tbl{width:100%;border-collapse:collapse;font-size:11px}
+.adopt-tbl th,.adopt-tbl td{padding:5px 7px;border-bottom:1px solid #F0ECFA;text-align:left;white-space:nowrap}
+.adopt-tbl th{color:#6B5CA5;font-weight:700;font-size:9px;text-transform:uppercase}
+.adopt-tbl td.n{text-align:right}
+.adopt-tag{display:inline-block;font-size:8px;font-weight:800;border-radius:10px;padding:2px 7px;background:#EDE6FF;color:#5D36FF;margin-left:6px}
+.adopt-tag.tl{background:#FCEFC7;color:#8A6410}
+.adopt-dot{display:inline-block;width:9px;height:9px;border-radius:2px}
+.adopt-yes{color:#2EA35A;font-weight:800}
+.adopt-no{color:#C2C9D2}
+.adopt-flag{font-size:10px;color:#A04000;background:#FFF3E8;border:1px solid #F0D5B8;border-radius:8px;padding:8px 12px;margin-bottom:12px}
+.adopt-note{font-size:9px;color:#9B8FC0;margin-top:6px}
 </style>
 </head>
 <body>
@@ -3567,6 +3616,10 @@ html[data-theme="dark"] .csat-report-btn{background:#fff}
       <button class="tb-icon-btn" id="btnVoice" data-tour="choose-voice"
               onclick="cvOpenPanel()" data-tip="Choose Voice">
         <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 15.5 12zm2.5 0a7 7 0 0 1-3.9 6.3l1.5 1.5A9 9 0 0 0 20 12a9 9 0 0 0-5.4-8.3L13.1 5.2A7 7 0 0 1 18 12z"/></svg>
+      </button>
+      <button class="tb-icon-btn" id="btnAdopt"
+              onclick="adoptToggleDrawer()" data-tip="Adoption" title="Adoption" aria-label="Adoption">
+        <svg viewBox="0 0 24 24"><path d="M3 3h2v16h16v2H3V3zm4 10h2v4H7v-4zm4-4h2v8h-2V9zm4-4h2v12h-2V5zm4 6h2v6h-2v-6z"/></svg>
       </button>
       <button class="tb-icon-btn" id="btnTheme"
               onclick="toggleTheme()" data-tip="Dark Mode">
@@ -4129,6 +4182,21 @@ html[data-theme="dark"] .csat-report-btn{background:#fff}
       <div id="pa-body"><div class="pa-empty">Loading&hellip;</div></div>
     </div>
   </div>
+  <!-- Adoption drawer (v165.16) — opened from the Dashboard Tools toolbar; top-down slide -->
+  <div id="adopt-ov" class="adopt-ov" onclick="if(event.target===this)adoptCloseDrawer()">
+    <div id="adopt-drawer" class="adopt-drawer" role="dialog" aria-modal="true" aria-labelledby="adopt-title">
+      <div class="adopt-dh"><h3 id="adopt-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2v16h16v2H3V3zm4 10h2v4H7v-4zm4-4h2v8h-2V9zm4-4h2v12h-2V5zm4 6h2v6h-2v-6z"/></svg>Adoption</h3><span class="sp"></span><button class="adopt-x" onclick="adoptCloseDrawer()" aria-label="Close" title="Close">&times;</button></div>
+      <div class="adopt-body">
+        <div class="adopt-disclaimer">This dashboard records authenticated dashboard visits and the top-level sections accessed for dashboard utilization and adoption purposes only. It does not monitor data entries, leave submissions, or individual activities within the modules. Usage summaries are shared with the Team Josh CS team for transparency and awareness. This information is not intended for employee performance or productivity evaluation.</div>
+        <div class="adopt-bar">
+          <label for="adopt-month">Reporting Month</label>
+          <select id="adopt-month" onchange="adoptMonthChange()"></select>
+          <span class="adopt-status" id="adopt-status"></span>
+        </div>
+        <div id="adopt-report"></div>
+      </div>
+    </div>
+  </div><!-- /adopt drawer -->
   <div id="pa-del-overlay" class="pa-del-overlay hidden" onclick="paDelOverlayClick(event)"><div class="pa-del-dialog" id="pa-del-dialog"></div></div>
 
   <!-- v166: Hannah temporary delegated-access notice (shown after the Welcome dialogue, before Mood Check-in) -->
@@ -4653,7 +4721,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.15';
+const DASHBOARD_BUILD_VERSION = 'V165.17';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -6564,6 +6632,7 @@ function updateAuthUI(signedIn, displayName) {
   const btnSignIn  = document.getElementById('btnSignIn');
   const btnRefresh = document.getElementById('btnRefresh');
   if (signedIn) {
+    try{ if(typeof adoptOnAuth==='function') adoptOnAuth(); }catch(e){}
     if (btnSignIn)  btnSignIn.style.display  = 'none';
     if (btnRefresh) btnRefresh.disabled       = false;
     /* v108: the header attribution ("Created & Maintained by: Josh Nacional")
@@ -7054,20 +7123,33 @@ function parseConfig(values) {
      Dynamic read of the "CSS Name / Pseudocode" section (A34:B42 today, but
      NOT fixed — supports added/removed rows). Keyed BY pseudocode for lookup. */
   const coMap = {}; const coDupes = []; let coActive = false;
+  /* v165.16: additional maps derived from the SAME Case Owner Mapping section.
+     - cssNameSet: cssNameLower -> CSS Name (lets the IRT/ORT parser accept a dashboard name)
+     - emailMap / emailToCss: new Column C "SAP Login Email" for Adoption & Engagement.
+     Existing cols A (CSS Name) and B (Pseudocode) are read EXACTLY as before. */
+  const cssNameSet = {}; const emailMap = {}; const emailToCss = {}; const emailDupes = []; let coEmailCol = -1;
   for (let i = 0; i < values.length; i++) {
     const a = values[i][0] != null ? String(values[i][0]).trim() : '';
     const b = values[i][1] != null ? String(values[i][1]).trim() : '';
+    const c = values[i][2] != null ? String(values[i][2]).trim() : '';
     if (!coActive) {
-      if (a.toLowerCase() === 'css name' && b.toLowerCase() === 'pseudocode') coActive = true;
+      if (a.toLowerCase() === 'css name' && b.toLowerCase() === 'pseudocode') { coActive = true; if (c.toLowerCase() === 'sap login email') coEmailCol = 2; }
       continue;
     }
-    if (!a && !b) break;              /* end of section */
-    if (!a || !b) continue;           /* skip incomplete row */
+    if (!a && !b && !c) break;        /* end of section */
+    if (!a || !b) continue;           /* skip incomplete row (CSS Name + Pseudocode required, as before) */
     const key = b.toLowerCase().replace(/\s+/g, ' ');
     if (Object.prototype.hasOwnProperty.call(coMap, key)) {
       if (coDupes.indexOf(key) < 0) coDupes.push(key);   /* duplicate pseudocode → ambiguous */
     } else {
       coMap[key] = a;                 /* CSS Name EXACTLY as entered */
+    }
+    cssNameSet[a.toLowerCase().replace(/\s+/g, ' ')] = a;
+    if (coEmailCol >= 0 && c) {
+      const em = c.toLowerCase(); const ck = a.toLowerCase().replace(/\s+/g, ' ');
+      if (!emailMap[ck]) emailMap[ck] = em;
+      if (Object.prototype.hasOwnProperty.call(emailToCss, em)) { if (emailDupes.indexOf(em) < 0) emailDupes.push(em); }
+      else emailToCss[em] = a;
     }
   }
 
@@ -7079,7 +7161,12 @@ function parseConfig(values) {
     curr_month_str:  currMonthStr,
     sf_name_map:     sfMap,
     case_owner_map:  coMap,
-    case_owner_dupes: coDupes
+    case_owner_dupes: coDupes,
+    css_name_set:    cssNameSet,
+    sap_login_email_map: emailMap,
+    email_to_css:    emailToCss,
+    email_dupes:     emailDupes,
+    email_col_present: (coEmailCol >= 0)
   };
 }
 function _defaultConfig() {
@@ -7095,7 +7182,12 @@ function _defaultConfig() {
     curr_month_str:  y  + '-' + String(m).padStart(2,'0'),
     sf_name_map:     {},
     case_owner_map:  {},
-    case_owner_dupes: []
+    case_owner_dupes: [],
+    css_name_set:    {},
+    sap_login_email_map: {},
+    email_to_css:    {},
+    email_dupes:     [],
+    email_col_present: false
   };
 }
 
@@ -10815,6 +10907,8 @@ function _iosMapRows(rows){
   var _cfg=(typeof _lastDashboardData!=='undefined'&&_lastDashboardData)?_lastDashboardData.config:null;
   var coMap=(_cfg&&_cfg.case_owner_map)?_cfg.case_owner_map:{};
   var coDupes=(_cfg&&_cfg.case_owner_dupes)?_cfg.case_owner_dupes:[];
+  var sfMap=(_cfg&&_cfg.sf_name_map)?_cfg.sf_name_map:{};          /* v165.16 full Salesforce name -> dashboard name */
+  var cssSet=(_cfg&&_cfg.css_name_set)?_cfg.css_name_set:{};       /* v165.16 dashboard CSS name identity */
   var result={ summary:null, members:[], headerFound:(headerIdx>=0), missingCols:[], mappingEmpty:(Object.keys(coMap).length===0) };
   if(!colMap) return result;
   result.missingCols=IOS_COLS.filter(function(c){ return colMap[c]<0; });
@@ -10825,11 +10919,16 @@ function _iosMapRows(rows){
   result.summary=sCells?readRow(sCells):null;
   dataRows.forEach(function(c){
     var label=labelCell(c); if(!label) return;
-    if(label.toLowerCase()===IOS_LEAD.toLowerCase()) return;   /* never a member */
+    if(label.toLowerCase()===IOS_LEAD.toLowerCase()) return;   /* never a member (Team Lead summary) */
     var key=label.toLowerCase().replace(/\s+/g,' ');
-    var row=readRow(c); row.pseudocode=label;
-    if(coDupes.indexOf(key)>=0){ row.flag='ambiguous'; row.cssName=''; row.name=''; }
-    else if(coMap[key]!=null){ row.cssName=coMap[key]; row.name=coMap[key]; row.flag=null; }
+    var row=readRow(c); row.pseudocode=label; row.sourceCaseOwner=label;   /* v165.16: preserve original source value */
+    /* v165.16: resolve Support ID OR full Salesforce name OR dashboard name to the SAME canonical CSS identity */
+    if(coDupes.indexOf(key)>=0){ row.flag='ambiguous'; row.cssName=''; row.name=''; result.members.push(row); return; }
+    var resolved=null, via=null;
+    if(coMap[key]!=null){ resolved=coMap[key]; via='pseudocode'; }
+    else if(sfMap[key]!=null && cssSet[String(sfMap[key]).toLowerCase().replace(/\s+/g,' ')]!=null){ resolved=sfMap[key]; via='salesforce-name'; }
+    else if(cssSet[key]!=null){ resolved=cssSet[key]; via='dashboard-name'; }
+    if(resolved!=null){ row.cssName=resolved; row.name=resolved; row.flag=null; row.resolvedVia=via; }
     else { row.flag='unmatched'; row.cssName=''; row.name=''; }
     result.members.push(row);
   });
@@ -10884,10 +10983,10 @@ function _iosRenderPreview(mapped){
   if(ambiguous.length) errs.push(ambiguous.length+' case owner(s) map to a DUPLICATE pseudocode in Config \u2014 resolve the duplicate in Config before applying.');
   var applied=mapped.members.filter(function(m){ return m.cssName; });
 
-  var h='<div class="ios-prev-note">DRAFT &mdash; not yet applied. Displayed CSS Names come only from the Config Case Owner Mapping (pseudocode \u2192 CSS Name).</div>';
+  var h='<div class="ios-prev-note">DRAFT &mdash; not yet applied. Source Case Owner may be a Support ID, a full Salesforce name, or a dashboard name; each is resolved to the Config Case Owner / Salesforce-name mapping (\u2192 CSS Name).</div>';
   if(errs.length) h+='<div class="ios-missing" style="color:#A04000;font-weight:600">'+errs.map(_iosEsc).join('<br>')+'</div>';
-  if(unmatched.length) h+='<div class="ios-missing" style="color:#A04000">'+unmatched.length+' pseudocode(s) have no Config mapping and will be EXCLUDED: '+_iosEsc(unmatched.map(function(m){ return m.pseudocode; }).join(', '))+'</div>';
-  h+='<div class="ios-prev-wrap"><table class="ios-prev-table"><thead><tr><th class="ios-th-name">Pseudocode</th><th class="ios-th-name">CSS Name</th>'+IOS_COLS.map(function(c){ return '<th>'+_iosEsc(c)+'</th>'; }).join('')+'</tr></thead><tbody>';
+  if(unmatched.length) h+='<div class="ios-missing" style="color:#A04000">'+unmatched.length+' source value(s) have no Config mapping (Support ID / Salesforce name / dashboard name) and will be EXCLUDED: '+_iosEsc(unmatched.map(function(m){ return m.sourceCaseOwner||m.pseudocode; }).join(', '))+'</div>';
+  h+='<div class="ios-prev-wrap"><table class="ios-prev-table"><thead><tr><th class="ios-th-name">Source Case Owner</th><th class="ios-th-name">CSS Name</th>'+IOS_COLS.map(function(c){ return '<th>'+_iosEsc(c)+'</th>'; }).join('')+'</tr></thead><tbody>';
   if(mapped.summary){
     h+='<tr class="ios-row-lead"><td class="ios-td-name">'+_iosEsc(IOS_LEAD)+' <span class="ios-lead-tag">summary</span></td><td class="ios-td-name">&mdash;</td>'+
        IOS_COLS.map(function(c){ return '<td>'+_iosEsc(mapped.summary[c]!=null?mapped.summary[c]:'')+'</td>'; }).join('')+'</tr>';
@@ -10896,7 +10995,7 @@ function _iosRenderPreview(mapped){
     var cssCell = (m.flag==='unmatched') ? '<span class="ios-flag-bad">UNMATCHED</span>'
                 : (m.flag==='ambiguous') ? '<span class="ios-flag-bad">AMBIGUOUS</span>'
                 : _iosEsc(m.cssName);
-    h+='<tr><td class="ios-td-name">'+_iosEsc(m.pseudocode)+'</td><td class="ios-td-name">'+cssCell+'</td>'+
+    h+='<tr><td class="ios-td-name">'+_iosEsc(m.sourceCaseOwner||m.pseudocode)+'</td><td class="ios-td-name">'+cssCell+'</td>'+
        IOS_COLS.map(function(c){ return '<td>'+_iosEsc(m[c]!=null?m[c]:'')+'</td>'; }).join('')+'</tr>';
   });
   h+='</tbody></table></div>';
@@ -10924,7 +11023,7 @@ async function iosConfirmApply(){
   var btn=document.getElementById('ios-confirm-btn'); if(btn&&btn.disabled) return;
   if(!_iosDraft || _iosDraft._block){ return; }
   var summary={}; IOS_COLS.forEach(function(c){ summary[c]=(_iosDraft.summary&&_iosDraft.summary[c]!=null)?_iosDraft.summary[c]:''; });
-  var members=(_iosDraft._applied||[]).map(function(m){ var o={ pseudocode:m.pseudocode, cssName:m.cssName, name:m.cssName }; IOS_COLS.forEach(function(c){ o[c]=(m[c]!=null)?m[c]:''; }); return o; });
+  var members=(_iosDraft._applied||[]).map(function(m){ var o={ pseudocode:m.pseudocode, sourceCaseOwner:(m.sourceCaseOwner||m.pseudocode), resolvedVia:(m.resolvedVia||null), cssName:m.cssName, name:m.cssName }; IOS_COLS.forEach(function(c){ o[c]=(m[c]!=null)?m[c]:''; }); return o; });
   var snap={ schema:2, cols:IOS_COLS.slice(), capturedAt:new Date().toISOString(), savedBy:_iosUser(), summary:summary, members:members };
   if(btn){ btn.disabled=true; btn.textContent='Saving\u2026'; } _iosErr('');
   try{
@@ -11626,6 +11725,7 @@ function switchTab(tab) {
   /* Wrap the existing show / lazy-load logic so it can be deferred */
   const doSwitch = () => {
     try{ paLeaveTab(); }catch(e){}
+    try{ if(typeof adoptVisit==='function') adoptVisit(tab); }catch(e){}
     const perf  = document.getElementById('section-performance');
     const leave = document.getElementById('section-leave');
     const caf   = document.getElementById('section-caf');
@@ -16954,6 +17054,265 @@ window.cmaSave=async function(){
   }catch(e){ cmaErr('Could not save: '+(e&&e.message||'unknown error')+'. Your entries are kept \u2014 please try again.'); cmaToast('Save failed.',true); }
   finally{ _cmaBusy=false; if(btn){ btn.disabled=false; btn.textContent='Save Changes'; } }
 };
+
+})();
+</script>
+<script>
+/* ===================== Adoption & Engagement — passive usage tracking (v165.16) =====================
+   Records ONLY: authenticated dashboard sessions + which of the 5 top-level modules were opened.
+   Identity comes from Config "Case Owner Mapping" Column C (SAP Login Email) via TK.email();
+   Josh via existing JOSH_EMAIL/_isJoshUser() (shown as Team Lead/Admin, included in totals,
+   excluded from the 7-CSS denominator). Per-member monthly JSON shards; keyed by immutable
+   sessionId; ETag/If-Match + merge-union concurrency; offline queue; async & non-blocking.
+   Does NOT track data entries, leave submissions, clicks, keystrokes, tokens, IP, or dwell time. */
+(function(){
+'use strict';
+var AD_PARENT='adoption';
+var AD_MODULES=['performance','leave','caf','el','peer'];
+var AD_MODLABEL={performance:'Performance Dashboard',leave:'Leave Planner',caf:'Client Assignment File',el:'eLearning Compliance',peer:'Peer Appreciation'};
+var _adSession=null;          /* in-memory current session {start,last,dates:{},modules:{}} */
+var _adWriteTimer=null;
+var _adCharts={};
+
+function _adCfg(){ try{ return (typeof _lastDashboardData!=='undefined'&&_lastDashboardData)?_lastDashboardData.config:null; }catch(e){ return null; } }
+function _adManilaDate(d){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(d||new Date()); }catch(e){ return (d||new Date()).toISOString().slice(0,10); } }
+function _adMonth(dateStr){ return (dateStr||_adManilaDate()).slice(0,7); }
+function _adSafeKey(s){ return String(s||'').replace(/[^A-Za-z0-9 _-]/g,'').replace(/\s+/g,' ').trim(); }
+
+/* identity: {email, role:'CSS'|'TL'|null, key, displayName, flag} */
+function _adIdentity(){
+  var email=''; try{ email=(TK.email()||'').trim().toLowerCase(); }catch(e){}
+  if(!email) return {email:'',role:null,flag:'no-auth'};
+  try{ if(typeof _isJoshUser==='function' && _isJoshUser()) return {email:email,role:'TL',key:'Josh',displayName:'Josh Nacional'}; }catch(e){}
+  var cfg=_adCfg();
+  var map=(cfg&&cfg.email_to_css)?cfg.email_to_css:{};
+  var dupes=(cfg&&cfg.email_dupes)?cfg.email_dupes:[];
+  if(dupes.indexOf(email)>=0) return {email:email,role:null,flag:'duplicate-email'};
+  if(map[email]) return {email:email,role:'CSS',key:map[email],displayName:map[email]};
+  return {email:email,role:null,flag:'unmapped'};
+}
+
+function _adSid(){
+  try{ var s=sessionStorage.getItem('tj_adopt_sid'); if(s) return s;
+    var sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('s-'+Date.now()+'-'+Math.random().toString(36).slice(2,10));
+    sessionStorage.setItem('tj_adopt_sid',sid); return sid;
+  }catch(e){ return 's-'+Date.now(); }
+}
+
+/* ---------- recording ---------- */
+window.adoptOnAuth=function(){
+  try{
+    var id=_adIdentity(); if(!id.role){ return; }           /* unmapped / dup / no-auth: do not attribute */
+    var now=new Date().toISOString();
+    if(!_adSession){ _adSession={start:now,last:now,dates:{},modules:{}}; }
+    _adSession.last=now; _adSession.dates[_adManilaDate()]=true;
+    _adSession.modules.performance=true;                    /* landing on the dashboard = Performance visit */
+    _adQueueWrite();
+  }catch(e){ /* tracking must never break the dashboard */ }
+};
+
+window.adoptVisit=function(tab){
+  try{
+    if(AD_MODULES.indexOf(tab)<0) return;                   /* only the 5 top-level modules */
+    var id=_adIdentity(); if(!id.role) return;
+    if(!_adSession){ window.adoptOnAuth(); if(!_adSession) return; }
+    if(_adSession.modules[tab]===true) return;              /* once per session (no inflation) */
+    _adSession.modules[tab]=true; _adSession.last=new Date().toISOString();
+    _adQueueWrite();
+  }catch(e){}
+};
+
+function _adQueueWrite(){ if(_adWriteTimer) clearTimeout(_adWriteTimer); _adWriteTimer=setTimeout(function(){ _adPersist(); },1500); }
+try{ window.addEventListener('pagehide',function(){ try{ _adPersist(); }catch(e){} }); }catch(e){}
+
+/* snapshot of the current session for merge */
+function _adSnap(){ return { start:_adSession.start, last:_adSession.last, dates:Object.keys(_adSession.dates), modules:Object.assign({},_adSession.modules) }; }
+function _adOfflineKey(id,month){ return 'tj_adopt_q_'+id.key+'_'+month; }
+function _adQueueOffline(id,month,snap){ try{ localStorage.setItem(_adOfflineKey(id,month),JSON.stringify(snap)); }catch(e){} }
+function _adDrainOffline(id,month){ try{ var r=localStorage.getItem(_adOfflineKey(id,month)); localStorage.removeItem(_adOfflineKey(id,month)); return r?JSON.parse(r):null; }catch(e){ return null; } }
+
+/* merge our session (keyed by sid) into the file store; union dates + OR modules (idempotent) */
+function _adMerge(store,sid,id,month,snap){
+  if(!store||typeof store!=='object') store={};
+  if(store.schema==null) store.schema=1;
+  store.member=id.displayName; store.email=id.email; store.role=id.role; store.month=month;
+  if(!store.sessions) store.sessions={};
+  var cur=store.sessions[sid]||{start:snap.start,last:snap.last,dates:[],modules:{}};
+  var dates={}; (cur.dates||[]).concat(snap.dates||[]).forEach(function(d){ if(d) dates[d]=true; });
+  var mods=Object.assign({},cur.modules||{}); Object.keys(snap.modules||{}).forEach(function(k){ if(snap.modules[k]) mods[k]=true; });
+  store.sessions[sid]={ start:(cur.start&&cur.start<snap.start?cur.start:snap.start), last:(cur.last&&cur.last>snap.last?cur.last:snap.last), dates:Object.keys(dates), modules:mods };
+  return store;
+}
+
+async function _adItemMeta(token,path){ try{ return await graphGet('/drives/'+excelDriveId+'/items/'+lpDataFolderId+':/'+path+'?$select=id,eTag',token); }catch(e){ return null; } }
+async function _adReadContent(token,path){ var url='https://graph.microsoft.com/v1.0/drives/'+excelDriveId+'/items/'+lpDataFolderId+':/'+path+':/content'; var r=await fetch(url,{headers:{'Authorization':'Bearer '+token}}); if(r.status===404) return null; if(!r.ok) throw new Error('read '+r.status); return await r.json(); }
+
+async function _adPersist(){
+  if(!_adSession) return;
+  var id=_adIdentity(); if(!id.role) return;
+  var month=_adMonth(); var sid=_adSid();
+  var path=AD_PARENT+'/'+_adSafeKey(id.key)+'/'+month+'.json';
+  var snap=_adSnap();
+  try{
+    if(typeof excelDriveId==='undefined'||!excelDriveId||!lpDataFolderId){ if(typeof lpResolveDataFolder==='function'){ var tk0=await getToken(); await lpResolveDataFolder(tk0); } }
+  }catch(e){}
+  if(typeof excelDriveId==='undefined'||!excelDriveId||!lpDataFolderId){ _adQueueOffline(id,month,snap); return; }
+  var token; try{ token=await getToken(); }catch(e){ _adQueueOffline(id,month,snap); return; }
+
+  /* fold any previously-queued offline snapshot for this member/month */
+  var off=_adDrainOffline(id,month);
+  for(var attempt=0; attempt<4; attempt++){
+    try{
+      var meta=await _adItemMeta(token,path);
+      var store=null; try{ store=await _adReadContent(token,path); }catch(e){ store=null; }
+      if(off){ store=_adMerge(store,sid,id,month,off); }
+      store=_adMerge(store,sid,id,month,snap);
+      var url='https://graph.microsoft.com/v1.0/drives/'+excelDriveId+'/items/'+lpDataFolderId+':/'+path+':/content';
+      var headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'};
+      if(meta&&meta.eTag) headers['if-match']=meta.eTag; else headers['if-none-match']='*';
+      var pr=await fetch(url,{method:'PUT',headers:headers,body:JSON.stringify(store)});
+      if(pr.status===412){ continue; }                      /* concurrent write — re-read & retry */
+      if(!pr.ok) throw new Error('write '+pr.status);
+      return;                                                /* success */
+    }catch(e){ if(attempt===3){ _adQueueOffline(id,month,snap); return; } }
+  }
+  _adQueueOffline(id,month,snap);
+}
+
+/* ---------- reporting ---------- */
+async function _adReadAll(month){
+  var token=await getToken();
+  if(typeof lpResolveDataFolder==='function' && !lpDataFolderId) await lpResolveDataFolder(token);
+  var members=[];
+  var kids=await graphGet('/drives/'+excelDriveId+'/items/'+lpDataFolderId+':/'+AD_PARENT+':/children?$select=id,name,folder',token).catch(function(){ return null; });
+  var folders=(kids&&kids.value)?kids.value.filter(function(x){ return x.folder; }):[];
+  for(var i=0;i<folders.length;i++){
+    try{ var store=await _adReadContent(token,AD_PARENT+'/'+folders[i].name+'/'+month+'.json'); if(store&&store.sessions) members.push(store); }catch(e){}
+  }
+  return members;
+}
+
+function _adAggregate(stores){
+  var rows=[]; var moduleUsers={}, moduleSessions={}; AD_MODULES.forEach(function(m){ moduleUsers[m]={}; moduleSessions[m]=0; });
+  var allDates={}, totalSessions=0; var cssActive={};
+  stores.forEach(function(st){
+    var sids=Object.keys(st.sessions||{}); if(!sids.length) return;
+    var dates={}, mods={}, last=null, firstStart=null;
+    sids.forEach(function(sid){ var s=st.sessions[sid]; totalSessions++;
+      (s.dates||[]).forEach(function(d){ dates[d]=true; allDates[d]=true; });
+      Object.keys(s.modules||{}).forEach(function(m){ if(s.modules[m]){ mods[m]=true; if(moduleUsers[m]!=null){ moduleUsers[m][st.member]=true; moduleSessions[m]++; } } });
+      if(s.last&&(!last||s.last>last)) last=s.last;
+      if(s.start&&(!firstStart||s.start<firstStart)) firstStart=s.start;
+    });
+    if(st.role==='CSS') cssActive[st.member]=true;
+    rows.push({ member:st.member, email:st.email, role:st.role, sessions:sids.length, activeDays:Object.keys(dates).length,
+      firstActive:firstStart?firstStart.slice(0,10):'', lastActive:last?last.slice(0,10):'', modules:mods });
+  });
+  rows.sort(function(a,b){ if(a.role!==b.role) return a.role==='TL'?1:-1; return b.sessions-a.sessions; });
+  return { rows:rows, moduleUsers:moduleUsers, moduleSessions:moduleSessions, totalSessions:totalSessions, activeDays:Object.keys(allDates).length, cssActiveCount:Object.keys(cssActive).length };
+}
+
+function _adCssDenominator(){ var cfg=_adCfg(); try{ var vals={}; var m=(cfg&&cfg.case_owner_map)||{}; Object.keys(m).forEach(function(k){ vals[String(m[k]).toLowerCase()]=true; }); var n=Object.keys(vals).length; return n>0?n:7; }catch(e){ return 7; } }
+
+function _adMonthOptions(){
+  var months={}; months[_adMonth()]=true;
+  try{ if(typeof _availableMonths!=='undefined'&&_availableMonths) _availableMonths.forEach(function(m){ months[m]=true; }); }catch(e){}
+  return Object.keys(months).sort().reverse();
+}
+
+window.adoptMonthChange=function(){ window.adoptRenderReport(); };
+
+window.adoptRenderReport=async function(){
+  var root=document.getElementById('adopt-report'); if(!root) return;
+  var sel=document.getElementById('adopt-month');
+  var month=(sel&&sel.value)||_adMonth();
+  if(sel && !sel.options.length){ sel.innerHTML=_adMonthOptions().map(function(m){ return '<option value="'+m+'">'+m+'</option>'; }).join(''); sel.value=month; }
+  var status=document.getElementById('adopt-status'); if(status) status.textContent='Loading '+month+'…';
+  var stores=[]; try{ stores=await _adReadAll(month); }catch(e){ if(status) status.textContent='Could not load adoption data.'; root.innerHTML='<div class="adopt-flag">Could not read adoption records. Ensure the adoption folder exists and you have Read access.</div>'; return; }
+  var agg=_adAggregate(stores); var denom=_adCssDenominator();
+  var rate=denom>0?Math.round((agg.cssActiveCount/denom)*100):0;
+
+  /* identity / config flags */
+  var flags=[]; var id=_adIdentity();
+  if(id.flag==='unmapped') flags.push('Your sign-in email ('+id.email+') is not in the Config SAP Login Email column, so your usage is not being recorded. Ask Josh to add it.');
+  if(id.flag==='duplicate-email') flags.push('Your sign-in email maps to more than one CSS row in Config \u2014 fix the duplicate before activity is attributed.');
+  var cfg=_adCfg(); if(cfg&&cfg.email_dupes&&cfg.email_dupes.length) flags.push('Config has duplicate SAP Login Email value(s): '+cfg.email_dupes.join(', ')+'.');
+  if(cfg&&cfg.email_col_present===false) flags.push('The "SAP Login Email" column was not found in the Config Case Owner Mapping \u2014 adoption tracking cannot map members until it is added.');
+
+  var _IC={
+    members:'<svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm-8 0A3 3 0 1 0 5 8a3 3 0 0 0 3 3zm0 2c-2.7 0-8 1.3-8 4v3h10v-3c0-1 .4-1.9 1-2.6C9.9 13.1 8.7 13 8 13zm8 0c-.3 0-.7 0-1.1.1 1.3 1 1.1 2 1.1 2.9v3h8v-3c0-2.7-5.3-4-8-4z"/></svg>',
+    sessions:'<svg viewBox="0 0 24 24"><path d="M3 3h2v16h16v2H3V3zm4 10h2v4H7v-4zm4-4h2v8h-2V9zm4-4h2v12h-2V5zm4 6h2v6h-2v-6z"/></svg>',
+    days:'<svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2zm13 8H4v10h16V10zM6 6v2h12V6H6z"/></svg>',
+    tracked:'<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.3 0-8 1.7-8 5v3h16v-3c0-3.3-4.7-5-8-5z"/></svg>'
+  };
+  var kpis=[
+    {ic:_IC.members,k:'Unique CSS Members',v:agg.cssActiveCount+' / '+denom,s:'CSS adoption: '+rate+'%'},
+    {ic:_IC.sessions,k:'Total Sessions',v:String(agg.totalSessions),s:'All users (incl. Team Lead)'},
+    {ic:_IC.days,k:'Active Days',v:String(agg.activeDays),s:'Distinct Manila dates'},
+    {ic:_IC.tracked,k:'Members Tracked',v:String(agg.rows.length),s:'With \u22651 session this month'}
+  ];
+  var h='';
+  if(flags.length) h+='<div class="adopt-flag">'+flags.map(function(f){return _adEsc(f);}).join('<br>')+'</div>';
+  h+='<div class="adopt-kpis">'+kpis.map(function(c){ return '<div class="adopt-kpi"><div class="ic">'+c.ic+'</div><div class="tx"><div class="k">'+c.k+'</div><div class="v">'+c.v+'</div><div class="s">'+_adEsc(c.s)+'</div></div></div>'; }).join('')+'</div>';
+
+  h+='<div class="adopt-grid">';
+  /* member table */
+  h+='<div class="adopt-card"><div class="sec-hdr">Dashboard Adoption \u2014 by member</div>'+
+     '<table class="adopt-tbl"><thead><tr><th>Member</th><th>Role</th><th class="n">Sessions</th><th class="n">Active&nbsp;Days</th><th>First&nbsp;Active</th><th>Last&nbsp;Active</th></tr></thead><tbody>'+
+     (agg.rows.length?agg.rows.map(function(r){ return '<tr><td>'+_adEsc(r.member)+(r.role==='TL'?'<span class="adopt-tag tl">Team Lead/Admin</span>':'')+'</td><td>'+(r.role==='TL'?'TL/Admin':'CSS')+'</td><td class="n">'+r.sessions+'</td><td class="n">'+r.activeDays+'</td><td>'+(r.firstActive||'\u2014')+'</td><td>'+(r.lastActive||'\u2014')+'</td></tr>'; }).join(''):'<tr><td colspan="6" style="color:#9B8FC0">No recorded sessions for '+_adEsc(month)+' yet.</td></tr>')+
+     '</tbody></table><div class="adopt-note">Sessions &asymp; successful sign-ins under this design (one per browser session).</div></div>';
+  /* module utilization */
+  h+='<div class="adopt-card"><div class="sec-hdr">Module Utilization</div>'+
+     '<table class="adopt-tbl"><thead><tr><th>Module</th><th class="n">Unique&nbsp;Members</th><th class="n">Sessions&nbsp;That&nbsp;Opened&nbsp;This&nbsp;Module</th></tr></thead><tbody>'+
+     AD_MODULES.map(function(m){ return '<tr><td>'+_adEsc(AD_MODLABEL[m])+'</td><td class="n">'+Object.keys(agg.moduleUsers[m]).length+'</td><td class="n">'+agg.moduleSessions[m]+'</td></tr>'; }).join('')+
+     '</tbody></table><div class="chart-wrap" style="height:176px;margin-top:10px"><canvas id="adopt-ch-mod"></canvas></div><div class="adopt-note">Bars show <b>Sessions That Opened This Module</b>.</div></div>';
+  h+='</div>';
+
+  /* member-by-module matrix */
+  h+='<div class="adopt-card" style="margin-top:16px"><div class="sec-hdr">Member \u00d7 Module</div>'+
+     '<table class="adopt-tbl"><thead><tr><th>Member</th>'+AD_MODULES.map(function(m){ return '<th class="n">'+_adEsc(AD_MODLABEL[m])+'</th>'; }).join('')+'</tr></thead><tbody>'+
+     (agg.rows.length?agg.rows.map(function(r){ return '<tr><td>'+_adEsc(r.member)+(r.role==='TL'?'<span class="adopt-tag tl">TL</span>':'')+'</td>'+AD_MODULES.map(function(m){ return '<td class="n">'+(r.modules[m]?'<span class="adopt-yes">\u2713</span>':'<span class="adopt-no">\u2014</span>')+'</td>'; }).join('')+'</tr>'; }).join(''):'<tr><td colspan="6" style="color:#9B8FC0">No data.</td></tr>')+
+     '</tbody></table></div>';
+
+  root.innerHTML=h;
+  if(status) status.textContent=month+' \u2014 '+agg.totalSessions+' sessions';
+
+  /* charts (Chart.js, if available) */
+  try{
+    if(window.Chart){
+      if(_adCharts.mod){ _adCharts.mod.destroy(); }
+      var ctx=document.getElementById('adopt-ch-mod');
+      if(ctx){
+        var sVals=AD_MODULES.map(function(m){ return agg.moduleSessions[m]||0; });   /* v165.17: Sessions, not members */
+        var sMax=Math.max.apply(null, sVals.concat([0]));
+        var axMax=sMax<=5?5:Math.ceil((sMax*1.12)/5)*5;                               /* headroom for end labels */
+        var valLabels={ id:'adValLabels', afterDatasetsDraw:function(c){ var g=c.ctx, meta=c.getDatasetMeta(0), ds=c.data.datasets[0]; g.save(); g.font='700 11px "72",Arial,sans-serif'; g.textBaseline='middle';
+          meta.data.forEach(function(bar,i){ var v=ds.data[i]; var w=bar.x-bar.base;
+            if(w>=26){ g.fillStyle='#FFFFFF'; g.textAlign='right'; g.fillText(String(v), bar.x-7, bar.y); }
+            else { g.fillStyle='#4327B8'; g.textAlign='left'; g.fillText(String(v), bar.x+6, bar.y); } }); g.restore(); } };
+        _adCharts.mod=new Chart(ctx,{type:'bar',
+          data:{labels:AD_MODULES.map(function(m){return AD_MODLABEL[m];}),datasets:[{label:'Sessions',data:sVals,backgroundColor:'#7E3FF2',borderRadius:3,barThickness:16}]},
+          options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,layout:{padding:{right:14}},
+            plugins:{legend:{display:false},tooltip:{enabled:true},datalabels:{display:false}},
+            scales:{x:{beginAtZero:true,max:axMax,ticks:{precision:0,stepSize:(axMax<=5?1:Math.ceil(axMax/5)),color:'#8A7FB0'},grid:{color:'rgba(123,88,255,.12)'}},
+                    y:{ticks:{color:'#4A3B78',font:{size:10}},grid:{display:false}}}},
+          plugins:[valLabels]});
+      }
+    }
+  }catch(e){}
+};
+function _adEsc(s){ var d=document.createElement('div'); d.textContent=(s==null?'':String(s)); return d.innerHTML; }
+
+/* ---------- top-down drawer controls (UI only — no tracking side effects) ---------- */
+function _adoptEsc(e){ if(e.key==='Escape'||e.key==='Esc') window.adoptCloseDrawer(); }
+window.adoptOpenDrawer=function(){
+  var ov=document.getElementById('adopt-ov'); if(!ov) return;   /* v165.17: full-screen blur; panel floats centered via CSS */
+  ov.classList.add('open');
+  try{ if(typeof window.adoptRenderReport==='function') window.adoptRenderReport(); }catch(e){}
+  document.addEventListener('keydown', _adoptEsc);
+};
+window.adoptCloseDrawer=function(){ var ov=document.getElementById('adopt-ov'); if(ov) ov.classList.remove('open'); document.removeEventListener('keydown', _adoptEsc); };
+window.adoptToggleDrawer=function(){ var ov=document.getElementById('adopt-ov'); if(ov && ov.classList.contains('open')) window.adoptCloseDrawer(); else window.adoptOpenDrawer(); };
 
 })();
 </script>
