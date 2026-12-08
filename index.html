@@ -4721,7 +4721,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.17';
+const DASHBOARD_BUILD_VERSION = 'V165.18';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -16643,7 +16643,7 @@ function csatBuild(){
   if(_csatBuilt) return; var root=document.getElementById('csat-root'); if(!root) return; _csatBuilt=true;
   var pseudoOpts=(typeof QUAL_PSEUDOS!=='undefined'?QUAL_PSEUDOS:[]).map(function(x){ return '<option value="'+csatEsc(x)+'"></option>'; }).join('');
   var timeHours=''; for(var hH=1;hH<=12;hH++){ timeHours+='<option value="'+hH+'">'+hH+'</option>'; }
-  var timeMins=''; for(var mM=0;mM<60;mM+=5){ var mm=('0'+mM).slice(-2); timeMins+='<option value="'+mm+'">'+mm+'</option>'; }
+  var timeMins=''; for(var mM=0;mM<60;mM+=1){ var mm=('0'+mM).slice(-2); timeMins+='<option value="'+mm+'">'+mm+'</option>'; }   /* v165.18: 1-minute increments (00-59); no rounding/snapping */
   function timeSel(id){ return '<div class="csat-time"><select class="csat-select" id="'+id+'-h"><option value="">hh</option>'+timeHours+'</select><select class="csat-select" id="'+id+'-m"><option value="">mm</option>'+timeMins+'</select><select class="csat-select" id="'+id+'-ap"><option value="">AM/PM</option><option value="AM">AM</option><option value="PM">PM</option></select></div>'; }
   var html=''
    +'<div class="csat-ov" id="csat-ov" onclick="csatOverlayClick(event)"><div class="csat-drawer" role="dialog" aria-modal="true" aria-labelledby="csat-title" onclick="event.stopPropagation()">'
