@@ -682,6 +682,36 @@ html[data-theme="dark"] .mgmt-status-err{color:#FF9A8A}
 .mgmt-sub{font-size:10px;font-weight:800;color:var(--ct);margin:4px 0 7px;padding-top:7px;border-top:1px dashed var(--cd)}
 @media(max-width:560px){.mgmt-grid5{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.mood-panel{animation:none}.mood-opt:hover{transform:none}}
+/* v165.22: weekly mood check-in as a small NON-MODAL floating card (no backdrop, no dashboard blur) */
+.mood-float{position:fixed;right:20px;bottom:20px;width:340px;max-width:calc(100vw - 40px);z-index:1250;background:#fff;border:1px solid #E6DEFF;border-top:3px solid #5D36FF;border-radius:16px;box-shadow:0 18px 50px rgba(29,19,64,.28);padding:14px 16px 13px;display:none;opacity:0;transform:translateY(16px);transition:opacity .28s ease,transform .28s ease}
+.mood-float.open{display:block;opacity:1;transform:none}
+html[data-theme="dark"] .mood-float{background:#1f1640;border-color:#372a63;border-top-color:#7E57FF}
+.mood-float-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.mood-float-t{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#6B2FD6}
+html[data-theme="dark"] .mood-float-t{color:#c9bdf0}
+.mood-float-x{margin-left:auto;width:24px;height:24px;border:none;border-radius:50%;background:#EDE6FF;color:#6B2FD6;font-size:12px;line-height:1;cursor:pointer}
+.mood-float-x:hover{background:#DDD2F7}
+html[data-theme="dark"] .mood-float-x{background:#2a1f52;color:#c9bdf0}
+.mood-float .mood-panel{margin-top:0;max-width:none;text-align:left;animation:none}
+.mood-float .mood-q{color:#2E1F6B;font-size:14px;margin-bottom:10px}
+html[data-theme="dark"] .mood-float .mood-q{color:#E7DEFF}
+.mood-float .mood-scale{gap:6px;margin-bottom:10px}
+.mood-float .mood-opt{width:56px;padding:7px 4px;background:#F2EEFF;border:1px solid #E1D8FB}
+.mood-float .mood-opt:hover{background:#E7E0FF}
+.mood-float .mood-emoji{font-size:22px}
+.mood-float .mood-lbl{color:#5B4B86}
+html[data-theme="dark"] .mood-float .mood-opt{background:#2a1f52;border-color:#3d2e6b}
+html[data-theme="dark"] .mood-float .mood-lbl{color:#c9bdf0}
+.mood-float .mood-msg{color:#2E1F6B;background:#F4F0FF;border:1px solid #DED2FA;font-size:12.5px;padding:11px 13px}
+html[data-theme="dark"] .mood-float .mood-msg{color:#E7DEFF;background:#241a47;border-color:#3d2e6b}
+.mood-float .mood-privacy{color:#9B8FC0;margin-bottom:10px;text-align:left}
+.mood-float .mood-actions{justify-content:flex-end}
+.mood-float .mood-skip,.mood-float .mood-replay{color:#6B2FD6;border-color:#D9CFF7;background:#fff}
+.mood-float .mood-skip:hover,.mood-float .mood-replay:hover{background:#F2EEFF}
+.mood-float .mood-continue{background:#5D36FF;color:#fff;border-color:#5D36FF}
+.mood-float .mood-continue:hover{background:#4A2BD0}
+@media(max-width:600px){.mood-float{right:10px;left:10px;bottom:10px;width:auto}}
+@media(prefers-reduced-motion:reduce){.mood-float{transition:none}}
 
 /* ── Center logo — 170 px circular badge (clear radius = 95 px, gap 10 px) */
 .wl-center-logo{
@@ -4485,7 +4515,7 @@ html[data-theme="dark"] .adopt-kpi .v{color:#E7DEFF}
 
     <!-- v160: Christmas welcome message (shown only when the seasonal theme is active) -->
     <div class="xmas-welcome-msg" id="xmas-welcome-msg"><div class="xmas-wl-1">Welcome to Team Josh Executive Dashboard</div><div class="xmas-wl-2">Merry Christmas! <span aria-hidden="true">🎄</span></div></div>
-    <!-- v146 (E1): optional, ephemeral daily mood check-in (nothing is recorded) -->
+    <!-- v146 (E1) / v165.22: optional, ephemeral WEEKLY mood check-in shown as a non-modal floating card (nothing is recorded) -->
     <div class="mood-panel" id="mood-panel" style="display:none">
       <div class="mood-q" id="mood-q">How are you feeling today?</div>
       <div class="mood-scale" id="mood-scale">
@@ -4732,7 +4762,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.21';
+const DASHBOARD_BUILD_VERSION = 'V165.22';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -5523,18 +5553,20 @@ async function _welcomeAndLoad() {
     await _wlRunSequence();
     await dataPromise;            /* ensure full dashboard is ready before reveal */
     try { await _hannahDelegNotice(); } catch(e) { console.warn('[Deleg] notice skipped:', e && e.message); }  /* v166: Hannah delegated-access notice (eligible only) */
-    try { await _moodCheckin(); } catch(e) { console.warn('[Mood] check-in skipped:', e && e.message); }  /* v146 (E1): optional ephemeral step */
   } catch(e) {
     console.error('[Welcome] Load error during welcome:', e);
     showToast('Dashboard load failed: ' + (e.message || 'unknown error'));
   } finally {
-    await _hideWelcomeOverlay();
+    await _hideWelcomeOverlay();   /* reveal + make dashboard interactive BEFORE the (non-blocking) check-in */
   }
-  try{ _xmasWelcomeCelebrate(); }catch(e){}   /* v160: festive welcome celebration (only when seasonal theme active) */
-  try{ _xmusWelcomeStart(); }catch(e){}   /* v162: Christmas music begins ONLY after the welcome/Mood flow completes */
-  try{ yorInit(); yorFirstRunMaybe(); }catch(e){}   /* YOR: show companion / first-run selection after the welcome flow */
-  try{ wnMaybeShow(); }catch(e){}   /* v131: What's New after welcome */
-  try{ wnRefreshIndicator(); }catch(e){}   /* v134: balloon indicator */
+  /* v165.22: weekly, NON-BLOCKING floating check-in AFTER the dashboard is interactive.
+     Nothing in initialization awaits the response; the queued post-welcome items
+     (Christmas music, YOR first-run, What's New) run only once it is dismissed, so
+     they never overlap the prompt. No loadAndBuild / Salesforce / Graph calls here. */
+  try {
+    if (_moodShouldShow()) { _moodCheckin(function(){ _runPostWelcome(); }); }
+    else { _runPostWelcome(); }
+  } catch(e) { console.warn('[Mood] check-in skipped:', e && e.message); _runPostWelcome(); }
 }
 
 function _showWelcomeOverlay() {
@@ -5578,7 +5610,7 @@ async function _hideWelcomeOverlay(immediate) {
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
-   v146 (E1) — EPHEMERAL DAILY MOOD CHECK-IN
+   v146 (E1) / v165.22 — EPHEMERAL WEEKLY MOOD CHECK-IN (non-modal floating card)
    Optional, warm, NOT recorded anywhere (no OneDrive/JSON/Excel/localStorage/
    performance records). The selected rating lives only in a local variable and
    is discarded on completion. Reuses the existing Choose Voice voice via _wlSpeak.
@@ -5649,6 +5681,33 @@ let _moodLast = {};
 let _moodResolve = null;
 let _moodCurrentText = '';
 
+/* v165.22: weekly (Monday-start ISO week), per-user (TK.email) suppression — device-local, nothing recorded */
+function _moodWeekKey(){ var em=''; try{ em=(TK.email()||'').trim().toLowerCase(); }catch(e){} return 'tj_mood_week_'+(em||'anon'); }
+function _moodCurrentWeek(){
+  var d; try { d = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'})); } catch(e){ d = new Date(); }
+  var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  var day = (t.getUTCDay()+6)%7; t.setUTCDate(t.getUTCDate()-day+3);   /* Monday-start ISO week: shift to Thursday */
+  var firstThu = new Date(Date.UTC(t.getUTCFullYear(),0,4));
+  var week = 1 + Math.round(((t - firstThu)/86400000 - 3 + ((firstThu.getUTCDay()+6)%7))/7);
+  return t.getUTCFullYear()+'-W'+('0'+week).slice(-2);
+}
+function _moodShouldShow(){ try{ return localStorage.getItem(_moodWeekKey()) !== _moodCurrentWeek(); }catch(e){ return true; } }
+function _moodMarkWeek(){ try{ localStorage.setItem(_moodWeekKey(), _moodCurrentWeek()); }catch(e){} }
+function _moodEnsureFloat(){
+  var fl = document.getElementById('mood-float'); if (fl) return fl;
+  fl = document.createElement('div'); fl.id='mood-float'; fl.className='mood-float';
+  fl.setAttribute('role','dialog'); fl.setAttribute('aria-label','Weekly Mood Check-in'); fl.setAttribute('aria-live','polite');
+  fl.innerHTML='<div class="mood-float-h"><span class="mood-float-t">Weekly Mood Check-in</span><button class="mood-float-x" type="button" onclick="_moodDone(true)" aria-label="Dismiss">&#x2715;</button></div>';
+  document.body.appendChild(fl); return fl;
+}
+/* v165.22: post-welcome queue runs AFTER the check-in is dismissed (or immediately if not shown) */
+function _runPostWelcome(){
+  try{ _xmasWelcomeCelebrate(); }catch(e){}
+  try{ _xmusWelcomeStart(); }catch(e){}
+  try{ yorInit(); yorFirstRunMaybe(); }catch(e){}
+  try{ wnMaybeShow(); }catch(e){}
+  try{ wnRefreshIndicator(); }catch(e){}
+}
 function _moodPickMsg(r){
   var arr = _MOOD_MSGS[r] || []; if (!arr.length) return '';
   var idx = Math.floor(Math.random() * arr.length);
@@ -5668,24 +5727,28 @@ function _moodPick(r){
 }
 function _moodReplay(){ if (_moodCurrentText) { try { _wlSpeak(_moodCurrentText); } catch(_) {} } }
 function _moodDone(){
+  var fl = document.getElementById('mood-float'); if (fl) fl.classList.remove('open');
   var p = document.getElementById('mood-panel'); if (p) p.style.display = 'none';
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(_) {}
   _moodCurrentText = '';
-  var r = _moodResolve; _moodResolve = null; if (r) r();
+  _moodMarkWeek();                       /* v165.22: suppress for the rest of the ISO week (Submit OR Skip) */
+  var r = _moodResolve; _moodResolve = null; if (r) { try{ r(); }catch(e){} }   /* then release the queued post-welcome items */
 }
-function _moodCheckin(){
-  return new Promise(function(resolve){
-    var p = document.getElementById('mood-panel');
-    if (!p) { resolve(); return; }
-    _moodResolve = resolve;
-    var scale = document.getElementById('mood-scale'); if (scale) scale.style.display = '';
-    var m = document.getElementById('mood-msg'); if (m) { m.style.display = 'none'; m.textContent = ''; }
-    var rep = document.getElementById('mood-replay'); if (rep) rep.style.display = 'none';
-    var cont = document.getElementById('mood-continue'); if (cont) cont.style.display = 'none';
-    var skip = document.getElementById('mood-skip'); if (skip) skip.style.display = '';
-    p.style.display = 'block'; p.scrollTop = 0;
-    try { _wlSpeak('How are you feeling today?'); } catch(_) {}
-  });
+function _moodCheckin(onDone){
+  /* v165.22: NON-MODAL floating card shown AFTER the dashboard is interactive. onDone fires on dismiss. */
+  var p = document.getElementById('mood-panel');
+  var fl = _moodEnsureFloat();
+  if (!p || !fl) { if (onDone) { try{ onDone(); }catch(e){} } return; }
+  _moodResolve = onDone || null;
+  if (p.parentNode !== fl) fl.appendChild(p);   /* relocate the existing panel into the floating card (handlers/markup reused) */
+  var scale = document.getElementById('mood-scale'); if (scale) scale.style.display = '';
+  var m = document.getElementById('mood-msg'); if (m) { m.style.display = 'none'; m.textContent = ''; }
+  var rep = document.getElementById('mood-replay'); if (rep) rep.style.display = 'none';
+  var cont = document.getElementById('mood-continue'); if (cont) cont.style.display = 'none';
+  var skip = document.getElementById('mood-skip'); if (skip) skip.style.display = '';
+  p.style.display = 'block';
+  fl.classList.add('open');
+  try { _wlSpeak('How are you feeling today?'); } catch(_) {}
 }
 
 /* v147: re-derive current-month managed objects and re-render the existing graphs */
@@ -6767,8 +6830,8 @@ var WHATS_NEW_RELEASES = [
         text:'The new Case Surveys section gives you better visibility into customer feedback — monthly survey count, average CSAT score and CSAT score rating, per-CSS results, and searchable survey comments.' },
       { n:7, title:'Leave Planner — Calendar Improvements', tab:'leave', target:'#tab-btn-leave',
         text:'The Leave Planner calendar now uses softer pastel leave colors, clearer hover highlighting, and more noticeable Today and + Event / Task buttons (with a gentle heartbeat animation and hover tooltips). There’s also a handy clickable SAP Fiori Leave Tool link — official leave requests must still be filed through SAP Fiori.' },
-      { n:8, title:'Daily Mood Check-in', target:null,
-        text:'Say hello on the welcome page! Pick how you’re feeling today and receive a little motivational message. It’s just for you — your response is not recorded.' },
+      { n:8, title:'Weekly Mood Check-in', target:null,
+        text:'Once a week, say hello on the welcome page! Pick how you’re feeling and receive a little motivational message as a small, optional floating prompt. It’s just for you — your response is not recorded.' },
       { n:9, title:'Client Assignment File — Quick Guide', tab:'caf', target:'#tab-btn-caf',
         text:'Double-click any client row in the Client Assignment File to open the right-side drawer and view the complete client details. Use Request Update to access the Client Status Monitoring Form in the designated MS Teams channel — a confirmation prompt appears before it opens.' },
       { n:10, title:'Peer Appreciation Victor', tab:'peer', target:'#tab-btn-peer',
