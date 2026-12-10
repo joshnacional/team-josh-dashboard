@@ -4660,7 +4660,9 @@ var PERF = (function () {
       this.auth = 0; this.resolve = 0; this.sheets = 0;
       this.parseEarly = 0; this.parseLate = 0; this.sfWait = 0; this.vcr = 0;
       this.calc = 0; this.charts = 0; this.finalize = 0; this.overlayHide = 0; this.total = 0;
-      this.sf = { discovery: 0, load: 0, process: 0, filesFound: 0, candidates: 0, filesLoaded: 0, perFile: [] };
+      this.cacheHits = 0; this.cacheMisses = 0;   /* v165.21: month-cache diagnostics */
+      this.sf = { discovery: 0, load: 0, process: 0, filesFound: 0, candidates: 0, filesLoaded: 0, perFile: [],
+                  invocations: 0, reads: 0, readIds: {} };   /* v165.21: read-pass accounting */
     },
     _s: function (ms) { return (ms / 1000).toFixed(1) + 's'; },
     summary: function () {
@@ -4674,6 +4676,11 @@ var PERF = (function () {
       console.log('Salesforce candidates: ' + sf.candidates + ' of ' + sf.filesFound + ' selected for read');
       console.log('Salesforce file loading: ' + this._s(sf.load) + ' — ' + sf.filesLoaded + ' files loaded');
       console.log('Salesforce parsing: ' + this._s(sf.process));
+      var _uniq = Object.keys(sf.readIds || {}).length;
+      var _dup = (sf.reads || 0) - _uniq; if (_dup < 0) _dup = 0;
+      console.log('Salesforce pipeline invocations: ' + (sf.invocations || 0));
+      console.log('Salesforce file reads: ' + (sf.reads || 0) + ' (unique ' + _uniq + ', duplicate ' + _dup + ')');
+      console.log('Month-cache (this session): ' + (this.cacheHits || 0) + ' hit(s), ' + (this.cacheMisses || 0) + ' miss(es)');
       console.log('Salesforce wait (wall-clock, after sheets): ' + this._s(this.sfWait));
       console.log('Other data parsing: ' + this._s(this.parseEarly + this.parseLate));
       console.log('VCR reviews load: ' + this._s(this.vcr));
@@ -4694,6 +4701,9 @@ var PERF = (function () {
           { Stage: '4 SF candidates / found',   Seconds: 0, Count: sf.candidates + ' / ' + sf.filesFound },
           { Stage: '5 Salesforce file loading', Seconds: r2(sf.load) },
           { Stage: '6 Salesforce parsing',      Seconds: r2(sf.process) },
+          { Stage: '6 SF pipeline invocations',  Seconds: 0, Count: String(sf.invocations || 0) },
+          { Stage: '6 SF reads (uniq/dup)',      Seconds: 0, Count: (sf.reads||0) + ' / ' + (Object.keys(sf.readIds||{}).length) + ' / ' + (((sf.reads||0)-(Object.keys(sf.readIds||{}).length))>0?((sf.reads||0)-(Object.keys(sf.readIds||{}).length)):0) },
+          { Stage: '6 Month-cache hit/miss',     Seconds: 0, Count: (this.cacheHits||0) + ' / ' + (this.cacheMisses||0) },
           { Stage: '* SF wait (wall-clock)',    Seconds: r2(this.sfWait) },
           { Stage: '7 Other data parsing',      Seconds: r2(this.parseEarly + this.parseLate) },
           { Stage: '* VCR reviews load',        Seconds: r2(this.vcr) },
@@ -4722,7 +4732,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.20';
+const DASHBOARD_BUILD_VERSION = 'V165.21';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -7044,6 +7054,8 @@ const MONTH_NAMES = [
 /* ═══ Reporting Month state (v80) ═══════════════════════════════════════ */
 let _reportingMonth   = null;  /* e.g. '2026-09' — set after data load  */
 let _availableMonths  = [];    /* sorted array of YYYY-MM strings        */
+var _sfCacheByMonth   = {};    /* v165.21: in-memory SF result cache by YYYY-MM (session only) */
+var _sfInflight       = {};    /* v165.21: in-flight SF fetch promises by month (dedupe)      */
 let _lastDashboardData = null; /* cached D object for re-rendering       */
 let _lastToken         = null; /* cached token for SF re-fetch           */
 function getMonthName(m) { return MONTH_NAMES[(m - 1)] || ''; }
@@ -8817,6 +8829,16 @@ function sfComputeCaseProductivity(cssRecords, clientRecords, nameMap, leaveMap,
              sf_month, sf_report_date, sf_warnings, sf_ignored,
              sf_files_used, sf_available_months }                          */
 async function sfFetchData(token, config, leaveMap, reportingMonthOverride, rawCpVals) {
+  /* v165.21: thin wrapper = one read pass + one in-memory compute (preserves exact behaviour) */
+  var _ctm = config.year + '-' + String(config.month).padStart(2, '0');
+  var _tgt = reportingMonthOverride || _ctm;
+  var rs = await _sfReadExports(token, config, _tgt);
+  if (rs && rs.__early) return rs.__early;
+  return await _sfComputeFromReads(rs, _tgt, config, leaveMap, rawCpVals, token);
+}
+
+async function _sfReadExports(token, config, targetMonth, prefetchedListing) {
+  PERF.sf.invocations++;   /* v165.21: count real read passes (list + block reads) */
   const warnings = [];
   console.log('[SF] \u2550\u2550\u2550\u2550 Salesforce Pipeline starting \u2550\u2550\u2550\u2550');
 
@@ -8826,27 +8848,30 @@ async function sfFetchData(token, config, leaveMap, reportingMonthOverride, rawC
   if (mapSize === 0) {
     console.warn('[SF] No Salesforce Name mapping in Config tab.');
     warnings.push('No SF Name mapping in Config.');
-    return { case_productivity: null, sf_warnings: warnings, sf_available_months: [] };
+    return { __early: { case_productivity: null, sf_warnings: warnings, sf_available_months: [] } };
   }
   console.log('[SF] Name mapping loaded (' + mapSize + ' entries):', Object.entries(nameMap).map(function(e) { return e[0] + ' \u2192 ' + e[1]; }).join(', '));
 
   /* 2. List all Salesforce exports */
   var listing;
   var _tDisc0 = PERF.now();
-  try {
-    listing = await sfListExports(token);
-  } catch (e) {
-    warnings.push('Failed to list Salesforce Exports folder: ' + (e.message || e));
-    return { case_productivity: null, sf_warnings: warnings, sf_available_months: [] };
+  if (prefetchedListing) { listing = prefetchedListing; }
+  else {
+    try {
+      listing = await sfListExports(token);
+    } catch (e) {
+      warnings.push('Failed to list Salesforce Exports folder: ' + (e.message || e));
+      return { __early: { case_productivity: null, sf_warnings: warnings, sf_available_months: [] } };
+    }
   }
-  PERF.sf.discovery  = PERF.now() - _tDisc0;                       /* v109: SF discovery */
+  PERF.sf.discovery  += PERF.now() - _tDisc0;                      /* v109/v165.21: SF discovery (supports prefetched listing) */
   PERF.sf.filesFound = (listing && listing.files) ? listing.files.length : 0;
   console.log('[TeamJosh Performance] Salesforce discovery: ' + (PERF.sf.discovery / 1000).toFixed(1) +
               's — ' + PERF.sf.filesFound + ' files found');
   warnings.push.apply(warnings, listing.warnings);
   if (listing.files.length === 0) {
     warnings.push('No Salesforce export files found.');
-    return { case_productivity: null, sf_warnings: warnings, sf_available_months: [] };
+    return { __early: { case_productivity: null, sf_warnings: warnings, sf_available_months: [] } };
   }
 
   /* ── v110 OPTIMIZATION: narrow candidate files BEFORE the expensive reads ──
@@ -8858,8 +8883,6 @@ async function sfFetchData(token, config, leaveMap, reportingMonthOverride, rawC
      candidates and read; their real report period is still derived from the
      metadata below (the filename month is NEVER used as the report month unless
      the metadata has no date filter — unchanged v81 fallback).               */
-  var configTargetMonth = config.year + '-' + String(config.month).padStart(2, '0');
-  var targetMonth = reportingMonthOverride || configTargetMonth;
 
   function _sfExportMonth(f) { return (f.parsed && f.parsed.monthKey) ? f.parsed.monthKey : null; }
 
@@ -8885,12 +8908,12 @@ async function sfFetchData(token, config, leaveMap, reportingMonthOverride, rawC
     var _tf0 = PERF.now();
     return sfReadBlock1(f.id, token).then(function(result) {
       var _dt = PERF.now() - _tf0;
-      PERF.sf.perFile.push({ name: f.name, ms: _dt });
+      PERF.sf.perFile.push({ name: f.name, ms: _dt }); PERF.sf.reads++; PERF.sf.readIds[f.id] = (PERF.sf.readIds[f.id]||0)+1;
       console.log('[TeamJosh Performance] Salesforce file: ' + f.name + ' — ' + (_dt / 1000).toFixed(1) + 's');
       return { file: f, result: result };
     }).catch(function(e) {
       var _dt = PERF.now() - _tf0;
-      PERF.sf.perFile.push({ name: f.name, ms: _dt, error: true });
+      PERF.sf.perFile.push({ name: f.name, ms: _dt, error: true }); PERF.sf.reads++; PERF.sf.readIds[f.id] = (PERF.sf.readIds[f.id]||0)+1;
       console.warn('[SF] Failed to read ' + f.name + ': ' + e.message);
       return { file: f, result: null };
     });
@@ -8932,6 +8955,11 @@ async function sfFetchData(token, config, leaveMap, reportingMonthOverride, rawC
 
   PERF.sf.load        = PERF.now() - _tLoad0;                               /* v109: SF file loading (wall-clock) */
   PERF.sf.filesLoaded = fileInfos.length;
+  return { nameMap: nameMap, warnings: warnings, fileInfos: fileInfos, reportMonthSet: reportMonthSet, listing: listing };
+}
+
+async function _sfComputeFromReads(rs, targetMonth, config, leaveMap, rawCpVals, token) {
+  var warnings = rs.warnings, nameMap = rs.nameMap, fileInfos = rs.fileInfos, reportMonthSet = rs.reportMonthSet;
   var _tProc0 = PERF.now();                                                 /* v109: SF parsing/processing starts */
 
   var availableReportMonths = Array.from(reportMonthSet).sort();
@@ -9098,6 +9126,7 @@ async function sfFetchData(token, config, leaveMap, reportingMonthOverride, rawC
   };
 }
 
+
 /* ════════════════════════════════════════════════════════════════════════════
    SIGN-IN PAGE BACKGROUND LOADER
    NOTE (v43+): Loading is now handled in loadLogo Step 4.2, which reuses
@@ -9163,10 +9192,13 @@ async function fetchDashboardData(token, reportingMonthOverride) {
   /* v80: determine the reporting month to use */
   const configMonth = config.year + '-' + String(config.month).padStart(2, '0');
 
-  /* Start SF pipeline with config + leaveMap (v77)
-     v80: pass reportingMonthOverride so sfFetchData uses the right month
-     v82: pass rawCpVals so sfFetchData can re-derive leave_map for actual data month */
-  const sfPromise = sfFetchData(token, config, cpParsed.leave_map, reportingMonthOverride, cpRawVals);
+  /* v165.21 (Phase 2): start ONLY the lightweight Salesforce folder listing
+     concurrently with the sheets. The expensive block-read pass is deferred
+     until the correct reporting month is known, so the whole pipeline runs
+     ONCE (this eliminates the v128 double fetch). No tokens are logged. */
+  const sfListPromise = (config.sf_name_map && Object.keys(config.sf_name_map).length)
+    ? sfListExports(token).catch(function (e) { console.warn('[SF] lightweight discovery failed:', e && e.message); return null; })
+    : Promise.resolve(null);
 
   /* Wait for remaining sheets */
   const settled = await Promise.allSettled(sheetPromises);
@@ -9221,26 +9253,37 @@ async function fetchDashboardData(token, reportingMonthOverride) {
   /* v81: cache raw Quality values for re-parsing on month change */
   _rawQlVals = qlVals;
 
-  /* ── Step 3: Wait for Salesforce pipeline ─────────────────────────── */
-  let sfResult;
+  /* ── Step 3 (v165.21 Phase 2): ONE Salesforce read pass, then compute the
+     dataset for the finally-selected month IN MEMORY — no second full pipeline. */
   var _tSfWait0 = PERF.now();
+
+  /* Provisional target = latest month known from the workbook sheets + Config.
+     The read pass narrows to files EXPORTED on/after this month; since a report
+     for month T is always exported in month >= T, this still CAPTURES any
+     Salesforce month newer than the workbook (its export is newer too), so the
+     compute step below needs no additional Graph file reads. */
+  var _provMonths = [...allMonthSet].sort();
+  var _provTarget = reportingMonthOverride ||
+                    (_provMonths.length ? _provMonths[_provMonths.length - 1] : configMonth);
+
+  let sfReadState;
   try {
-    sfResult = await sfPromise;
+    sfReadState = await _sfReadExports(token, config, _provTarget, await sfListPromise);
   } catch (e) {
-    console.warn('[SF] Salesforce pipeline error:', e);
-    sfResult = { irt_ort_members: null, cp_members: null, sf_warnings: ['SF pipeline error: ' + (e.message || e)] };
-  }
-  PERF.sfWait = PERF.now() - _tSfWait0;   /* v109: wall-clock wait for SF after sheets */
-
-  /* Add SF months to available set */
-  if (sfResult.sf_available_months) {
-    sfResult.sf_available_months.forEach(m => allMonthSet.add(m));
+    console.warn('[SF] Salesforce read pass error:', e);
+    sfReadState = { __early: { irt_ort_members: null, cp_members: null, sf_warnings: ['SF pipeline error: ' + (e.message || e)], sf_available_months: [] } };
   }
 
-  /* v80: finalize available months and set default */
+  /* Fold Salesforce report months into the available set */
+  if (sfReadState && !sfReadState.__early && sfReadState.reportMonthSet) {
+    sfReadState.reportMonthSet.forEach(m => allMonthSet.add(m));
+  } else if (sfReadState && sfReadState.__early && sfReadState.__early.sf_available_months) {
+    sfReadState.__early.sf_available_months.forEach(m => allMonthSet.add(m));
+  }
+
+  /* v80: finalize available months and set default (unchanged selection logic) */
   _availableMonths = [...allMonthSet].sort();
   if (!reportingMonthOverride) {
-    /* Default to latest available month */
     _reportingMonth = _availableMonths.length > 0
       ? _availableMonths[_availableMonths.length - 1]
       : configMonth;
@@ -9248,25 +9291,29 @@ async function fetchDashboardData(token, reportingMonthOverride) {
     _reportingMonth = reportingMonthOverride;
   }
 
-  /* v128: realign SF-derived sections to the finally-selected reporting month.
-     The SF pipeline above was started with the month known at call time
-     (reportingMonthOverride, or the workbook Config month as fallback). If the
-     selected month differs, re-derive the SF dataset ONCE so Case Productivity
-     and IRT/ORT match the selector on the first completed render. Both months
-     are normalized to YYYY-MM strings to avoid false mismatches, and the extra
-     fetch only runs on an actual mismatch. */
-  const _sfUsedMonth   = String(reportingMonthOverride || configMonth);
-  const _selectedMonth = String(_reportingMonth);
-  if (_selectedMonth !== _sfUsedMonth) {
-    console.log('[SF] Initial month realignment: SF fetched ' + _sfUsedMonth +
-                ' but selected reporting month is ' + _selectedMonth +
-                ' \u2014 re-deriving SF dataset once.');
+  /* Compute the Salesforce dataset for the finally-selected month from the
+     already-read blocks (in memory; no extra file reads). Preserves the exact
+     selection / metadata-period / fallback logic inside _sfComputeFromReads. */
+  let sfResult;
+  if (sfReadState && sfReadState.__early) {
+    sfResult = sfReadState.__early;
+  } else {
     try {
-      sfResult = await sfFetchData(token, config, cpParsed.leave_map, _reportingMonth, cpRawVals);
+      sfResult = await _sfComputeFromReads(sfReadState, _reportingMonth, config, cpParsed.leave_map, cpRawVals, token);
     } catch (e) {
-      console.warn('[SF] Initial realignment fetch failed; keeping original SF result:', e);
+      console.warn('[SF] Compute-for-month error:', e);
+      sfResult = { irt_ort_members: null, cp_members: null, sf_warnings: ['SF compute error: ' + (e.message || e)] };
     }
   }
+  PERF.sfWait = PERF.now() - _tSfWait0;   /* v109: wall-clock Salesforce time (read + in-memory compute) */
+
+  /* v165.21 (Phase 1): seed the per-month in-memory cache with the initial
+     month's successful result (never cache a hard pipeline/compute error). */
+  try {
+    var _fatal = !!(sfResult && sfResult.sf_warnings && sfResult.sf_warnings.length === 1 &&
+                    /SF (pipeline|compute) error:/.test(sfResult.sf_warnings[0]));
+    if (sfResult && !_fatal) _sfCacheByMonth[_reportingMonth] = sfResult;
+  } catch (e) { /* non-fatal */ }
 
   /* v138: SINGLE SOURCE OF TRUTH — sync the config's Reporting-Month labels to
      the finally-selected month so the header and ALL generated outputs
@@ -11418,7 +11465,28 @@ async function onReportingMonthChange() {
   try {
     destroyAll();
     try { await _mgmtEnsureStores(t); } catch(e){ console.warn('[Mgmt] ensure stores:', e && e.message); }
-    var sfResult = await sfFetchData(t, D.config, D._raw_leaveMap || {}, _reportingMonth, _rawCpVals);
+    /* v165.21 (Phase 1): reuse a valid cached result; otherwise fetch once,
+       de-duplicating concurrent fetches for the same month, and cache success. */
+    var sfResult;
+    if (_sfCacheByMonth[_reportingMonth]) {
+      sfResult = _sfCacheByMonth[_reportingMonth];
+      PERF.cacheHits = (PERF.cacheHits || 0) + 1;
+      console.log('[SF] Month-cache HIT for ' + _reportingMonth + ' \u2014 reusing cached result (no Salesforce file reads).');
+    } else {
+      PERF.cacheMisses = (PERF.cacheMisses || 0) + 1;
+      console.log('[SF] Month-cache MISS for ' + _reportingMonth + ' \u2014 retrieving Salesforce data.');
+      if (!_sfInflight[_reportingMonth]) {
+        _sfInflight[_reportingMonth] = sfFetchData(t, D.config, D._raw_leaveMap || {}, _reportingMonth, _rawCpVals);
+      }
+      try {
+        sfResult = await _sfInflight[_reportingMonth];
+      } finally {
+        delete _sfInflight[_reportingMonth];
+      }
+      var _fatalMC = !!(sfResult && sfResult.sf_warnings && sfResult.sf_warnings.length === 1 &&
+                        /SF (pipeline|compute) error:/.test(sfResult.sf_warnings[0]));
+      if (sfResult && !_fatalMC) _sfCacheByMonth[_reportingMonth] = sfResult;   /* cache only completed, non-fatal results */
+    }
 
     /* Build new D with updated SF data */
     var sfCpMembers = (sfResult.cp_members && sfResult.cp_members.length > 0)
@@ -11558,6 +11626,7 @@ function setLastRefresh() {
 /* Load data from Graph and render — called after sign-in and from Refresh */
 async function loadAndBuild(token) {
   PERF.reset();                       /* v109: start the load timer */
+  _sfCacheByMonth = {}; _sfInflight = {};   /* v165.21: invalidate the SF month-cache on every (re)load incl. Refresh Data */
   var _tAuth0 = PERF.now();
   const t = token || await getToken();
   PERF.auth = PERF.now() - _tAuth0;   /* v109: token acquisition (≈0 if passed in) */
