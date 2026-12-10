@@ -586,6 +586,8 @@ html[data-theme="dark"] .caf-dlg::before{opacity:0}
   z-index:1000;   /* v161: above sticky header so decor does not show during the welcome dialog */
 }
 .welcome-overlay.hidden{display:none}
+.wl-skip{position:absolute;right:18px;bottom:16px;z-index:3;font-size:10.5px;font-weight:700;letter-spacing:.3px;color:rgba(255,255,255,.72);background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 12px;cursor:pointer;transition:background .15s,color .15s}
+.wl-skip:hover{background:rgba(255,255,255,.20);color:#fff}
 .welcome-overlay.welcome-close{
   animation:wlOverlayOut .44s ease-in forwards;
   pointer-events:none;
@@ -635,7 +637,7 @@ html[data-theme="dark"] .caf-dlg::before{opacity:0}
   transition:opacity 360ms ease;   /* pure fade-in only — no scale/translate */
 }
 .wl-slot.wl-slot-visible{opacity:1!important;}
-.wl-slot img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.wl-slot img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;opacity:0;transition:opacity .45s ease}
 /* v146 (E1): ephemeral mood check-in — styled for the dark frosted welcome dialog */
 .mood-panel{margin-top:14px;width:100%;max-width:450px;text-align:center;animation:moodFade .4s ease}
 @keyframes moodFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -4536,6 +4538,9 @@ html[data-theme="dark"] .adopt-kpi .v{color:#E7DEFF}
 
   </div><!-- /wl-dialog -->
 
+  <!-- v165.23: optional, unobtrusive Skip Intro (reveals when data is ready; never cancels loadAndBuild) -->
+  <button id="wl-skip" class="wl-skip" type="button" onclick="_wlSkipIntro()" style="display:none">Skip intro</button>
+
 </div>
 
 <!-- v147 (E2): Quality Score Manager (Josh-only) -->
@@ -4687,6 +4692,7 @@ var PERF = (function () {
     pageStart: now(),
     reset: function () {
       this.loadStart = now();
+      this.wl = {};   /* v165.23: welcome-sequence instrumentation */
       this.auth = 0; this.resolve = 0; this.sheets = 0;
       this.parseEarly = 0; this.parseLate = 0; this.sfWait = 0; this.vcr = 0;
       this.calc = 0; this.charts = 0; this.finalize = 0; this.overlayHide = 0; this.total = 0;
@@ -4762,7 +4768,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.22';
+const DASHBOARD_BUILD_VERSION = 'V165.23';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -5225,6 +5231,8 @@ const _WL_REVEAL_DELAYS = [
 ];
 
 let _wlRevealedCount = 0;   /* incremented each time a slot fades in (or fails) */
+let _wlDataReady = false, _wlRevealed = false, _wlAudioCtx = null;   /* v165.23: welcome reveal state */
+let _wlGreetingPromise = null, _wlGreetingResolve = null;            /* v165.23: greeting (music coordination) */
 
 const _wlWait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -5234,7 +5242,7 @@ const _wlWait = ms => new Promise(r => setTimeout(r, ms));
    No noise, no pulses.  Fires when the Team Josh logo begins to reveal.    */
 function _wlPlaySound() {
   try {
-    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const ac = new (window.AudioContext || window.webkitAudioContext)(); _wlAudioCtx = ac;
     const n  = ac.currentTime;
     const T  = n + 1.92;
 
@@ -5376,6 +5384,8 @@ function _wlInitSlots() {
    Sets img.src and fades the whole slot in together — no empty circle.
    Each slot waits its own jitter delay so appearances feel scattered.   */
 function _wlRevealSlot(name) {
+  /* v165.23: circles are revealed together in _wlRunSequence; here we just fill
+     the photo into the already-visible circle (subtle fade, no per-slot timer). */
   const i   = _WL_MEMBERS.indexOf(name);
   if (i < 0) return;
   const slot = document.getElementById('wl-slot-' + i);
@@ -5385,11 +5395,9 @@ function _wlRevealSlot(name) {
   if (!url) return;
   img.src = url;
   img.style.display = 'block';
-  /* Per-slot jitter so order of appearance is non-directional */
-  setTimeout(() => {
-    slot.classList.add('wl-slot-visible');
-    _wlRevealedCount++;
-  }, _WL_REVEAL_DELAYS[i]);
+  img.style.opacity = '1';
+  slot.classList.add('wl-slot-visible');
+  _wlRevealedCount++;
 }
 
 /* ── Independently load all 8 Solo Pics directly via Graph API ───────────
@@ -5486,83 +5494,136 @@ function _wlRevealLogo() {
 
 /* ── Full welcome sequence ──────────────────────────────────────────────── */
 async function _wlRunSequence() {
+  /* v165.23: NON-BLOCKING branded intro. Shows the full layout immediately
+     (logo + all 8 portrait circles together, one coordinated fade), fires the
+     voice greeting + photo load concurrently, and returns right away. It does
+     NOT gate the dashboard reveal \u2014 reveal depends solely on loadAndBuild(). */
+  PERF.wl.introStart = PERF.now();
   _wlInitSlots();
-  _wlSetStatus('Initializing\u2026');
+  PERF.wl.slotsInit = PERF.now();
+  _wlSetStatus('Team Josh');
 
-  /* ── Fire photo loading (fire-and-forget).
-     _wlLoadPhotos calls _wlRevealSlot for each photo the moment it arrives.
-     Each slot uses its own jitter delay (_WL_REVEAL_DELAYS) so appearances
-     are non-directional — photos materialise organically rather than sweeping
-     around the ring.  Photo + circle always fade in together.              */
-  try {
-    const tok = await getToken();
-    _wlLoadPhotos(tok);   /* intentionally NOT awaited */
-  } catch(eTok) {
-    console.warn('[WL] Token error — photo load skipped:', eTok.message);
-  }
-
-  /* ── Wait until all 8 slots have faded in, or max 6 s from now ── */
-  const _WL_FORM_TIMEOUT = 6000;
-  const _t0wl = Date.now();
-  while (_wlRevealedCount < _WL_MEMBERS.length && Date.now() - _t0wl < _WL_FORM_TIMEOUT) {
-    await _wlWait(150);
-  }
-  /* Extra beat to let the final 360 ms fade-in complete */
-  await _wlWait(420);
-
-  /* ── Hide spinner (already hidden if photos loaded normally) ── */
-  const loadState = document.getElementById('wl-loading-state');
+  /* Hide the big loading spinner immediately \u2014 the branded layout shows at once */
+  var loadState = document.getElementById('wl-loading-state');
   if (loadState) loadState.style.display = 'none';
 
-  /* ── Logo reveal in centre ── */
-  _wlSetStatus('Team ready.');
+  /* Reveal ALL portrait circles together (one coordinated 360ms fade) + logo now */
+  for (var i = 0; i < _WL_SLOT_POS.length; i++) {
+    var s = document.getElementById('wl-slot-' + i);
+    if (s) s.classList.add('wl-slot-visible');
+  }
   _wlRevealLogo();
-  await _wlWait(540);            /* wait for logo to fully bloom             */
+  PERF.wl.animStart = PERF.now();
 
-  /* ── Sound #8 Premium AI Signature (~1.85 s, non-blocking) ── */
+  /* Photos fill into the already-visible circles as they arrive; a missing/failed
+     photo simply leaves the branded purple circle (existing fallback). */
+  (async function () {
+    try {
+      var tok = await getToken();
+      await _wlLoadPhotos(tok);
+      PERF.wl.photosReady = PERF.now();
+    } catch (e) { console.warn('[WL] photo load skipped:', e && e.message); }
+  })();
+
+  /* Welcome chord + voice greeting \u2014 concurrent, non-blocking */
   _wlPlaySound();
+  _wlStartGreeting();
+}
 
-  /* ── Brief pause, then voice ── */
-  await _wlWait(420);            /* let chord bloom settle before voice       */
-  _wlSetStatus('AI voice online\u2026');
-  const wvEl = document.getElementById('wl-wave-wrap');
-  if (wvEl) wvEl.style.display = 'flex';
-  await _wlSpeak();              /* "Welcome to Team Josh Executive Dashboard." */
-  if (wvEl) wvEl.style.display = 'none';
+/* ── Voice greeting (concurrent; never gates reveal) ────────────────────── */
+function _wlStartGreeting() {
+  PERF.wl.voiceStart = PERF.now();
+  var wv = document.getElementById('wl-wave-wrap'); if (wv) wv.style.display = 'flex';
+  _wlGreetingPromise = new Promise(function (res) { _wlGreetingResolve = res; });
+  var done = function () {
+    PERF.wl.voiceEnd = PERF.now();
+    if (wv) wv.style.display = 'none';
+    if (_wlGreetingResolve) { var r = _wlGreetingResolve; _wlGreetingResolve = null; try { r(); } catch (e) {} }
+  };
+  setTimeout(done, 9000);   /* safety net so the music gate never stalls */
+  try { _wlSpeak().then(done, done); } catch (e) { done(); }   /* preserves existing wording + voice settings */
+}
 
-  _wlSetStatus('Dashboard ready.');
-  await _wlWait(380);
+/* ── Stop all welcome audio (used by Skip Intro) ────────────────────────── */
+function _wlStopAudio() {
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  try { if (_wlAudioCtx) { _wlAudioCtx.close(); _wlAudioCtx = null; } } catch (e) {}
+  var wv = document.getElementById('wl-wave-wrap'); if (wv) wv.style.display = 'none';
+  if (_wlGreetingResolve) { var r = _wlGreetingResolve; _wlGreetingResolve = null; try { r(); } catch (e) {} }
+}
+
+/* ── Reveal the dashboard (idempotent; gated ONLY by data readiness) ─────── */
+async function _wlReveal() {
+  if (_wlRevealed) return; _wlRevealed = true;
+  await _hideWelcomeOverlay();
+  PERF.wl.overlayRemoved = PERF.now();
+  PERF.wl.total = PERF.now() - (PERF.wl.overlayShown || PERF.now());
+  try { _wlPerfSummary(); } catch (e) {}
+}
+
+/* ── Skip Intro: stop intro audio/animation; reveal now IF data is ready.
+     Never cancels loadAndBuild() and never triggers a re-fetch. ─────────── */
+function _wlSkipIntro() {
+  _wlStopAudio();
+  var sk = document.getElementById('wl-skip'); if (sk) sk.style.display = 'none';
+  if (_wlDataReady) { _wlReveal(); }
+  else { _wlSetStatus('Loading dashboard\u2026'); }   /* reveal happens automatically once data is ready */
+}
+
+/* ── Lightweight welcome instrumentation (no network, no heavy work) ─────── */
+function _wlPerfSummary() {
+  try {
+    var w = PERF.wl || {}; var b = w.overlayShown || 0;
+    var d = function (t) { return t ? ((t - b) / 1000).toFixed(2) + 's' : 'n/a'; };
+    console.log('%c[TeamJosh Welcome]', 'font-weight:bold;color:#5D36FF');
+    console.log('  overlay shown:         0.00s (baseline)');
+    console.log('  slots initialized:     ' + d(w.slotsInit));
+    console.log('  photo animation start: ' + d(w.animStart) + '  (CSS fade \u2248 360ms)');
+    console.log('  photos ready:          ' + d(w.photosReady));
+    console.log('  voice start:           ' + d(w.voiceStart));
+    console.log('  voice end:             ' + d(w.voiceEnd));
+    console.log('  dashboard data ready:  ' + d(w.dataReady));
+    console.log('  overlay removed:       ' + d(w.overlayRemoved));
+    console.log('  TOTAL sign-in\u2192interactive: ' + ((w.total || 0) / 1000).toFixed(2) + 's');
+    console.log('  (reveal gated ONLY by data; voice + photos are independent and never block reveal)');
+  } catch (e) {}
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
    _welcomeAndLoad  (v58 — bubble formation + frosted dialog)
 ════════════════════════════════════════════════════════════════════════════ */
 async function _welcomeAndLoad() {
+  PERF.wl = PERF.wl || {};
   /* Show overlay */
   const overlay = document.getElementById('welcome-overlay');
   if (overlay) overlay.classList.remove('hidden', 'welcome-close');
+  PERF.wl.overlayShown = PERF.now();
 
-  /* Apply dashboard blur (the overlay's dark tint + the CSS filter together
-     give the "still initializing" frosted appearance) */
+  /* Frosted "still initializing" appearance */
   const dash = document.querySelector('.dashboard');
   if (dash) dash.classList.add('wl-blurred');
 
+  _wlDataReady = false; _wlRevealed = false;
+  var sk = document.getElementById('wl-skip'); if (sk) sk.style.display = '';
+
   try {
-    /* Data + photo loading start immediately in parallel with the sequence */
+    /* Data load starts immediately; the branded intro runs concurrently and
+       NEVER gates the reveal (no awaits on photo animation or speech). */
     const dataPromise = loadAndBuild();
-    await _wlRunSequence();
-    await dataPromise;            /* ensure full dashboard is ready before reveal */
-    try { await _hannahDelegNotice(); } catch(e) { console.warn('[Deleg] notice skipped:', e && e.message); }  /* v166: Hannah delegated-access notice (eligible only) */
+    _wlRunSequence();                 /* fire-and-forget branded intro */
+    await dataPromise;                /* reveal depends ONLY on data being ready */
+    PERF.wl.dataReady = PERF.now();
+    try { await _hannahDelegNotice(); } catch(e) { console.warn('[Deleg] notice skipped:', e && e.message); }  /* v166: eligible-only */
   } catch(e) {
     console.error('[Welcome] Load error during welcome:', e);
     showToast('Dashboard load failed: ' + (e.message || 'unknown error'));
   } finally {
-    await _hideWelcomeOverlay();   /* reveal + make dashboard interactive BEFORE the (non-blocking) check-in */
+    _wlDataReady = true;
+    await _wlReveal();                /* hide overlay the moment data is ready */
   }
-  /* v165.22: weekly, NON-BLOCKING floating check-in AFTER the dashboard is interactive.
-     Nothing in initialization awaits the response; the queued post-welcome items
-     (Christmas music, YOR first-run, What's New) run only once it is dismissed, so
-     they never overlap the prompt. No loadAndBuild / Salesforce / Graph calls here. */
+
+  /* v165.22 post-welcome sequencing preserved; v165.23 coordinates the greeting
+     with Christmas music (see _runPostWelcome) so audio never clashes. */
   try {
     if (_moodShouldShow()) { _moodCheckin(function(){ _runPostWelcome(); }); }
     else { _runPostWelcome(); }
@@ -5703,7 +5764,10 @@ function _moodEnsureFloat(){
 /* v165.22: post-welcome queue runs AFTER the check-in is dismissed (or immediately if not shown) */
 function _runPostWelcome(){
   try{ _xmasWelcomeCelebrate(); }catch(e){}
-  try{ _xmusWelcomeStart(); }catch(e){}
+  /* v165.23: coordinate audio — Christmas music begins only once the welcome
+     voice greeting has finished (or was skipped). Does NOT delay dashboard reveal. */
+  try{ (_wlGreetingPromise || Promise.resolve()).then(function(){ try{ _xmusWelcomeStart(); }catch(e){} }); }
+  catch(e){ try{ _xmusWelcomeStart(); }catch(_){} }
   try{ yorInit(); yorFirstRunMaybe(); }catch(e){}
   try{ wnMaybeShow(); }catch(e){}
   try{ wnRefreshIndicator(); }catch(e){}
