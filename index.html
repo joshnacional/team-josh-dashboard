@@ -3847,6 +3847,16 @@ html[data-theme="dark"] .st-ai-edit .st-ai-in{border-color:#3d2e6b}
 .st-lb.open img{transform:scale(1);opacity:1}
 
 </style>
+<style id="ekx-v16528-css">
+.nt-ava.lg{width:60px;height:60px}
+.st-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+.st-chips>.st-chip{justify-content:flex-start;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.st-dlg-b{overflow-x:hidden}
+.st-otherm{flex-direction:column;align-items:stretch;gap:7px}
+.st-otherm-row{display:flex;gap:8px;align-items:center}
+.st-otherm-in{flex:1 1 auto;min-width:0;padding:8px 10px;border:1px solid #E6DEFF;border-radius:8px;background:var(--cb);color:var(--ct);font:inherit;font-size:12px}
+html[data-theme="dark"] .st-otherm-in{border-color:#3d2e6b}
+</style>
 </head>
 <body>
 
@@ -5072,7 +5082,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.27';
+const DASHBOARD_BUILD_VERSION = 'V165.28';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -17960,8 +17970,8 @@ window.adoptToggleDrawer=function(){ var ov=document.getElementById('adopt-ov');
 function J(){ try{ return typeof _isJoshUser==='function' && _isJoshUser(); }catch(e){ return false; } }
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function pic(n){ try{ return (typeof soloPics!=='undefined' && soloPics[n]) || ''; }catch(e){ return ''; } }
-function ava(n,cls){ var u=pic(n); return '<span class="nt-ava '+(cls||'')+'"><img data-nt-pic="'+esc(n)+'"'+(u?(' src="'+u+'"'):'')+' alt="" onerror="this.style.display=\'none\'"><span class="nt-mono">'+esc((n||'?').charAt(0))+'</span></span>'; }
-function fillPics(root){ try{ (root||document).querySelectorAll('img[data-nt-pic]').forEach(function(img){ var u=pic(img.getAttribute('data-nt-pic')); if(u && img.getAttribute('src')!==u){ img.src=u; img.style.display='block'; } }); }catch(e){} }
+function ava(n,cls){ var u=pic(n); return '<span class="nt-ava '+(cls||'')+'"><img data-nt-pic="'+esc(n)+'"'+(u?(' src="'+u+'"'):'')+' alt="" onerror="this.style.display=\'none\';var m=this.parentNode&&this.parentNode.querySelector(\'.nt-mono\');if(m)m.style.display=\'flex\';"><span class="nt-mono">'+esc((n||'?').charAt(0))+'</span></span>'; }
+function fillPics(root){ try{ (root||document).querySelectorAll('img[data-nt-pic]').forEach(function(img){ var u=pic(img.getAttribute('data-nt-pic')); if(u){ if(img.getAttribute('src')!==u){ img.src=u; } img.style.display='block'; var mono=img.parentNode&&img.parentNode.querySelector('.nt-mono'); if(mono) mono.style.display='none'; } }); }catch(e){} }
 function uid(p){ return (p||'id')+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function dl(name,text,mime){ try{ var b=new Blob([text],{type:mime||'text/csv;charset=utf-8'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);}catch(e){ alert('Download failed: '+(e&&e.message)); } }
 function csvCell(v){ v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
@@ -18006,7 +18016,8 @@ var HILITE=[
 ['h25','Top Peer Appreciator',''],
 ['h26','Peer Appreciation Awardee',''],
 ['h27','Team Contributor','contrib'],
-['h28','Joined an engagement activity','engage']];
+['h28','Joined an engagement activity','engage'],
+['h29','Others','otherm']];
 var OPP=[
 ['o1','Work on CS Goal #1: Customer Lifetime Value Redesign and Retention',''],
 ['o2','Work on CS Goal #2: Time To Value supporting Adoption, Consumption & Retention',''],
@@ -18028,7 +18039,8 @@ var OPP=[
 ['o18','Missed to track eLearning on time (L&D/Chino\u2019s Tracker)',''],
 ['o19','TTV Dashboard NOT utilized',''],
 ['o20','Received DSAT','count+clients'],
-['o21','Missed to send client endorsements (client transferred to a new CSS)','client']];
+['o21','Missed to send client endorsements (client transferred to a new CSS)','client'],
+['o22','Others','otherm']];
 var AITOOLS=['SAP Joule','EKX','Copilot','Others'];
 var CONTRIB=[['helping','Helping a teammate or colleague','name'],['bestprac','Sharing best practices',''],['sharing','Sharing emails/cases to other teammates that can result to a CSAT for that person',''],['ooo','OOO buddy',''],['cother','Others','text']];
 var ENGAGE=['Team RnR','Team building','Department sports league','RnR Committee','Others'];
@@ -18062,18 +18074,19 @@ function templateFor(cycle){ var d=QT.data&&QT.data.templates&&QT.data.templates
 function aiConfigured(){ return typeof window.SAPTALK_AI_SUMMARIZE==='function'; }
 var _aiCtx=null;
 window.ST_ai=function(kind){ if(!J()) return; _aiCtx={kind:kind,srcId:(kind==='guidance')?'st-m-fb':'st-m-summary'}; var ov=document.getElementById('st-ai'); if(!ov){ ov=document.createElement('div'); ov.id='st-ai'; ov.className='st-ov'; ov.onclick=function(e){ if(e.target===ov) ST_aiClose(); }; document.body.appendChild(ov); }
-  ov.innerHTML='<div class="st-dlg"><div class="st-dlg-h"><h3>Summarize with AI \u2014 '+(kind==='guidance'?'Guidance':'Discussion Summary')+'</h3><button class="st-x" onclick="ST_aiClose()">\u2715</button></div><div class="st-dlg-b" id="st-ai-b"></div><div class="st-dlg-f"><span id="st-ai-msg" class="st-m-msg"></span><button class="st-btn" onclick="ST_aiClose()">Discard</button><button class="st-btn" id="st-ai-regen" onclick="ST_aiRun()">Regenerate</button><button class="st-btn st-primary" id="st-ai-ok" onclick="ST_aiApprove()" disabled>Approve &amp; use</button></div></div>';
+  ov.innerHTML='<div class="st-dlg"><div class="st-dlg-h"><h3>Summarize with AI \u2014 '+(kind==='guidance'?'Guidance':'Discussion Summary')+'</h3><button class="st-x" onclick="ST_aiClose()">\u2715</button></div><div class="st-dlg-b" id="st-ai-b"></div><div class="st-dlg-f"><span id="st-ai-msg" class="st-m-msg"></span><button class="st-btn" onclick="ST_aiClose()">Discard</button><button class="st-btn" id="st-ai-copy" onclick="ST_aiCopy()" disabled>Copy</button><button class="st-btn" id="st-ai-regen" onclick="ST_aiRun()">Refresh</button><button class="st-btn st-primary" id="st-ai-ok" onclick="ST_aiApprove()" disabled>Approve &amp; use</button></div></div>';
   ov.classList.add('open'); ST_aiRun(); };
 window.ST_aiClose=function(){ var ov=document.getElementById('st-ai'); if(ov) ov.classList.remove('open'); };
-window.ST_aiRun=async function(){ var b=document.getElementById('st-ai-b'), ok=document.getElementById('st-ai-ok'), msg=document.getElementById('st-ai-msg'); if(!b) return; var src=(document.getElementById(_aiCtx.srcId)||{}).value||'';
+window.ST_aiRun=async function(){ var b=document.getElementById('st-ai-b'), ok=document.getElementById('st-ai-ok'), msg=document.getElementById('st-ai-msg'); if(!b) return; var cp0=document.getElementById('st-ai-copy'); if(cp0) cp0.disabled=true; var src=(document.getElementById(_aiCtx.srcId)||{}).value||'';
   if(!src.trim()){ b.innerHTML='<div class="st-empty">Enter some notes in the field first, then Summarize with AI.</div>'; if(ok) ok.disabled=true; return; }
   if(!aiConfigured()){ b.innerHTML='<div class="st-ai-note"><b>AI summarization is not configured yet.</b><br>The review-and-approve workflow is ready; connect the approved AI runtime (define <code>window.SAPTALK_AI_SUMMARIZE(text, kind)</code> returning bullet strings) to enable genuine summarization. Your original notes are unchanged \u2014 manual entry remains fully available.</div>'; if(ok) ok.disabled=true; if(msg) msg.textContent='Not configured \u2014 nothing generated.'; return; }
   b.innerHTML='<div class="st-ai-load"><span class="st-spin"></span> Generating a proposed summary\u2026</div>'; if(ok) ok.disabled=true; if(msg) msg.textContent='';
   try{ var bullets=await window.SAPTALK_AI_SUMMARIZE(src,_aiCtx.kind); if(!Array.isArray(bullets)) bullets=String(bullets||'').split('\n'); bullets=bullets.map(function(x){return String(x).replace(/^[-*\u2022]\s*/,'').trim();}).filter(Boolean);
-    b.innerHTML='<div class="st-ai-note">Proposed bullets \u2014 review and edit before approving. The original notes are preserved.</div><textarea id="st-ai-ta" class="st-ai-ta" rows="8">'+esc(bullets.map(function(x){return '\u2022 '+x;}).join('\n'))+'</textarea>'; if(ok) ok.disabled=false; }
+    b.innerHTML='<div class="st-ai-note">Proposed bullets \u2014 review and edit before approving. The original notes are preserved.</div><textarea id="st-ai-ta" class="st-ai-ta" rows="8">'+esc(bullets.map(function(x){return '\u2022 '+x;}).join('\n'))+'</textarea>'; if(ok) ok.disabled=false; var cpy=document.getElementById('st-ai-copy'); if(cpy) cpy.disabled=false; }
   catch(e){ b.innerHTML='<div class="st-ai-note err">AI summarization failed: '+esc(e&&e.message||'error')+'. Your original notes are unchanged.</div>'; if(ok) ok.disabled=true; }
 };
-window.ST_aiApprove=function(){ var ta=document.getElementById('st-ai-ta'); if(!ta||!_aiCtx) return; var tgt=document.getElementById(_aiCtx.srcId); if(tgt){ tgt.value=ta.value; } ST_aiClose(); };
+window.ST_aiApprove=function(){ var ta=document.getElementById('st-ai-ta'); if(!ta||!_aiCtx||!(ta.value||'').trim()) return; var tgt=document.getElementById(_aiCtx.srcId); if(tgt){ tgt.value=ta.value; } ST_aiClose(); };
+window.ST_aiCopy=function(){ var ta=document.getElementById('st-ai-ta'); if(!ta||!(ta.value||'').trim()) return; try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value); } else { ta.select(); document.execCommand('copy'); } var cp=document.getElementById('st-ai-copy'); if(cp){ var o=cp.textContent; cp.textContent='Copied'; setTimeout(function(){cp.textContent=o;},1500);} }catch(e){} };
 var ST={parentId:null,folders:{},data:{},loaded:{},cur:null,ft:'',fs:'',fd:'',_newFiles:[],range:'all',rStart:'',rEnd:''};
 async function stResolve(token){
   if(ST.parentId) return true;
@@ -18118,7 +18131,7 @@ function stMain(){ var main=document.getElementById('st-main'); if(!main) return
   var header='<div class="st-prof"><div class="st-prof-l">'+ava(m,'lg')+'</div><div class="st-prof-r"><div class="st-prof-nm">'+esc(m)+' <span class="st-role">'+esc(ROLE[m])+'</span></div><div class="st-prof-stats"><span><b>'+(d.sessions||[]).length+'</b> sessions</span><span><b>'+(latest?fmtDate(latest.date):'\u2014')+'</b> latest</span><span class="'+(out?'st-outw':'')+'"><b>'+out+'</b> outstanding</span></div></div></div>';
   var toolbar='<div class="st-toolbar"><button class="st-btn st-primary" onclick="ST_newSession()">+ New Coaching Session</button><input class="st-in" id="st-f-text" placeholder="Search\u2026" value="'+escAttr(ST.ft)+'" oninput="ST_filter()"><input class="st-in" type="date" id="st-f-date" value="'+escAttr(ST.fd)+'" onchange="ST_filter()"><select class="st-in" id="st-f-status" onchange="ST_filter()"><option value="">All action statuses</option>'+AISTAT.map(function(s){return '<option'+(s===fs?' selected':'')+'>'+s+'</option>';}).join('')+'</select><button class="st-btn" onclick="ST_analytics()">Analytics</button><button class="st-btn" onclick="ST_exportPDF()">Export PDF</button><button class="st-btn" onclick="ST_exportCSV()">Export Team CSV</button></div>';
   var tl=shown.length?shown.map(stCard).join(''):'<div class="st-empty">No coaching sessions'+(ft||fs||fd?' match the filters.':' yet. Click <b>+ New Coaching Session</b>.')+'</div>';
-  main.innerHTML=header+toolbar+'<div class="st-timeline">'+tl+'</div>'; fillPics(main); setTimeout(stThumbs,30);
+  main.innerHTML=header+toolbar+'<div class="st-timeline">'+tl+'</div>'; fillPics(main); setTimeout(function(){try{fillPics(main);}catch(e){}},300); setTimeout(function(){try{fillPics(main);}catch(e){}},900); setTimeout(stThumbs,30);
 }
 window.ST_select=function(m){ ST.cur=m; ST.ft=ST.fs=ST.fd=''; stWS(); };
 window.ST_filter=function(){ ST.ft=(document.getElementById('st-f-text')||{}).value||''; ST.fs=(document.getElementById('st-f-status')||{}).value||''; ST.fd=(document.getElementById('st-f-date')||{}).value||''; stMain(); };
@@ -18134,6 +18147,7 @@ function condHTML(sec,id,kind,v){ v=v||{};
   if(kind==='ai'){ var sel=(v.ai)||[]; return '<div class="st-cond">'+AITOOLS.map(function(t){ var on=sel.indexOf(t)>=0; return '<label class="st-chip"><input type="checkbox" '+(on?'checked':'')+' onchange="ST_condArr(\''+sec+'\',\''+id+'\',\'ai\',\''+t+'\',this.checked)"> '+esc(t)+'</label>'; }).join('')+(sel.indexOf('Others')>=0?'<input class="st-in" placeholder="Specify AI tool" value="'+escAttr(v.aiOther||'')+'" oninput="ST_cond(\''+sec+'\',\''+id+'\',\'aiOther\',this.value)">':'')+'</div>'; }
   if(kind==='contrib'){ var subs=(v.subs)||[]; return '<div class="st-cond">'+CONTRIB.map(function(c){ var on=subs.indexOf(c[0])>=0; var ex=''; if(on&&c[2]==='name') ex='<input class="st-in" placeholder="Teammate/colleague name" value="'+escAttr(v.name||'')+'" oninput="ST_cond(\''+sec+'\',\''+id+'\',\'name\',this.value)">'; if(on&&c[2]==='text') ex='<input class="st-in" placeholder="Additional details" value="'+escAttr(v.details||'')+'" oninput="ST_cond(\''+sec+'\',\''+id+'\',\'details\',this.value)">'; return '<label class="st-chip"><input type="checkbox" '+(on?'checked':'')+' onchange="ST_condArr(\''+sec+'\',\''+id+'\',\'subs\',\''+c[0]+'\',this.checked)"> '+esc(c[1])+'</label>'+ex; }).join('')+'</div>'; }
   if(kind==='engage'){ var opts=(v.opts)||[]; return '<div class="st-cond">'+ENGAGE.map(function(t){ var on=opts.indexOf(t)>=0; return '<label class="st-chip"><input type="checkbox" '+(on?'checked':'')+' onchange="ST_condArr(\''+sec+'\',\''+id+'\',\'opts\',\''+t+'\',this.checked)"> '+esc(t)+'</label>'; }).join('')+(opts.indexOf('Others')>=0?'<input class="st-in" placeholder="Additional details" value="'+escAttr(v.engOther||'')+'" oninput="ST_cond(\''+sec+'\',\''+id+'\',\'engOther\',this.value)">':'')+'</div>'; }
+  if(kind==='otherm'){ var items=(v.items&&v.items.length)?v.items:['']; return '<div class="st-cond st-otherm">'+items.map(function(it,k){ return '<div class="st-otherm-row"><input class="st-in st-otherm-in" placeholder="Describe additional '+(sec==='h'?'highlight':'development area')+'" value="'+escAttr(it)+'" oninput="ST_otherEdit(\''+sec+'\',\''+id+'\','+k+',this.value)"><button type="button" class="st-mini danger" onclick="ST_otherDel(\''+sec+'\',\''+id+'\','+k+')">\u2715</button></div>'; }).join('')+'<button type="button" class="st-btn sm" onclick="ST_otherAdd(\''+sec+'\',\''+id+'\')">+ Add another</button></div>'; }
   return ''; }
 function secMap(sec){ return sec==='h'?ST._draft.highlights:ST._draft.opportunities; }
 function itemRow(sec,def){ var id=def[0],label=def[1],kind=def[2]; var map=secMap(sec); var v=map[id]; var on=!!v; return '<div class="st-item" id="'+sec+'-row-'+id+'"><label class="st-ck"><input type="checkbox" '+(on?'checked':'')+' onchange="ST_toggle(\''+sec+'\',\''+id+'\',this.checked)"> '+esc(label)+'</label>'+(on&&kind?condHTML(sec,id,kind,v):'')+'</div>'; }
@@ -18145,6 +18159,11 @@ window.ST_prof=function(sec,id,i,on){ var map=secMap(sec); if(!map[id]) map[id]=
   /* avoid contradictory same-dimension in both H and O */
   var other=(sec==='h')?ST._draft.opportunities:ST._draft.highlights; var oid=(sec==='h')?'o6':'h6'; if(on&&other[oid]&&other[oid].subs){ var k=other[oid].subs.indexOf(i); if(k>=0){ other[oid].subs.splice(k,1); var orow=document.getElementById((sec==='h'?'o':'h')+'-row-'+oid); if(orow){ var od=(sec==='h'?OPP:HILITE).filter(function(d){return d[0]===oid;})[0]; orow.outerHTML=itemRow(sec==='h'?'o':'h',od); } } } };
 window.ST_tip=function(el){ var t=el.parentNode&&el.parentNode.parentNode&&el.parentNode.parentNode.querySelector('.st-tip'); if(t) t.style.display=(t.style.display==='block'?'none':'block'); };
+function _stItems(map,id){ if(!map[id]) map[id]={}; if(!map[id].items) map[id].items=['']; return map[id].items; }
+function _otherRerender(sec,id){ var row=document.getElementById(sec+'-row-'+id); if(row){ var def=(sec==='h'?HILITE:OPP).filter(function(d){return d[0]===id;})[0]; row.outerHTML=itemRow(sec,def); } }
+window.ST_otherAdd=function(sec,id){ var it=_stItems(secMap(sec),id); it.push(''); _otherRerender(sec,id); };
+window.ST_otherDel=function(sec,id,k){ var it=_stItems(secMap(sec),id); it.splice(k,1); if(!it.length) it.push(''); _otherRerender(sec,id); };
+window.ST_otherEdit=function(sec,id,k,val){ var it=_stItems(secMap(sec),id); it[k]=val; };
 function stCountRefresh(){ document.querySelectorAll('.st-det').forEach(function(d){ var s=d.querySelector('summary .st-count'); var items=d.querySelectorAll('.st-ck input:checked'); if(s) s.textContent=items.length+' selected'; }); }
 function topicsHTML(dr){ return TOPICS.map(function(t){ var on=(dr.topics||[]).indexOf(t)>=0; return '<label class="st-chip"><input type="checkbox" '+(on?'checked':'')+' onchange="ST_topic(\''+escAttr(t)+'\',this.checked)"> '+esc(t)+'</label>'; }).join('')+'<div id="st-topic-other" style="'+((dr.topics||[]).indexOf('Others')>=0?'':'display:none')+'"><input class="st-in" id="st-m-topicother" placeholder="Specify other topic(s)" value="'+escAttr(dr.topicOther||'')+'"></div>'; }
 window.ST_topic=function(t,on){ var dr=ST._draft; dr.topics=dr.topics||[]; var i=dr.topics.indexOf(t); if(on&&i<0) dr.topics.push(t); if(!on&&i>=0) dr.topics.splice(i,1); if(t==='Others'){ var o=document.getElementById('st-topic-other'); if(o) o.style.display=on?'':'none'; } };
@@ -18191,6 +18210,7 @@ function condText(sec,id,v){ v=v||{}; var def=(sec==='h'?HILITE:OPP).filter(func
   if(kind==='ai'&&v.ai&&v.ai.length) p.push(v.ai.map(function(t){return t==='Others'&&v.aiOther?('Others: '+v.aiOther):t;}).join(', '));
   if(kind==='contrib'&&v.subs&&v.subs.length) p.push(v.subs.map(function(s){ var c=CONTRIB.filter(function(x){return x[0]===s;})[0]; var lbl=c?c[1]:s; if(s==='helping'&&v.name) lbl+=' ('+v.name+')'; if(s==='cother'&&v.details) lbl+=' ('+v.details+')'; return lbl; }).join('; '));
   if(kind==='engage'&&v.opts&&v.opts.length) p.push(v.opts.map(function(t){return t==='Others'&&v.engOther?('Others: '+v.engOther):t;}).join(', '));
+  if(kind==='otherm'){ var it=(v.items||[]).filter(function(x){return (x||'').trim();}); if(it.length) p.push(it.join('; ')); }
   return p.length?(' \u2014 '+p.join('; ')):''; }
 function selList(sec,map){ var list=(sec==='h'?HILITE:OPP); return list.filter(function(d){return map&&map[d[0]];}).map(function(d){ return '<li>'+esc(d[1])+esc(condText(sec,d[0],map[d[0]]))+'</li>'; }).join(''); }
 window.ST_saveSession=async function(){ if(!J()) return; var msg=document.getElementById('st-m-msg'); var btn=document.getElementById('st-m-save'); var dr=ST._draft;
@@ -18198,6 +18218,7 @@ window.ST_saveSession=async function(){ if(!J()) return; var msg=document.getEle
   dr.topicOther=(document.getElementById('st-m-topicother')||{}).value||'';
   dr.summary=(document.getElementById('st-m-summary')||{}).value||''; dr.guidance=(document.getElementById('st-m-fb')||{}).value||'';
   dr.followUp=(document.getElementById('st-m-fu')||{}).value||''; dr.followUpDate=(document.getElementById('st-m-fud')||{}).value||'';
+  [dr.highlights,dr.opportunities].forEach(function(map){ if(!map) return; Object.keys(map).forEach(function(k){ var v=map[k]; if(v&&v.items){ v.items=v.items.filter(function(x){return (x||'').trim();}); if(!v.items.length) delete map[k]; } }); });
   var box=document.getElementById('st-m-monthly'); var resp=[]; if(box) box.querySelectorAll('textarea[data-qi]').forEach(function(ta){ resp[+ta.getAttribute('data-qi')]=ta.value; }); var tpl=dr._tpl||templateFor(cycleFromDate(dr.date)); dr.monthly={cycle:tpl.cycle||cycleFromDate(dr.date),title:tpl.title,questions:(tpl.questions||[]).slice(),responses:resp};
   /* carry selected */
   try{ document.querySelectorAll('#st-modal [data-carry]').forEach(function(cb){ if(cb.checked){ var ci=+cb.getAttribute('data-carry'); var c=ST._carry[ci]; if(!c) return; var te=document.querySelector('#st-modal [data-carrytext="'+ci+'"]'); var txt=te?(te.value||'').trim():(c.text||''); dr.actions.push({id:uid('ai'),text:txt,status:(c.status||'Pending'),targetDate:c.targetDate||'',originId:c.originId,originDate:c.originDate,carried:true}); } }); }catch(e){}
