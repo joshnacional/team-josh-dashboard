@@ -3894,8 +3894,8 @@ html[data-theme="dark"] .st-fld-guid{background:rgba(124,110,255,.08)}
 html[data-theme="dark"] .el-year-bar-top{border-color:#3d2e6b;background:#241a47}
 .el-year-bar-top .el-year-lbl{font-size:11px;letter-spacing:.08em}
 .card-head-flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.qual-review-btn{display:inline-flex;align-items:center;gap:6px;width:auto;font-size:11px;padding:6px 12px}
-.qual-review-btn svg{width:14px;height:14px}
+.qual-review-btn{display:inline-flex;align-items:center;gap:5px;width:auto;text-transform:none;letter-spacing:.15px;font-size:9.5px;font-weight:700;padding:7px 14px}
+.qual-review-btn svg{width:12px;height:12px}
 </style>
 </head>
 <body>
@@ -5123,7 +5123,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.30';
+const DASHBOARD_BUILD_VERSION = 'V165.31';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -18152,11 +18152,12 @@ function _stAIEndpoint(){ return (typeof window.SAPTALK_AI_ENDPOINT==='string' &
 function aiConfigured(){ return (typeof window.SAPTALK_AI_SUMMARIZE==='function') || !!_stAIEndpoint(); }
 function _stAIPrompt(kind){ var common='Summarize the following SAP coaching notes into concise, professional, constructive corporate bullet points. Preserve the original meaning and context. Preserve names, dates, metrics and important facts. Remove repetitive statements. Correct obvious grammar. Do not invent events, performance results, feedback, recommendations or commitments. Distinguish actual outcomes from proposed or intended actions. Return one bullet per line.'; if(kind==='guidance'){ return 'Context: Guidance provided by the team lead in a coaching session. '+common+' Organize around guidance and recommendations, areas discussed for improvement, suggested approaches or actions, expectations or commitments explicitly communicated, and relevant follow-up directions. Do not invent commitments, instructions or expectations that were not provided.'; } return 'Context: Discussion Summary of a coaching conversation. '+common+' Organize around main discussion topics, important points raised, key outcomes and conclusions, relevant challenges or concerns, and agreed next steps where explicitly mentioned.'; }
 async function _stAICall(text,kind){ if(typeof window.SAPTALK_AI_SUMMARIZE==='function') return await window.SAPTALK_AI_SUMMARIZE(text,kind); var ep=_stAIEndpoint(); if(!ep) throw new Error('not-configured'); var headers={'Content-Type':'application/json'}; try{ if(window.SAPTALK_AI_HEADERS) Object.assign(headers,window.SAPTALK_AI_HEADERS); }catch(e){} var r=await fetch(ep,{method:'POST',headers:headers,body:JSON.stringify({text:text,context:kind,instruction:_stAIPrompt(kind)})}); if(!r.ok) throw new Error('HTTP '+r.status); var j=await r.json(); var out=j.bullets||j.summary||j.output||(j.choices&&j.choices[0]&&(j.choices[0].message?j.choices[0].message.content:j.choices[0].text))||''; return out; }
+async function _stAILoadConfig(token){ try{ if(typeof lpDataFolderId==='undefined'||!lpDataFolderId){ if(typeof lpResolveDataFolder==='function') await lpResolveDataFolder(token); } var j=await graphGet('/drives/'+excelDriveId+'/items/'+lpDataFolderId+':/team-josh-ai-config.json:/content',token); if(j){ if(j.endpoint) window.SAPTALK_AI_ENDPOINT=j.endpoint; if(j.headers) window.SAPTALK_AI_HEADERS=j.headers; } }catch(e){} }
 var _aiCtx=null, _aiBusy=false;
 window.ST_ai=function(kind){ if(!J()) return; var srcId=(kind==='guidance')?'st-m-fb':'st-m-summary'; _aiCtx={kind:kind,srcId:srcId,label:(kind==='guidance'?'Guidance':'Discussion Summary')};
   var src=(document.getElementById(srcId)||{}).value||'';
   var ov=document.getElementById('st-ai'); if(!ov){ ov=document.createElement('div'); ov.id='st-ai'; ov.className='st-ov'; ov.onclick=function(e){ if(e.target===ov) ST_aiClose(); }; document.body.appendChild(ov); }
-  ov.innerHTML='<div class="st-dlg"><div class="st-dlg-h"><h3>Summarize with AI \u2014 '+_aiCtx.label+'</h3><button class="st-x" onclick="ST_aiClose()">\u2715</button></div>'
+  ov.innerHTML='<div class="st-dlg"><div class="st-dlg-h"><h3>Analyze &amp; Summarize \u2014 '+_aiCtx.label+'</h3><button class="st-x" onclick="ST_aiClose()">\u2715</button></div>'
     +'<div class="st-dlg-b"><div class="st-ai-sec"><div class="st-ai-lbl">Original Notes</div><div class="st-ai-orig" id="st-ai-orig">'+(src.trim()?esc(src):'<i>No notes entered yet. Add notes in the '+_aiCtx.label+' field, then Generate Summary.</i>')+'</div></div><div id="st-ai-b"></div></div>'
     +'<div class="st-dlg-f"><span id="st-ai-msg" class="st-m-msg"></span>'
     +'<button class="st-btn" onclick="ST_aiClose()">Discard</button>'
@@ -18217,6 +18218,7 @@ async function ST_onShow(){ if(!J()) return; var root=document.getElementById('s
   var token; try{ token=await getToken(); }catch(e){ root.innerHTML='<div class="st-err">Please sign in on the Performance Dashboard tab first.</div>'; return; }
   try{ await stResolve(token); }catch(e){ root.innerHTML='<div class="st-err"><b>SAP Talk storage not reachable.</b><br>'+esc(e&&e.message||'error')+'</div>'; return; }
   try{ await qtLoad(token); }catch(e){}
+  try{ await _stAILoadConfig(token); }catch(e){}
   try{ await Promise.all(CSS_MEMBERS.map(function(m){ return stLoad(token,m); })); }catch(e){}
   stWS();
 }
@@ -18282,8 +18284,8 @@ function stModal(sess){ var editing=!!sess; sess=sess||{id:uid('cs'),date:todayI
     '<div class="st-f"><label>Coaching date</label><input type="date" id="st-m-date" value="'+escAttr(dr.date)+'" onchange="ST_dateChange()"></div>'+
     '<div class="st-f"><label>Topic</label><div class="st-topiclist">'+topicsHTML(dr)+'</div></div>'+
     '<details class="st-det" open><summary>Monthly Coaching Conversation Guide</summary><div class="st-items" id="st-m-monthly">'+monthlyHTML(dr)+'</div></details>'+
-    '<div class="st-f"><label>Discussion summary <button class="st-ai-btn" type="button" onclick="ST_ai(\'summary\')">\u2728 Summarize with AI</button></label><textarea id="st-m-summary" rows="3">'+esc(dr.summary||'')+'</textarea></div>'+
-    '<div class="st-f"><label>Guidance <button class="st-ai-btn" type="button" onclick="ST_ai(\'guidance\')">\u2728 Summarize with AI</button></label><textarea id="st-m-fb" rows="3">'+esc(dr.guidance||'')+'</textarea></div>'+
+    '<div class="st-f"><label>Discussion summary <button class="st-ai-btn" type="button" onclick="ST_ai(\'summary\')">\u2728 Analyze &amp; Summarize</button></label><textarea id="st-m-summary" rows="3">'+esc(dr.summary||'')+'</textarea></div>'+
+    '<div class="st-f"><label>Guidance <button class="st-ai-btn" type="button" onclick="ST_ai(\'guidance\')">\u2728 Analyze &amp; Summarize</button></label><textarea id="st-m-fb" rows="3">'+esc(dr.guidance||'')+'</textarea></div>'+
     secHTML('h',HILITE,'Highlights')+
     secHTML('o',OPP,'Opportunities for Growth')+
     '<div class="st-f st-sec"><label>Action items</label><div id="st-m-actions">'+(dr.actions||[]).map(actRow).join('')+'</div><button class="st-btn sm" onclick="ST_addAction()">+ Add action item</button></div>'+
