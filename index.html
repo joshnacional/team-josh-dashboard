@@ -3857,6 +3857,46 @@ html[data-theme="dark"] .st-ai-edit .st-ai-in{border-color:#3d2e6b}
 .st-otherm-in{flex:1 1 auto;min-width:0;padding:8px 10px;border:1px solid #E6DEFF;border-radius:8px;background:var(--cb);color:var(--ct);font:inherit;font-size:12px}
 html[data-theme="dark"] .st-otherm-in{border-color:#3d2e6b}
 </style>
+<style id="ekx-v16529-css">
+.st-pf{position:relative;display:inline-block;border-radius:50%;overflow:hidden;flex:none;background:#4A2BD0;vertical-align:middle}
+.st-pf-i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:20px;background:linear-gradient(135deg,#6B2FD6,#8A4BEF);z-index:0}
+.st-pf-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:1}
+.pah-card .st-pf{margin:0 auto 8px;border:3px solid #E2D8FF}
+.st-topiclist{display:flex;flex-direction:column;gap:6px}
+.st-topiclist .st-topicrow{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border:1px solid #E6DEFF;border-radius:8px;cursor:pointer;background:var(--cb)}
+html[data-theme="dark"] .st-topiclist .st-topicrow{border-color:#3d2e6b}
+.st-topiclist .st-topicrow:hover{border-color:#C9B6FF}
+.st-topiclist .st-topicck{width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;cursor:pointer}
+.st-topiclist .st-topictext{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.45;color:var(--ct);overflow-wrap:anywhere;text-align:left}
+.st-topiclist .st-topicother{margin-top:2px}
+.st-ai-sec{margin-bottom:12px}
+.st-ai-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#6B2FD6;margin-bottom:5px}
+.st-ai-orig{font-size:12px;color:var(--ct);line-height:1.55;background:var(--cb);border:1px solid #E6DEFF;border-radius:8px;padding:10px 12px;max-height:150px;overflow:auto;white-space:pre-wrap}
+html[data-theme="dark"] .st-ai-orig{border-color:#3d2e6b}
+.el-year-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.el-year-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ct)}
+.el-year-btn{font-size:11px;font-weight:700;border:1px solid var(--rb,#E6DEFF);background:var(--cb);color:var(--ct);border-radius:20px;padding:4px 14px;cursor:pointer}
+.el-year-btn.active{background:#5D36FF;color:#fff;border-color:#5D36FF}
+</style>
+<style id="ekx-v16530-css">
+.st-fld{margin-top:8px;border:1px solid #E6DEFF;border-left:3px solid #5D36FF;border-radius:10px;padding:8px 11px;background:rgba(93,54,255,.035)}
+html[data-theme="dark"] .st-fld{border-color:#3d2e6b;background:rgba(126,87,255,.07)}
+.st-fld>label{color:#5D36FF}
+.st-fld-guid{border-left-color:#5B4BE6;background:rgba(91,75,230,.035)}
+html[data-theme="dark"] .st-fld-guid{background:rgba(124,110,255,.08)}
+.st-fld-guid>label{color:#5B4BE6}
+.st-cdet{border-left:3px solid #5D36FF}
+.st-cdet-hi{border-left-color:#2EA35A}
+.st-cdet-hi>summary{color:#2EA35A}
+.st-cdet-op{border-left-color:#E6A817}
+.st-cdet-op>summary{color:#E6A817}
+.el-year-bar-top{padding:11px 14px;border:1px solid #E6DEFF;border-left:4px solid #5D36FF;border-radius:12px;background:linear-gradient(90deg,#F4F0FF,#EFE7FF);margin:0 0 12px}
+html[data-theme="dark"] .el-year-bar-top{border-color:#3d2e6b;background:#241a47}
+.el-year-bar-top .el-year-lbl{font-size:11px;letter-spacing:.08em}
+.card-head-flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qual-review-btn{display:inline-flex;align-items:center;gap:6px;width:auto;font-size:11px;padding:6px 12px}
+.qual-review-btn svg{width:14px;height:14px}
+</style>
 </head>
 <body>
 
@@ -4120,7 +4160,7 @@ html[data-theme="dark"] .st-otherm-in{border-color:#3d2e6b}
     <!-- ═══ QUALITY (col 2, bottom) ═════════════════════════════════════ -->
     <div class="card">
       <div class="card-accent" style="background:#C9951D"></div>
-      <div class="card-head card-head-flex">Quality<button class="mgmt-head-btn" id="qual-mgr-btn" style="display:none" onclick="qualMgrOpen()">Manage Quality Scores</button></div>
+      <div class="card-head card-head-flex">Quality<button class="mgmt-head-btn" id="qual-mgr-btn" style="display:none" onclick="qualMgrOpen()">Manage Quality Scores</button><a class="cse-btn tj-cta-beat qual-review-btn" id="qual-quality-review-btn" href="https://static.ekx.cloud.sap/16020c7d-bf73-4d4c-aabd-2de85e7535d8/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Open CS Experts Case Quality Review</a></div>
       <div class="card-body">
         <div id="q-note" class="q-note"></div>
         <div class="sec-hdr">Individual Quality Ranking</div>
@@ -4457,6 +4497,7 @@ html[data-theme="dark"] .st-otherm-in{border-color:#3d2e6b}
       </div>
 
       <!-- ── CS Filter Tiles ───────────────────────────────────────────── -->
+      <div class="el-year-bar el-year-bar-top" id="el-year-bar"></div>
       <div class="el-cs-wrap">
         <div class="el-cs-row" id="el-cs-row" data-tour="elearning">
           <div class="el-loading-state">Loading eLearning data…</div>
@@ -5082,7 +5123,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.28';
+const DASHBOARD_BUILD_VERSION = 'V165.30';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -7236,6 +7277,18 @@ var WHATS_NEW_RELEASES = [
     items: [
       { n:1, title:'New! Chino\u2019s eLearning Tracker', tab:'el', target:'[data-tour="chino-elearning-tracker"]',
         text:'A new shortcut is now available in the eLearning Compliance section! You can now access Chino\u2019s eLearning Tracker directly through the new button in the Course Compliance panel, alongside the existing SAP SuccessMap shortcut. Click the button to open Chino\u2019s eLearning Tracker and access the application through Power Apps.' }
+    ]
+  },
+  {
+    id: '2026-12-r1',
+    rev: 1,
+    title: "What's New",
+    window: { start: '2026-12-01', end: '2026-12-19' },
+    items: [
+      { n:1, title:'CS Experts Case Quality Review', tab:'performance', target:'#qual-quality-review-btn',
+        text:'Added a direct-access button in the Performance Dashboard\u2019s Quality section, allowing supervisors to open the CS Experts Case Quality Review application without manually navigating to the external dashboard.' },
+      { n:2, title:'eLearning Compliance \u2014 SAP Deadline Year Selection', tab:'el', target:'#el-year-bar',
+        text:'Added a year selector that lets team members view course compliance, completion percentages, and pending assignments based on the selected SAP Deadline Year, including 2026 and 2027. The selected year controls the applicable compliance metrics and course list.' }
     ]
   }
 ];
@@ -14495,6 +14548,8 @@ function cafTeamsGo(){ window.open(CAF_TEAMS_URL, '_blank', 'noopener'); cafClos
 /* ── State ───────────────────────────────────────────────────────────────── */
 let elData     = null;   /* parsed eLearning data                          */
 let elSelected = 'ALL';  /* selected CS filter ('ALL' or CS member name)   */
+let elYear = (new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'}))).getFullYear();
+function elSetYear(y){ elYear=+y; try{ elRender(); }catch(e){} }
 
 /* ── Compliance color threshold ─────────────────────────────────────────── */
 function elColor(pct) {
@@ -14629,11 +14684,13 @@ function elCourseCompletion(course) {
 }
 
 /* ── Count completed / pending for a CS (or ALL) ────────────────────────── */
+function elYrOf(c){ var d=elParseDate(c.sapDeadline); return d?d.getFullYear():null; }
+function elCoursesForYear(){ return elData ? elData.courses.filter(function(c){ return elYrOf(c)===elYear; }) : []; }
 function elCountsForCs(cs) {
   if (!elData) return { total: 0, completed: 0, pending: 0 };
   let completed = 0, pending = 0;
   const members = cs === 'ALL' ? elTeamMembers() : [cs];   /* v125: ALL = 7 direct reports (exclude Josh) */
-  elData.courses.forEach(c => {
+  elCoursesForYear().forEach(c => {
     if (elIsSupervisorCourse(c.name)) return;   /* v116: exclude supervisor-only course from team totals */
     members.forEach(m => {
       const s = (c.status[m] || '').toLowerCase();
@@ -14666,7 +14723,7 @@ function elRenderSummary() {
       sub: isAll ? 'Overall team completion' : elSelected + ' completion',
       acc: col },
     { lbl: 'Total Courses',
-      val: elData.courses.length,
+      val: elCoursesForYear().length,
       sub: 'eLearning courses',
       acc: '#5D36FF' },
     { lbl: 'Completed',
@@ -14710,9 +14767,11 @@ function elRenderTiles() {
     if (isActive) cls += ' el-tile-active';
     if (isMuted)  cls += ' el-tile-muted';
 
-    const p     = isAll ? elPctForCs('ALL') : elPctForCs(m);
-    const col   = elColor(p);
-    const pcTxt = isAll ? (p + '% Complete') : (p + '%');
+    const _cc   = elCountsForCs(m);
+    const _na   = _cc.total === 0;
+    const p     = _na ? 0 : Math.round(_cc.completed / _cc.total * 100);
+    const col   = _na ? '#9b8ec9' : elColor(p);
+    const pcTxt = _na ? 'N/A' : (isAll ? (p + '% Complete') : (p + '%'));
     const pStyle = isActive ? 'color:rgba(255,255,255,.85)' : ('color:' + col);
 
     /* Photo if available (png/jpg/jpeg from Solo Pics) — name-only fallback when absent */
@@ -14770,6 +14829,18 @@ function elDeadlineStatus(intDeadlineStr) {
 }
 
 /* ── Render: Course compliance table ─────────────────────────────────────── */
+function elSapStatus(c, hasPending){
+  if(!hasPending) return 'completed';
+  var sap=elParseDate(c.sapDeadline); if(!sap) return 'normal';
+  var intd=elParseDate(c.intDeadline);
+  var today=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'})); today.setHours(0,0,0,0);
+  sap.setHours(0,0,0,0); if(intd) intd.setHours(0,0,0,0);
+  var sd=Math.round((sap-today)/86400000);
+  if(sd<0) return 'overdue';
+  if(sd===0) return 'sap-today';
+  if(intd){ var idd=Math.round((intd-today)/86400000); return idd>0 ? 'pending' : 'near'; }
+  return 'near';
+}
 function elRenderTable() {
   const tbl = document.getElementById('el-tbl');
   if (!tbl || !elData) { if (tbl) tbl.innerHTML = ''; return; }
@@ -14805,16 +14876,21 @@ function elRenderTable() {
     '<th class="el-th-sapdead">SAP Deadline</th>' +
     showCs.map(cs => '<th class="el-th-cs">' + cafEsc(cs) + '</th>').join('');
 
-  const dataRows = elData.courses.map(c => {
+  var _yrOf=function(cc){ var d=elParseDate(cc.sapDeadline); return d?d.getFullYear():null; };
+  var _years=[]; elData.courses.forEach(function(cc){ var y=_yrOf(cc); if(y&&_years.indexOf(y)<0) _years.push(y); }); [2026,2027].forEach(function(y){ if(_years.indexOf(y)<0) _years.push(y); }); _years.sort(function(a,b){return a-b;});
+  var _cy=(new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'}))).getFullYear(); if(!elYear || _years.indexOf(elYear)<0) elYear=(_years.indexOf(_cy)>=0?_cy:_years[0]);
+  var _yb=document.getElementById('el-year-bar'); if(_yb){ _yb.innerHTML='<span class="el-year-lbl">SAP Deadline Year</span>'+_years.map(function(y){ return '<button class="el-year-btn'+(y===elYear?' active':'')+'" onclick="elSetYear('+y+')">'+y+'</button>'; }).join(''); }
+  var _wy=elData.courses.filter(function(cc){ return _yrOf(cc)===elYear; }); var _ns=elData.courses.filter(function(cc){ return _yrOf(cc)===null; });
+  _wy.sort(function(a,b){ return elParseDate(a.sapDeadline)-elParseDate(b.sapDeadline); });
+  var _shown=_wy.concat(_ns);
+  const dataRows = _shown.map(c => {
     /* Determine deadline warning — only flag if at least one displayed CS is still pending */
     const hasPending = showCs.some(cs => (c.status[cs] || '').toLowerCase() === 'pending');
-    const dlStatus   = hasPending ? elDeadlineStatus(c.intDeadline) : 'normal';
+    const dlStatus   = elSapStatus(c, hasPending);
     const rowCls     = dlStatus === 'overdue'  ? ' class="el-row-overdue"'  :
-                       dlStatus === 'due-soon' ? ' class="el-row-due-soon"' : '';
-    const warnBadge  = hasPending && dlStatus !== 'normal'
-      ? ' <span class="el-deadline-badge el-badge-' + dlStatus + '">' +
-          (dlStatus === 'overdue' ? 'Overdue' : 'Due Soon') + '</span>'
-      : '';
+                       (dlStatus === 'near' || dlStatus === 'sap-today') ? ' class="el-row-due-soon"' : '';
+    const _blbl      = dlStatus==='overdue'?'Overdue':(dlStatus==='sap-today'?'SAP Deadline Today':(dlStatus==='near'?'Near SAP Deadline':''));
+    const warnBadge  = _blbl ? ' <span class="el-deadline-badge el-badge-' + (dlStatus==='overdue'?'overdue':'due-soon') + '">' + _blbl + '</span>' : '';
 
     /* v116: completion-count badge beside the course title */
     var countBadge;
@@ -14840,7 +14916,7 @@ function elRenderTable() {
   tbl.innerHTML =
     '<thead><tr>' + headers + '</tr></thead>' +
     '<tbody>' +
-    (dataRows || '<tr><td colspan="' + colSpan + '" class="caf-empty">No courses found.</td></tr>') +
+    (dataRows || '<tr><td colspan="' + colSpan + '" class="caf-empty">No courses with a SAP Deadline in ' + elYear + '.</td></tr>') +
     '</tbody>';
 }
 
@@ -17971,6 +18047,7 @@ function J(){ try{ return typeof _isJoshUser==='function' && _isJoshUser(); }cat
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function pic(n){ try{ return (typeof soloPics!=='undefined' && soloPics[n]) || ''; }catch(e){ return ''; } }
 function ava(n,cls){ var u=pic(n); return '<span class="nt-ava '+(cls||'')+'"><img data-nt-pic="'+esc(n)+'"'+(u?(' src="'+u+'"'):'')+' alt="" onerror="this.style.display=\'none\';var m=this.parentNode&&this.parentNode.querySelector(\'.nt-mono\');if(m)m.style.display=\'flex\';"><span class="nt-mono">'+esc((n||'?').charAt(0))+'</span></span>'; }
+function avaPhoto(n,px){ var u=pic(n); px=px||60; var init=esc((n||'?').charAt(0)); return '<span class="st-pf" style="width:'+px+'px;height:'+px+'px"><span class="st-pf-i">'+init+'</span><img class="st-pf-img" data-nt-pic="'+esc(n)+'" alt=""'+(u?(' src="'+u+'"'):' style="display:none"')+' onerror="this.style.display=\'none\'"></span>'; }
 function fillPics(root){ try{ (root||document).querySelectorAll('img[data-nt-pic]').forEach(function(img){ var u=pic(img.getAttribute('data-nt-pic')); if(u){ if(img.getAttribute('src')!==u){ img.src=u; } img.style.display='block'; var mono=img.parentNode&&img.parentNode.querySelector('.nt-mono'); if(mono) mono.style.display='none'; } }); }catch(e){} }
 function uid(p){ return (p||'id')+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function dl(name,text,mime){ try{ var b=new Blob([text],{type:mime||'text/csv;charset=utf-8'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);}catch(e){ alert('Download failed: '+(e&&e.message)); } }
@@ -18071,22 +18148,47 @@ var QT={file:'team-josh-coaching-questions.json',data:null,loaded:false};
 async function qtLoad(token){ if(QT.loaded) return QT.data; try{ if(!lpDataFolderId&&typeof lpResolveDataFolder==='function') await lpResolveDataFolder(token); var j=await graphGet('/drives/'+excelDriveId+'/items/'+lpDataFolderId+':/'+QT.file+':/content',token); QT.data=(j&&j.templates)?j:{schema:1,templates:{}}; }catch(e){ QT.data={schema:1,templates:{}}; } QT.loaded=true; return QT.data; }
 async function qtSave(token){ if(!lpDataFolderId&&typeof lpResolveDataFolder==='function') await lpResolveDataFolder(token); var url='https://graph.microsoft.com/v1.0/drives/'+excelDriveId+'/items/'+lpDataFolderId+':/'+QT.file+':/content'; var r=await fetch(url,{method:'PUT',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/octet-stream'},body:JSON.stringify(QT.data,null,2)}); if(!r.ok) throw new Error('Save HTTP '+r.status); }
 function templateFor(cycle){ var d=QT.data&&QT.data.templates&&QT.data.templates[cycle]; if(d&&d.questions&&d.questions.length) return {title:d.title||defaultTemplate(cycle).title, questions:d.questions.slice()}; return defaultTemplate(cycle); }
-function aiConfigured(){ return typeof window.SAPTALK_AI_SUMMARIZE==='function'; }
-var _aiCtx=null;
-window.ST_ai=function(kind){ if(!J()) return; _aiCtx={kind:kind,srcId:(kind==='guidance')?'st-m-fb':'st-m-summary'}; var ov=document.getElementById('st-ai'); if(!ov){ ov=document.createElement('div'); ov.id='st-ai'; ov.className='st-ov'; ov.onclick=function(e){ if(e.target===ov) ST_aiClose(); }; document.body.appendChild(ov); }
-  ov.innerHTML='<div class="st-dlg"><div class="st-dlg-h"><h3>Summarize with AI \u2014 '+(kind==='guidance'?'Guidance':'Discussion Summary')+'</h3><button class="st-x" onclick="ST_aiClose()">\u2715</button></div><div class="st-dlg-b" id="st-ai-b"></div><div class="st-dlg-f"><span id="st-ai-msg" class="st-m-msg"></span><button class="st-btn" onclick="ST_aiClose()">Discard</button><button class="st-btn" id="st-ai-copy" onclick="ST_aiCopy()" disabled>Copy</button><button class="st-btn" id="st-ai-regen" onclick="ST_aiRun()">Refresh</button><button class="st-btn st-primary" id="st-ai-ok" onclick="ST_aiApprove()" disabled>Approve &amp; use</button></div></div>';
-  ov.classList.add('open'); ST_aiRun(); };
+function _stAIEndpoint(){ return (typeof window.SAPTALK_AI_ENDPOINT==='string' && window.SAPTALK_AI_ENDPOINT) ? window.SAPTALK_AI_ENDPOINT : ''; }
+function aiConfigured(){ return (typeof window.SAPTALK_AI_SUMMARIZE==='function') || !!_stAIEndpoint(); }
+function _stAIPrompt(kind){ var common='Summarize the following SAP coaching notes into concise, professional, constructive corporate bullet points. Preserve the original meaning and context. Preserve names, dates, metrics and important facts. Remove repetitive statements. Correct obvious grammar. Do not invent events, performance results, feedback, recommendations or commitments. Distinguish actual outcomes from proposed or intended actions. Return one bullet per line.'; if(kind==='guidance'){ return 'Context: Guidance provided by the team lead in a coaching session. '+common+' Organize around guidance and recommendations, areas discussed for improvement, suggested approaches or actions, expectations or commitments explicitly communicated, and relevant follow-up directions. Do not invent commitments, instructions or expectations that were not provided.'; } return 'Context: Discussion Summary of a coaching conversation. '+common+' Organize around main discussion topics, important points raised, key outcomes and conclusions, relevant challenges or concerns, and agreed next steps where explicitly mentioned.'; }
+async function _stAICall(text,kind){ if(typeof window.SAPTALK_AI_SUMMARIZE==='function') return await window.SAPTALK_AI_SUMMARIZE(text,kind); var ep=_stAIEndpoint(); if(!ep) throw new Error('not-configured'); var headers={'Content-Type':'application/json'}; try{ if(window.SAPTALK_AI_HEADERS) Object.assign(headers,window.SAPTALK_AI_HEADERS); }catch(e){} var r=await fetch(ep,{method:'POST',headers:headers,body:JSON.stringify({text:text,context:kind,instruction:_stAIPrompt(kind)})}); if(!r.ok) throw new Error('HTTP '+r.status); var j=await r.json(); var out=j.bullets||j.summary||j.output||(j.choices&&j.choices[0]&&(j.choices[0].message?j.choices[0].message.content:j.choices[0].text))||''; return out; }
+var _aiCtx=null, _aiBusy=false;
+window.ST_ai=function(kind){ if(!J()) return; var srcId=(kind==='guidance')?'st-m-fb':'st-m-summary'; _aiCtx={kind:kind,srcId:srcId,label:(kind==='guidance'?'Guidance':'Discussion Summary')};
+  var src=(document.getElementById(srcId)||{}).value||'';
+  var ov=document.getElementById('st-ai'); if(!ov){ ov=document.createElement('div'); ov.id='st-ai'; ov.className='st-ov'; ov.onclick=function(e){ if(e.target===ov) ST_aiClose(); }; document.body.appendChild(ov); }
+  ov.innerHTML='<div class="st-dlg"><div class="st-dlg-h"><h3>Summarize with AI \u2014 '+_aiCtx.label+'</h3><button class="st-x" onclick="ST_aiClose()">\u2715</button></div>'
+    +'<div class="st-dlg-b"><div class="st-ai-sec"><div class="st-ai-lbl">Original Notes</div><div class="st-ai-orig" id="st-ai-orig">'+(src.trim()?esc(src):'<i>No notes entered yet. Add notes in the '+_aiCtx.label+' field, then Generate Summary.</i>')+'</div></div><div id="st-ai-b"></div></div>'
+    +'<div class="st-dlg-f"><span id="st-ai-msg" class="st-m-msg"></span>'
+    +'<button class="st-btn" onclick="ST_aiClose()">Discard</button>'
+    +'<button class="st-btn" id="st-ai-copy" onclick="ST_aiCopy()" disabled>Copy</button>'
+    +'<button class="st-btn" id="st-ai-regen" onclick="ST_aiRun(true)" style="display:none">Regenerate</button>'
+    +'<button class="st-btn st-primary" id="st-ai-gen" onclick="ST_aiRun(false)">Generate Summary</button>'
+    +'<button class="st-btn st-primary" id="st-ai-ok" onclick="ST_aiApprove()" disabled style="display:none">Approve &amp; use</button>'
+    +'</div></div>';
+  ov.classList.add('open'); };
 window.ST_aiClose=function(){ var ov=document.getElementById('st-ai'); if(ov) ov.classList.remove('open'); };
-window.ST_aiRun=async function(){ var b=document.getElementById('st-ai-b'), ok=document.getElementById('st-ai-ok'), msg=document.getElementById('st-ai-msg'); if(!b) return; var cp0=document.getElementById('st-ai-copy'); if(cp0) cp0.disabled=true; var src=(document.getElementById(_aiCtx.srcId)||{}).value||'';
-  if(!src.trim()){ b.innerHTML='<div class="st-empty">Enter some notes in the field first, then Summarize with AI.</div>'; if(ok) ok.disabled=true; return; }
-  if(!aiConfigured()){ b.innerHTML='<div class="st-ai-note"><b>AI summarization is not configured yet.</b><br>The review-and-approve workflow is ready; connect the approved AI runtime (define <code>window.SAPTALK_AI_SUMMARIZE(text, kind)</code> returning bullet strings) to enable genuine summarization. Your original notes are unchanged \u2014 manual entry remains fully available.</div>'; if(ok) ok.disabled=true; if(msg) msg.textContent='Not configured \u2014 nothing generated.'; return; }
-  b.innerHTML='<div class="st-ai-load"><span class="st-spin"></span> Generating a proposed summary\u2026</div>'; if(ok) ok.disabled=true; if(msg) msg.textContent='';
-  try{ var bullets=await window.SAPTALK_AI_SUMMARIZE(src,_aiCtx.kind); if(!Array.isArray(bullets)) bullets=String(bullets||'').split('\n'); bullets=bullets.map(function(x){return String(x).replace(/^[-*\u2022]\s*/,'').trim();}).filter(Boolean);
-    b.innerHTML='<div class="st-ai-note">Proposed bullets \u2014 review and edit before approving. The original notes are preserved.</div><textarea id="st-ai-ta" class="st-ai-ta" rows="8">'+esc(bullets.map(function(x){return '\u2022 '+x;}).join('\n'))+'</textarea>'; if(ok) ok.disabled=false; var cpy=document.getElementById('st-ai-copy'); if(cpy) cpy.disabled=false; }
-  catch(e){ b.innerHTML='<div class="st-ai-note err">AI summarization failed: '+esc(e&&e.message||'error')+'. Your original notes are unchanged.</div>'; if(ok) ok.disabled=true; }
+window.ST_aiRun=async function(isRegen){ if(_aiBusy) return; var b=document.getElementById('st-ai-b'), ok=document.getElementById('st-ai-ok'), msg=document.getElementById('st-ai-msg'), gen=document.getElementById('st-ai-gen'), reg=document.getElementById('st-ai-regen'), cp=document.getElementById('st-ai-copy'); if(!b||!_aiCtx) return;
+  var src=(document.getElementById(_aiCtx.srcId)||{}).value||'';
+  if(ok) ok.disabled=true; if(cp) cp.disabled=true;
+  if(!src.trim()){ b.innerHTML='<div class="st-ai-note">Enter notes in the '+_aiCtx.label+' field first, then Generate Summary. Nothing is sent anywhere until an authorized AI runtime is connected.</div>'; if(msg) msg.textContent=''; return; }
+  if(!aiConfigured()){ b.innerHTML='<div class="st-ai-note"><b>AI summarization runtime is not configured.</b><br>No authorized summarization service is connected, so no text has been sent anywhere and no summary was generated. To enable genuine AI summaries, connect an approved runtime by setting <code>window.SAPTALK_AI_ENDPOINT</code> to an authorized summarization endpoint (optionally <code>window.SAPTALK_AI_HEADERS</code> for authentication) or by defining <code>window.SAPTALK_AI_SUMMARIZE(text, kind)</code>. Manual entry in the '+_aiCtx.label+' field remains fully available.</div>'; if(msg) msg.textContent='Unavailable \u2014 manual entry still works.'; return; }
+  _aiBusy=true; if(gen) gen.disabled=true; if(reg) reg.disabled=true;
+  b.innerHTML='<div class="st-ai-load"><span class="st-spin"></span> Analyzing your coaching notes\u2026</div>'; if(msg) msg.textContent='';
+  try{
+    var bullets=await Promise.race([ Promise.resolve(_stAICall(src,_aiCtx.kind)), new Promise(function(_,rej){ setTimeout(function(){ rej(new Error('timeout')); },30000); }) ]);
+    if(!Array.isArray(bullets)) bullets=String(bullets||'').split('\n');
+    bullets=bullets.map(function(x){return String(x).replace(/^[-*\u2022]\s*/,'').trim();}).filter(Boolean);
+    if(!bullets.length) throw new Error('empty');
+    b.innerHTML='<div class="st-ai-sec"><div class="st-ai-lbl">Generated Summary \u2014 Editable Preview</div><textarea id="st-ai-ta" class="st-ai-ta" rows="8">'+esc(bullets.map(function(x){return '\u2022 '+x;}).join('\n'))+'</textarea><div class="st-note">Proposed draft for '+_aiCtx.label+'. Review and edit before approving \u2014 your original notes are preserved until you click Approve &amp; use.</div></div>';
+    if(ok){ ok.disabled=false; ok.style.display=''; } if(cp) cp.disabled=false; if(gen) gen.style.display='none'; if(reg){ reg.style.display=''; reg.disabled=false; }
+  }catch(e){
+    var em=(e&&e.message)==='empty'?'The AI returned no usable summary. Your original notes are unchanged \u2014 try Regenerate or continue manually.':(((e&&e.message)==='timeout')?'The summarization request timed out. Your notes were not changed.':'Summarization failed: '+esc(e&&e.message||'error')+'. Your original notes are unchanged.');
+    b.innerHTML='<div class="st-ai-note err">'+em+'</div>'; if(ok) ok.disabled=true; if(cp) cp.disabled=true; if(reg) reg.disabled=false;
+  } finally{ _aiBusy=false; if(gen) gen.disabled=false; }
 };
 window.ST_aiApprove=function(){ var ta=document.getElementById('st-ai-ta'); if(!ta||!_aiCtx||!(ta.value||'').trim()) return; var tgt=document.getElementById(_aiCtx.srcId); if(tgt){ tgt.value=ta.value; } ST_aiClose(); };
 window.ST_aiCopy=function(){ var ta=document.getElementById('st-ai-ta'); if(!ta||!(ta.value||'').trim()) return; try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value); } else { ta.select(); document.execCommand('copy'); } var cp=document.getElementById('st-ai-copy'); if(cp){ var o=cp.textContent; cp.textContent='Copied'; setTimeout(function(){cp.textContent=o;},1500);} }catch(e){} };
+
 var ST={parentId:null,folders:{},data:{},loaded:{},cur:null,ft:'',fs:'',fd:'',_newFiles:[],range:'all',rStart:'',rEnd:''};
 async function stResolve(token){
   if(ST.parentId) return true;
@@ -18128,7 +18230,7 @@ function stWS(){ var root=document.getElementById('st-root'); if(!root) return;
 function stMain(){ var main=document.getElementById('st-main'); if(!main) return; var m=ST.cur; var d=ST.data[m]||{sessions:[]}; var sessions=stSorted(d); var out=stOut(d.sessions); var latest=sessions[0];
   var ft=ST.ft.toLowerCase(),fs=ST.fs,fd=ST.fd;
   var shown=sessions.filter(function(s){ if(fd&&s.date!==fd) return false; if(fs&&!(s.actions||[]).some(function(a){return a.status===fs;})) return false; if(ft){ var hay=((s.topics||[]).join(' ')+' '+(s.summary||'')+' '+(s.guidance||'')+' '+(s.actions||[]).map(function(a){return a.text;}).join(' ')).toLowerCase(); if(hay.indexOf(ft)<0) return false; } return true; });
-  var header='<div class="st-prof"><div class="st-prof-l">'+ava(m,'lg')+'</div><div class="st-prof-r"><div class="st-prof-nm">'+esc(m)+' <span class="st-role">'+esc(ROLE[m])+'</span></div><div class="st-prof-stats"><span><b>'+(d.sessions||[]).length+'</b> sessions</span><span><b>'+(latest?fmtDate(latest.date):'\u2014')+'</b> latest</span><span class="'+(out?'st-outw':'')+'"><b>'+out+'</b> outstanding</span></div></div></div>';
+  var header='<div class="st-prof"><div class="st-prof-l">'+avaPhoto(m,60)+'</div><div class="st-prof-r"><div class="st-prof-nm">'+esc(m)+' <span class="st-role">'+esc(ROLE[m])+'</span></div><div class="st-prof-stats"><span><b>'+(d.sessions||[]).length+'</b> sessions</span><span><b>'+(latest?fmtDate(latest.date):'\u2014')+'</b> latest</span><span class="'+(out?'st-outw':'')+'"><b>'+out+'</b> outstanding</span></div></div></div>';
   var toolbar='<div class="st-toolbar"><button class="st-btn st-primary" onclick="ST_newSession()">+ New Coaching Session</button><input class="st-in" id="st-f-text" placeholder="Search\u2026" value="'+escAttr(ST.ft)+'" oninput="ST_filter()"><input class="st-in" type="date" id="st-f-date" value="'+escAttr(ST.fd)+'" onchange="ST_filter()"><select class="st-in" id="st-f-status" onchange="ST_filter()"><option value="">All action statuses</option>'+AISTAT.map(function(s){return '<option'+(s===fs?' selected':'')+'>'+s+'</option>';}).join('')+'</select><button class="st-btn" onclick="ST_analytics()">Analytics</button><button class="st-btn" onclick="ST_exportPDF()">Export PDF</button><button class="st-btn" onclick="ST_exportCSV()">Export Team CSV</button></div>';
   var tl=shown.length?shown.map(stCard).join(''):'<div class="st-empty">No coaching sessions'+(ft||fs||fd?' match the filters.':' yet. Click <b>+ New Coaching Session</b>.')+'</div>';
   main.innerHTML=header+toolbar+'<div class="st-timeline">'+tl+'</div>'; fillPics(main); setTimeout(function(){try{fillPics(main);}catch(e){}},300); setTimeout(function(){try{fillPics(main);}catch(e){}},900); setTimeout(stThumbs,30);
@@ -18165,7 +18267,7 @@ window.ST_otherAdd=function(sec,id){ var it=_stItems(secMap(sec),id); it.push(''
 window.ST_otherDel=function(sec,id,k){ var it=_stItems(secMap(sec),id); it.splice(k,1); if(!it.length) it.push(''); _otherRerender(sec,id); };
 window.ST_otherEdit=function(sec,id,k,val){ var it=_stItems(secMap(sec),id); it[k]=val; };
 function stCountRefresh(){ document.querySelectorAll('.st-det').forEach(function(d){ var s=d.querySelector('summary .st-count'); var items=d.querySelectorAll('.st-ck input:checked'); if(s) s.textContent=items.length+' selected'; }); }
-function topicsHTML(dr){ return TOPICS.map(function(t){ var on=(dr.topics||[]).indexOf(t)>=0; return '<label class="st-chip"><input type="checkbox" '+(on?'checked':'')+' onchange="ST_topic(\''+escAttr(t)+'\',this.checked)"> '+esc(t)+'</label>'; }).join('')+'<div id="st-topic-other" style="'+((dr.topics||[]).indexOf('Others')>=0?'':'display:none')+'"><input class="st-in" id="st-m-topicother" placeholder="Specify other topic(s)" value="'+escAttr(dr.topicOther||'')+'"></div>'; }
+function topicsHTML(dr){ return TOPICS.map(function(t){ var on=(dr.topics||[]).indexOf(t)>=0; return '<label class="st-topicrow"><input type="checkbox" class="st-topicck" '+(on?'checked':'')+' onchange="ST_topic(\''+escAttr(t)+'\',this.checked)"><span class="st-topictext">'+esc(t)+'</span></label>'; }).join('')+'<div id="st-topic-other" class="st-topicother" style="'+((dr.topics||[]).indexOf('Others')>=0?'':'display:none')+'"><input class="st-in" id="st-m-topicother" placeholder="Specify other topic(s)" value="'+escAttr(dr.topicOther||'')+'"></div>'; }
 window.ST_topic=function(t,on){ var dr=ST._draft; dr.topics=dr.topics||[]; var i=dr.topics.indexOf(t); if(on&&i<0) dr.topics.push(t); if(!on&&i>=0) dr.topics.splice(i,1); if(t==='Others'){ var o=document.getElementById('st-topic-other'); if(o) o.style.display=on?'':'none'; } };
 function monthlyHTML(dr){ var cyc=cycleFromDate(dr.date); var tpl=templateFor(cyc); dr._tpl={cycle:cyc,title:tpl.title,questions:tpl.questions.slice()}; var resp=dr.monthlyResp||[]; return '<div class="st-monthly-h">'+esc(tpl.title)+' <span class="st-count">'+cyc+'</span></div><div class="st-note">A reflective guide \u2014 responses are optional.</div>'+tpl.questions.map(function(q,i){ return '<div class="st-q"><label>'+(i+1)+'. '+esc(q)+'</label><textarea class="st-qta" data-qi="'+i+'" oninput="ST_grow(this)">'+esc(resp[i]||'')+'</textarea></div>'; }).join(''); }
 window.ST_dateChange=function(){ var dr=ST._draft; var d=document.getElementById('st-m-date'); if(d) dr.date=d.value||dr.date; /* preserve any typed responses before re-render */ var box=document.getElementById('st-m-monthly'); if(box){ dr.monthlyResp=[]; box.querySelectorAll('textarea[data-qi]').forEach(function(ta){ dr.monthlyResp[+ta.getAttribute('data-qi')]=ta.value; }); box.innerHTML=monthlyHTML(dr); } };
@@ -18178,7 +18280,7 @@ function stModal(sess){ var editing=!!sess; sess=sess||{id:uid('cs'),date:todayI
   var carryHtml=ST._carry.length?('<details class="st-det st-det-purple" open><summary>Carry Over Unfinished Items <span class="st-count">'+ST._carry.length+'</span></summary><div class="st-items">'+ST._carry.map(function(c,i){ var miss=!(c.text||'').trim(); return '<div class="st-carry-row"><label class="st-ck"><input type="checkbox" data-carry="'+i+'" checked><span class="st-carry-meta"><b>'+(miss?'<i>(missing legacy description — add one below)</i>':esc(c.text))+'</b><span class="st-carry-sub">'+esc(c.status)+' · from '+fmtDate(c.originDate)+(c.targetDate?(' · target '+fmtDate(c.targetDate)):'')+'</span></span></label><input class="st-in st-carry-in" data-carrytext="'+i+'" placeholder="'+(miss?'Add a description before carrying':'Edit description (optional)')+'" value="'+escAttr(c.text||'')+'"></div>'; }).join('')+'</div></details>'):'';
   ov.innerHTML='<div class="st-dlg"><div class="st-dlg-h"><h3>'+(editing?'Edit':'New')+' Coaching Session \u2014 '+esc(ST.cur)+'</h3><button class="st-x" onclick="ST_closeModal()">\u2715</button></div><div class="st-dlg-b">'+
     '<div class="st-f"><label>Coaching date</label><input type="date" id="st-m-date" value="'+escAttr(dr.date)+'" onchange="ST_dateChange()"></div>'+
-    '<div class="st-f"><label>Topic</label><div class="st-chips">'+topicsHTML(dr)+'</div></div>'+
+    '<div class="st-f"><label>Topic</label><div class="st-topiclist">'+topicsHTML(dr)+'</div></div>'+
     '<details class="st-det" open><summary>Monthly Coaching Conversation Guide</summary><div class="st-items" id="st-m-monthly">'+monthlyHTML(dr)+'</div></details>'+
     '<div class="st-f"><label>Discussion summary <button class="st-ai-btn" type="button" onclick="ST_ai(\'summary\')">\u2728 Summarize with AI</button></label><textarea id="st-m-summary" rows="3">'+esc(dr.summary||'')+'</textarea></div>'+
     '<div class="st-f"><label>Guidance <button class="st-ai-btn" type="button" onclick="ST_ai(\'guidance\')">\u2728 Summarize with AI</button></label><textarea id="st-m-fb" rows="3">'+esc(dr.guidance||'')+'</textarea></div>'+
@@ -18235,26 +18337,29 @@ window.ST_saveSession=async function(){ if(!J()) return; var msg=document.getEle
   finally{ if(btn){ btn.disabled=false; btn.textContent='Save session'; } }
 };
 function stCard(s){ var acts=(s.actions||[]).map(function(a){ var cls=a.status==='Completed'?'done':(a.status==='In Progress'?'prog':(a.status==='Carried Over'?'carry':'pend')); return '<li class="st-ai '+cls+'"><span class="st-ai-dot"></span><span class="st-ai-tx">'+esc(a.text||'(no description)')+(a.targetDate?' <i>(by '+fmtDate(a.targetDate)+')</i>':'')+(a.carried?' <span class="st-ai-carry">carried over</span>':'')+'</span><select class="st-ai-sel" onchange="ST_setStatus(\''+s.id+'\',\''+a.id+'\',this.value)">'+AISTAT.map(function(x){return '<option'+(x===a.status?' selected':'')+'>'+x+'</option>';}).join('')+'</select></li>'; }).join('');
-  var atts=(s.attachments||[]).map(function(at,i){ return '<button class="st-thumb" onclick="ST_light(\''+s.id+'\','+i+')" title="'+escAttr(at.name)+'"><img data-st-att="'+esc(s.id)+'|'+i+'" alt=""><span class="st-thumb-n">'+esc(at.name)+'</span></button>'; }).join('');
+  var atts=(s.attachments||[]).map(function(at,i){ return '<button class="st-thumb" onclick="ST_light(\''+s.id+'\','+i+',this)" title="'+escAttr(at.name)+'"><img data-st-att="'+esc(s.id)+'|'+i+'" alt=""><span class="st-thumb-n">'+esc(at.name)+'</span></button>'; }).join('');
   var topics=(s.topics||[]).concat(((s.topics||[]).indexOf('Others')>=0&&s.topicOther)?['('+s.topicOther+')']:[]);
   var hi=selList('h',s.highlights), op=selList('o',s.opportunities);
   var mq=s.monthly&&s.monthly.questions&&(s.monthly.responses||[]).some(function(r){return r&&r.trim();});
   return '<article class="st-card"><div class="st-card-h"><div><span class="st-card-date">'+fmtDate(s.date)+'</span>'+(topics.length?'<span class="st-card-topic">'+esc(topics.join(' \u00b7 '))+'</span>':'')+'</div><div class="st-card-act"><button class="st-mini" onclick="ST_edit(\''+s.id+'\')">Edit</button><button class="st-mini danger" onclick="ST_del(\''+s.id+'\')">Delete</button></div></div>'+
     (s.monthly&&s.monthly.title?'<div class="st-card-theme">Theme: '+esc(s.monthly.title)+'</div>':'')+
-    (s.summary?'<div class="st-fld"><label>Discussion summary</label><p>'+esc(s.summary)+'</p></div>':'')+
-    (s.guidance?'<div class="st-fld"><label>Guidance</label><p>'+esc(s.guidance)+'</p></div>':'')+
-    (hi?'<details class="st-cdet"><summary>Highlights ('+(s.highlights?Object.keys(s.highlights).length:0)+')</summary><ul class="st-ul">'+hi+'</ul></details>':'')+
-    (op?'<details class="st-cdet"><summary>Opportunities for Growth ('+(s.opportunities?Object.keys(s.opportunities).length:0)+')</summary><ul class="st-ul">'+op+'</ul></details>':'')+
+    (s.summary?'<div class="st-fld st-fld-sum"><label>Discussion summary</label><p>'+esc(s.summary)+'</p></div>':'')+
+    (s.guidance?'<div class="st-fld st-fld-guid"><label>Guidance</label><p>'+esc(s.guidance)+'</p></div>':'')+
+    (hi?'<details class="st-cdet st-cdet-hi"><summary>Highlights ('+(s.highlights?Object.keys(s.highlights).length:0)+')</summary><ul class="st-ul">'+hi+'</ul></details>':'')+
+    (op?'<details class="st-cdet st-cdet-op"><summary>Opportunities for Growth ('+(s.opportunities?Object.keys(s.opportunities).length:0)+')</summary><ul class="st-ul">'+op+'</ul></details>':'')+
     (mq?'<details class="st-cdet"><summary>Monthly reflection responses</summary><ul class="st-ul">'+s.monthly.questions.map(function(q,i){ var r=(s.monthly.responses||[])[i]; return r&&r.trim()?('<li><b>'+esc(q)+'</b><br>'+esc(r)+'</li>'):''; }).join('')+'</ul></details>':'')+
-    ((s.actions||[]).length?'<div class="st-fld"><label>Action items</label><ul class="st-ailist">'+acts+'</ul></div>':'')+
+    ((s.actions||[]).length?'<div class="st-fld st-fld-act"><label>Action items</label><ul class="st-ailist">'+acts+'</ul></div>':'')+
     (s.followUp?'<div class="st-fld"><label>Follow-up</label><p>'+esc(s.followUp)+(s.followUpDate?' <i>(by '+fmtDate(s.followUpDate)+')</i>':'')+'</p></div>':'')+
-    (atts?'<div class="st-fld"><label>Scorecards &amp; attachments</label><div class="st-gallery">'+atts+'</div></div>':'')+'</article>';
+    (atts?'<div class="st-fld st-fld-att"><label>Scorecards &amp; attachments</label><div class="st-gallery">'+atts+'</div></div>':'')+'</article>';
 }
 function stThumbs(){ try{ var token; document.querySelectorAll('img[data-st-att]').forEach(async function(img){ if(img._done) return; img._done=true; var p=img.getAttribute('data-st-att').split('|'); var s=(ST.data[ST.cur].sessions||[]).filter(function(x){return x.id===p[0];})[0]; if(!s) return; var at=(s.attachments||[])[+p[1]]; if(!at) return; try{ token=token||await getToken(); var blob=await graphGetBinary('/drives/'+excelDriveId+'/items/'+at.id+'/content',token); img.src=URL.createObjectURL(blob);}catch(e){} }); }catch(e){} }
-window.ST_light=async function(sid,i){ var s=(ST.data[ST.cur].sessions||[]).filter(function(x){return x.id===sid;})[0]; if(!s) return; var list=s.attachments||[]; if(!list.length) return; ST._lb={list:list,i:i}; var ov=document.getElementById('st-lb'); if(!ov){ ov=document.createElement('div'); ov.id='st-lb'; ov.className='st-lb'; ov.onclick=function(e){ if(e.target===ov) ST_lbClose(); }; document.body.appendChild(ov); } ov.innerHTML='<button class="st-lb-x" onclick="ST_lbClose()">\u2715</button><button class="st-lb-nav l" onclick="ST_lbMove(-1)">\u2039</button><img id="st-lb-img" alt=""><button class="st-lb-nav r" onclick="ST_lbMove(1)">\u203a</button><div class="st-lb-cap" id="st-lb-cap"></div>'; ov.classList.add('open'); document.addEventListener('keydown',ST._lbEsc=function(e){ if(e.key==='Escape') ST_lbClose(); if(e.key==='ArrowLeft') ST_lbMove(-1); if(e.key==='ArrowRight') ST_lbMove(1); }); stLbShow(); };
-async function stLbShow(){ var at=ST._lb.list[ST._lb.i]; var img=document.getElementById('st-lb-img'); var cap=document.getElementById('st-lb-cap'); if(cap) cap.textContent=at.name+'  ('+(ST._lb.i+1)+'/'+ST._lb.list.length+')'; if(at._url){ if(img) img.src=at._url; } else { try{ var token=await getToken(); var blob=await graphGetBinary('/drives/'+excelDriveId+'/items/'+at.id+'/content',token); at._url=URL.createObjectURL(blob); if(img) img.src=at._url; }catch(e){ if(img) img.alt='Could not load image'; } } try{ var nx=ST._lb.list[(ST._lb.i+1)%ST._lb.list.length]; if(nx&&!nx._url){ var tk=await getToken(); graphGetBinary('/drives/'+excelDriveId+'/items/'+nx.id+'/content',tk).then(function(b){nx._url=URL.createObjectURL(b);}).catch(function(){}); } }catch(e){} }
+window.ST_light=async function(sid,i,thumbEl){ var s=(ST.data[ST.cur].sessions||[]).filter(function(x){return x.id===sid;})[0]; if(!s) return; var list=s.attachments||[]; if(!list.length) return; ST._lb={list:list,i:i,thumb:thumbEl||null,_zoomed:false}; var ov=document.getElementById('st-lb'); if(!ov){ ov=document.createElement('div'); ov.id='st-lb'; ov.className='st-lb'; ov.onclick=function(e){ if(e.target===ov) ST_lbClose(); }; document.body.appendChild(ov); } ov.innerHTML='<button class="st-lb-x" onclick="ST_lbClose()">\u2715</button><button class="st-lb-nav l" onclick="ST_lbMove(-1)">\u2039</button><img id="st-lb-img" alt=""><button class="st-lb-nav r" onclick="ST_lbMove(1)">\u203a</button><div class="st-lb-cap" id="st-lb-cap"></div>'; ov.classList.add('open'); document.addEventListener('keydown',ST._lbEsc=function(e){ if(e.key==='Escape') ST_lbClose(); if(e.key==='ArrowLeft') ST_lbMove(-1); if(e.key==='ArrowRight') ST_lbMove(1); }); stLbShow(); };
+async function stLbShow(){ var at=ST._lb.list[ST._lb.i]; var img=document.getElementById('st-lb-img'); var cap=document.getElementById('st-lb-cap'); if(img){ img.onload=function(){ if(ST._lb&&!ST._lb._zoomed){ ST._lb._zoomed=true; try{_lbZoomIn();}catch(e){} } }; } if(cap) cap.textContent=at.name+'  ('+(ST._lb.i+1)+'/'+ST._lb.list.length+')'; if(at._url){ if(img) img.src=at._url; } else { try{ var token=await getToken(); var blob=await graphGetBinary('/drives/'+excelDriveId+'/items/'+at.id+'/content',token); at._url=URL.createObjectURL(blob); if(img) img.src=at._url; }catch(e){ if(img) img.alt='Could not load image'; } } try{ var nx=ST._lb.list[(ST._lb.i+1)%ST._lb.list.length]; if(nx&&!nx._url){ var tk=await getToken(); graphGetBinary('/drives/'+excelDriveId+'/items/'+nx.id+'/content',tk).then(function(b){nx._url=URL.createObjectURL(b);}).catch(function(){}); } }catch(e){} }
+function _lbRect(el){ try{ return el.getBoundingClientRect(); }catch(e){ return null; } }
+function _lbZoomIn(){ try{ var img=document.getElementById('st-lb-img'); var th=ST._lb&&ST._lb.thumb; if(!img||!th||!img.animate) return; var fr=_lbRect(th), tr=_lbRect(img); if(!fr||!tr||!tr.width||!fr.width) return; var dx=(fr.left+fr.width/2)-(tr.left+tr.width/2), dy=(fr.top+fr.height/2)-(tr.top+tr.height/2); var sx=fr.width/tr.width, sy=fr.height/tr.height; img.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:0.45},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.2,.7,.3,1)'}); }catch(e){} }
+function _lbZoomOut(cb){ var done=false; var fin=function(){ if(done) return; done=true; try{cb();}catch(e){} }; try{ var img=document.getElementById('st-lb-img'); var th=ST._lb&&ST._lb.thumb; if(!img||!th||!img.animate){ fin(); return; } var fr=_lbRect(th), tr=_lbRect(img); if(!fr||!tr||!tr.width||!fr.width){ fin(); return; } var dx=(fr.left+fr.width/2)-(tr.left+tr.width/2), dy=(fr.top+fr.height/2)-(tr.top+tr.height/2); var sx=fr.width/tr.width, sy=fr.height/tr.height; var aa=img.animate([{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:0.3}],{duration:240,easing:'cubic-bezier(.4,0,.6,1)'}); aa.onfinish=fin; setTimeout(fin,300); }catch(e){ fin(); } }
 window.ST_lbMove=function(d){ if(!ST._lb) return; ST._lb.i=(ST._lb.i+d+ST._lb.list.length)%ST._lb.list.length; stLbShow(); };
-window.ST_lbClose=function(){ var ov=document.getElementById('st-lb'); if(ov) ov.classList.remove('open'); if(ST._lbEsc) document.removeEventListener('keydown',ST._lbEsc); };
+window.ST_lbClose=function(){ var ov=document.getElementById('st-lb'); if(!ov) return; _lbZoomOut(function(){ ov.classList.remove('open'); }); if(ST._lbEsc) document.removeEventListener('keydown',ST._lbEsc); };
 function inRange(dt){ if(!dt) return false; var now=todayISO(); if(ST.range==='all') return true; if(ST.range==='year') return dt.slice(0,4)===now.slice(0,4); if(ST.range==='month') return dt.slice(0,7)===now.slice(0,7); if(ST.range==='custom'){ if(ST.rStart&&dt<ST.rStart) return false; if(ST.rEnd&&dt>ST.rEnd) return false; return true; } return true; }
 function anData(){ var d=ST.data[ST.cur]||{sessions:[]}; var ss=(d.sessions||[]).filter(function(s){return inRange(s.date);}); var H=0,O=0,byMonth={},byCat={}; ss.forEach(function(s){ var hk=s.highlights?Object.keys(s.highlights):[]; var ok=s.opportunities?Object.keys(s.opportunities):[]; H+=hk.length; O+=ok.length; var mo=(s.date||'').slice(0,7); byMonth[mo]=byMonth[mo]||{h:0,o:0}; byMonth[mo].h+=hk.length; byMonth[mo].o+=ok.length; hk.concat(ok).forEach(function(k){ var cat=CATMAP[k]||'Other'; byCat[cat]=(byCat[cat]||0)+1; }); }); return {H:H,O:O,byMonth:byMonth,byCat:byCat,n:ss.length}; }
 window.ST_analytics=function(){ if(!J()) return; var ov=document.getElementById('st-an'); if(!ov){ ov=document.createElement('div'); ov.id='st-an'; ov.className='st-ov'; ov.onclick=function(e){ if(e.target===ov) ST_anClose(); }; document.body.appendChild(ov); }
@@ -18369,7 +18474,7 @@ function paRevealedWindow(){ var s=paStore(); if(!s||!s.months) return []; var w
 async function PAHIST_onShow(){ var sec=document.getElementById('section-peer'); if(!sec) return; var host=document.getElementById('pahist-root'); if(!host){ host=document.createElement('div'); host.id='pahist-root'; host.className='pah-wrap'; var body=document.getElementById('pa-body'); if(body&&body.parentNode){ body.parentNode.insertBefore(host,body); } else { sec.insertBefore(host,sec.firstChild); } } try{ if(!paStore()&&typeof paLoad==='function'){ await paLoad(await getToken()); } }catch(e){} pahRender(); }
 function pahRender(){ var host=document.getElementById('pahist-root'); if(!host) return; var cycles=paRevealedWindow(); if(!cycles.length){ host.innerHTML='<div class="pah-head"><span class="pah-cal">\uD83D\uDCC5</span><h3>Peer Appreciation History</h3></div><div class="pah-empty">No revealed awardees in the last three months yet. Check back after the next Rewards &amp; Recognition reveal.</div>'; return; } if(!host._sel||cycles.indexOf(host._sel)<0) host._sel=cycles[0]; var opts=cycles.map(function(c){ return '<option value="'+c+'"'+(c===host._sel?' selected':'')+'>'+esc(cycLabel(c))+'</option>'; }).join(''); host.innerHTML='<div class="pah-head"><span class="pah-cal">\uD83D\uDCC5</span><h3>Peer Appreciation History</h3><div class="pah-sub">Latest 3 months</div><div class="pah-sel"><label>Reporting month</label><select onchange="PAHIST_pick(this.value)">'+opts+'</select></div></div><div id="pah-body"></div>'; pahBody(); }
 window.PAHIST_pick=function(c){ var host=document.getElementById('pahist-root'); if(host){ host._sel=c; pahBody(); } };
-function pahBody(){ var host=document.getElementById('pahist-root'); var body=document.getElementById('pah-body'); if(!host||!body) return; var s=paStore(); var c=host._sel; var mo=s&&s.months&&s.months[c]; var names=paWN(mo&&mo.winner); var cards=names.length?('<div class="pah-cards">'+names.map(function(n){ return '<div class="pah-card">'+ava(n,'lg')+'<div class="pah-nm">'+esc(n)+'</div><div class="pah-badge">Peer Appreciation Awardee</div><div class="pah-mo">'+esc(cycLabel(c))+'</div></div>'; }).join('')+'</div>'+(names.length>1?'<div class="pah-joint">Joint awardees this cycle</div>':'')):'<div class="pah-empty">No awardees recorded for this cycle.</div>'; var part=''; try{ var em=selfEmail(); var entries=(typeof _paEntries==='function')?_paEntries(c):((mo&&mo.entries)||[]); if(em){ var mine=entries.filter(function(e){ return (e.voter||'').toLowerCase()===em; }); var voted=mine.length>0; var noms=0; mine.forEach(function(e){ if(e.n1) noms++; if(e.n2) noms++; }); part='<div class="pah-part"><div class="pah-part-h">Your Participation</div><div class="pah-part-b"><span class="pah-pill '+(voted?'yes':'no')+'">'+(voted?'Voted':'Not Voted')+'</span>'+(voted?('<span class="pah-pill ntl">'+noms+' nominee'+(noms===1?'':'s')+' submitted</span>'):'')+'</div></div>'; } else { part='<div class="pah-part"><div class="pah-part-h">Your Participation</div><div class="pah-part-b"><span class="pah-pill ntl">Unavailable \u2014 sign-in required</span></div></div>'; } }catch(e){ part='<div class="pah-part"><div class="pah-part-h">Your Participation</div><div class="pah-part-b"><span class="pah-pill ntl">Unavailable for this cycle</span></div></div>'; } body.innerHTML=cards+part; fillPics(host); }
+function pahBody(){ var host=document.getElementById('pahist-root'); var body=document.getElementById('pah-body'); if(!host||!body) return; var s=paStore(); var c=host._sel; var mo=s&&s.months&&s.months[c]; var names=paWN(mo&&mo.winner); var cards=names.length?('<div class="pah-cards">'+names.map(function(n){ return '<div class="pah-card">'+avaPhoto(n,60)+'<div class="pah-nm">'+esc(n)+'</div><div class="pah-badge">Peer Appreciation Awardee</div><div class="pah-mo">'+esc(cycLabel(c))+'</div></div>'; }).join('')+'</div>'+(names.length>1?'<div class="pah-joint">Joint awardees this cycle</div>':'')):'<div class="pah-empty">No awardees recorded for this cycle.</div>'; var part=''; try{ var em=selfEmail(); var entries=(typeof _paEntries==='function')?_paEntries(c):((mo&&mo.entries)||[]); if(em){ var mine=entries.filter(function(e){ return (e.voter||'').toLowerCase()===em; }); var voted=mine.length>0; var noms=0; mine.forEach(function(e){ if(e.n1) noms++; if(e.n2) noms++; }); part='<div class="pah-part"><div class="pah-part-h">Your Participation</div><div class="pah-part-b"><span class="pah-pill '+(voted?'yes':'no')+'">'+(voted?'Voted':'Not Voted')+'</span>'+(voted?('<span class="pah-pill ntl">'+noms+' nominee'+(noms===1?'':'s')+' submitted</span>'):'')+'</div></div>'; } else { part='<div class="pah-part"><div class="pah-part-h">Your Participation</div><div class="pah-part-b"><span class="pah-pill ntl">Unavailable \u2014 sign-in required</span></div></div>'; } }catch(e){ part='<div class="pah-part"><div class="pah-part-h">Your Participation</div><div class="pah-part-b"><span class="pah-pill ntl">Unavailable for this cycle</span></div></div>'; } body.innerHTML=cards+part; fillPics(host); setTimeout(function(){try{fillPics(host);}catch(e){}},500); setTimeout(function(){try{fillPics(host);}catch(e){}},1500); }
 window.ST_onShow=ST_onShow; window.TP_onShow=TP_onShow; window.PAHIST_onShow=PAHIST_onShow;
 })();
 
