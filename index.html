@@ -5141,7 +5141,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.35';
+const DASHBOARD_BUILD_VERSION = 'V165.35.1';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -18239,8 +18239,11 @@ window.ST_aiCopy=function(){ var ta=document.getElementById('st-ai-ta'); if(!ta|
 var ST={parentId:null,folders:{},data:{},loaded:{},cur:null,ft:'',fs:'',fd:'',_newFiles:[],range:'all',rStart:'',rEnd:''};
 ST.viewer=null;
 function stDrive(){ try{ return (ST.viewer && !ST.viewer.admin && ST.viewer.driveId) ? ST.viewer.driveId : excelDriveId; }catch(e){ return excelDriveId; } }
-function stPseudo(name){ try{ return (typeof TP!=='undefined' && TP.data && TP.data.members && TP.data.members[name] && TP.data.members[name].pseudocode) ? TP.data.members[name].pseudocode : ''; }catch(e){ return ''; } }
-async function stResolveViewer(token){ if(ST.viewer && ST.viewer.resolved) return ST.viewer; if(J()){ ST.viewer={admin:true,resolved:true}; return ST.viewer; } ST.viewer={admin:false,me:null,driveId:null,folderId:null,resolved:true}; try{ var sw=await graphGet('/me/drive/sharedWithMe',token); var items=(sw&&sw.value)||[]; for(var i=0;i<items.length;i++){ var it=items[i]; if(!it||!it.name) continue; var m=it.name.match(/^SAP Talk - (.+)$/i); if(!m) continue; var ri=it.remoteItem||it; var isFolder=(ri&&ri.folder)||it.folder; if(!isFolder) continue; ST.viewer.me=m[1].trim(); ST.viewer.folderId=(ri&&ri.id)||it.id; ST.viewer.driveId=(ri&&ri.parentReference&&ri.parentReference.driveId)||null; break; } }catch(e){} return ST.viewer; }
+function stPseudo(name){ try{ if(ST.viewer && !ST.viewer.admin){ return (name===ST.viewer.me)?(ST.viewer.pseudo||''):''; } if(typeof ST_DIR!=='undefined' && ST_DIR){ for(var i=0;i<ST_DIR.length;i++){ if(ST_DIR[i] && ST_DIR[i].name===name) return ST_DIR[i].pseudocode||''; } } return ''; }catch(e){ return ''; } }
+function _stShareId(url){ try{ var b=btoa(unescape(encodeURIComponent(url))); return 'u!'+b.replace(/=+$/,'').replace(/\//g,'_').replace(/\+/g,'-'); }catch(e){ return null; } }
+var ST_DIR=null;
+async function stLoadDirectory(token){ if(ST_DIR) return ST_DIR; try{ if(window.SAPTALK_DIRECTORY && window.SAPTALK_DIRECTORY.length){ ST_DIR=window.SAPTALK_DIRECTORY; return ST_DIR; } }catch(e){} if(J()){ try{ if(!lpDataFolderId && typeof lpResolveDataFolder==='function') await lpResolveDataFolder(token); var jj=await graphGet('/drives/'+excelDriveId+'/items/'+lpDataFolderId+':/team-josh-saptalk-directory.json:/content',token); if(jj&&jj.members){ ST_DIR=jj.members; return ST_DIR; } }catch(e){} } try{ var su=(typeof window.SAPTALK_DIR_SHARE==='string'&&window.SAPTALK_DIR_SHARE)?window.SAPTALK_DIR_SHARE:''; if(su){ var sid=_stShareId(su); if(sid){ var j2=await graphGet('/shares/'+sid+'/driveItem/content',token); if(j2&&j2.members){ ST_DIR=j2.members; return ST_DIR; } } } }catch(e){} return null; }
+async function stResolveViewer(token){ if(ST.viewer && ST.viewer.resolved) return ST.viewer; if(J()){ ST.viewer={admin:true,resolved:true}; return ST.viewer; } ST.viewer={admin:false,me:null,pseudo:'',driveId:null,folderId:null,resolved:true}; var email=''; try{ email=(TK.email()||'').trim().toLowerCase(); }catch(e){} var dir=null; try{ dir=await stLoadDirectory(token); }catch(e){} var ent=null; if(dir&&email){ for(var i=0;i<dir.length;i++){ if(dir[i]&&(dir[i].email||'').trim().toLowerCase()===email){ ent=dir[i]; break; } } } if(ent){ ST.viewer.me=ent.name||null; ST.viewer.pseudo=ent.pseudocode||''; try{ if(ent.driveId && ent.itemId){ ST.viewer.driveId=ent.driveId; ST.viewer.folderId=ent.itemId; } else if(ent.shareUrl){ var sid2=_stShareId(ent.shareUrl); if(sid2){ var di=await graphGet('/shares/'+sid2+'/driveItem?$select=id,parentReference',token); if(di&&di.id){ ST.viewer.folderId=di.id; ST.viewer.driveId=(di.parentReference&&di.parentReference.driveId)||null; } } } }catch(e){} } if(!ST.viewer.folderId){ try{ var sw=await graphGet('/me/drive/sharedWithMe',token); var items=(sw&&sw.value)||[]; for(var k=0;k<items.length;k++){ var it=items[k]; if(!it||!it.name) continue; var m=it.name.match(/^SAP Talk - (.+)$/i); if(!m) continue; var ri=it.remoteItem||it; if(!((ri&&ri.folder)||it.folder)) continue; if(!ST.viewer.me) ST.viewer.me=m[1].trim(); ST.viewer.folderId=(ri&&ri.id)||it.id; ST.viewer.driveId=(ri&&ri.parentReference&&ri.parentReference.driveId)||null; break; } }catch(e){} } return ST.viewer; }
 async function stResolve(token){
   if(ST.parentId) return true;
   if(typeof excelDriveId==='undefined'||!excelDriveId||!excelItemId){ if(typeof resolveExcelFile==='function') await resolveExcelFile(token); }
@@ -18270,11 +18273,11 @@ async function ST_onShow(){ var root=document.getElementById('st-root'); if(!roo
     if(!ST.cur) ST.cur=CSS_MEMBERS[0];
     try{ await stResolve(token); }catch(e){ root.innerHTML='<div class="st-err"><b>SAP Talk storage not reachable.</b><br>'+esc(e&&e.message||'error')+'</div>'; return; }
     try{ await qtLoad(token); }catch(e){}
-    try{ if(typeof tpLoad==='function') await tpLoad(token); }catch(e){}
+    try{ await stLoadDirectory(token); }catch(e){}
     try{ await Promise.all(CSS_MEMBERS.map(function(m){ return stLoad(token,m); })); }catch(e){}
     stWS();
   } else {
-    if(!ST.viewer.me){ root.innerHTML='<div class="st-err"><b>No coaching records are shared with you yet.</b><br>Your personal SAP Talk coaching folder has not been shared with your account. Please contact Josh.</div>'; return; }
+    if(!ST.viewer.me){ root.innerHTML='<div class="st-err"><b>Your SAP Talk coaching profile is not available yet.</b><br>Your account could not be matched to a shared coaching folder (the member directory is not configured, or your folder has not been shared with your account). Please contact Josh.</div>'; return; }
     ST.cur=ST.viewer.me;
     try{ await stLoad(token,ST.cur); }catch(e){}
     stWS();
