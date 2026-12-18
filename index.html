@@ -5141,7 +5141,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.35.1';
+const DASHBOARD_BUILD_VERSION = 'V165.35.2';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -7652,16 +7652,16 @@ function parseConfig(values) {
      - cssNameSet: cssNameLower -> CSS Name (lets the IRT/ORT parser accept a dashboard name)
      - emailMap / emailToCss: new Column C "SAP Login Email" for Adoption & Engagement.
      Existing cols A (CSS Name) and B (Pseudocode) are read EXACTLY as before. */
-  const cssNameSet = {}; const emailMap = {}; const emailToCss = {}; const emailDupes = []; let coEmailCol = -1;
+  const cssNameSet = {}; const emailMap = {}; const emailToCss = {}; const emailDupes = []; let coEmailCol = -1; const saptalkMembers = []; let coShareCol = -1;
   for (let i = 0; i < values.length; i++) {
     const a = values[i][0] != null ? String(values[i][0]).trim() : '';
     const b = values[i][1] != null ? String(values[i][1]).trim() : '';
-    const c = values[i][2] != null ? String(values[i][2]).trim() : '';
+    const c = values[i][2] != null ? String(values[i][2]).trim() : ''; const d = values[i][3] != null ? String(values[i][3]).trim() : '';
     if (!coActive) {
-      if (a.toLowerCase() === 'css name' && b.toLowerCase() === 'pseudocode') { coActive = true; if (c.toLowerCase() === 'sap login email') coEmailCol = 2; }
+      if (a.toLowerCase() === 'css name' && b.toLowerCase() === 'pseudocode') { coActive = true; if (c.toLowerCase() === 'sap login email') coEmailCol = 2; var _d0=values[i][3]!=null?String(values[i][3]).trim().toLowerCase():''; if(_d0.indexOf('sap talk')>=0 && _d0.indexOf('url')>=0) coShareCol = 3; }
       continue;
     }
-    if (!a && !b && !c) break;        /* end of section */
+    if (!a && !b && !c && !d) break;        /* end of section */
     if (!a || !b) continue;           /* skip incomplete row (CSS Name + Pseudocode required, as before) */
     const key = b.toLowerCase().replace(/\s+/g, ' ');
     if (Object.prototype.hasOwnProperty.call(coMap, key)) {
@@ -7676,6 +7676,7 @@ function parseConfig(values) {
       if (Object.prototype.hasOwnProperty.call(emailToCss, em)) { if (emailDupes.indexOf(em) < 0) emailDupes.push(em); }
       else emailToCss[em] = a;
     }
+    saptalkMembers.push({ name: a, pseudocode: b, email: (c||'').toLowerCase(), shareUrl: (coShareCol>=0?d:'') });
   }
 
   return {
@@ -7690,6 +7691,7 @@ function parseConfig(values) {
     css_name_set:    cssNameSet,
     sap_login_email_map: emailMap,
     email_to_css:    emailToCss,
+    saptalk_members: saptalkMembers,
     email_dupes:     emailDupes,
     email_col_present: (coEmailCol >= 0)
   };
@@ -18242,8 +18244,8 @@ function stDrive(){ try{ return (ST.viewer && !ST.viewer.admin && ST.viewer.driv
 function stPseudo(name){ try{ if(ST.viewer && !ST.viewer.admin){ return (name===ST.viewer.me)?(ST.viewer.pseudo||''):''; } if(typeof ST_DIR!=='undefined' && ST_DIR){ for(var i=0;i<ST_DIR.length;i++){ if(ST_DIR[i] && ST_DIR[i].name===name) return ST_DIR[i].pseudocode||''; } } return ''; }catch(e){ return ''; } }
 function _stShareId(url){ try{ var b=btoa(unescape(encodeURIComponent(url))); return 'u!'+b.replace(/=+$/,'').replace(/\//g,'_').replace(/\+/g,'-'); }catch(e){ return null; } }
 var ST_DIR=null;
-async function stLoadDirectory(token){ if(ST_DIR) return ST_DIR; try{ if(window.SAPTALK_DIRECTORY && window.SAPTALK_DIRECTORY.length){ ST_DIR=window.SAPTALK_DIRECTORY; return ST_DIR; } }catch(e){} if(J()){ try{ if(!lpDataFolderId && typeof lpResolveDataFolder==='function') await lpResolveDataFolder(token); var jj=await graphGet('/drives/'+excelDriveId+'/items/'+lpDataFolderId+':/team-josh-saptalk-directory.json:/content',token); if(jj&&jj.members){ ST_DIR=jj.members; return ST_DIR; } }catch(e){} } try{ var su=(typeof window.SAPTALK_DIR_SHARE==='string'&&window.SAPTALK_DIR_SHARE)?window.SAPTALK_DIR_SHARE:''; if(su){ var sid=_stShareId(su); if(sid){ var j2=await graphGet('/shares/'+sid+'/driveItem/content',token); if(j2&&j2.members){ ST_DIR=j2.members; return ST_DIR; } } } }catch(e){} return null; }
-async function stResolveViewer(token){ if(ST.viewer && ST.viewer.resolved) return ST.viewer; if(J()){ ST.viewer={admin:true,resolved:true}; return ST.viewer; } ST.viewer={admin:false,me:null,pseudo:'',driveId:null,folderId:null,resolved:true}; var email=''; try{ email=(TK.email()||'').trim().toLowerCase(); }catch(e){} var dir=null; try{ dir=await stLoadDirectory(token); }catch(e){} var ent=null; if(dir&&email){ for(var i=0;i<dir.length;i++){ if(dir[i]&&(dir[i].email||'').trim().toLowerCase()===email){ ent=dir[i]; break; } } } if(ent){ ST.viewer.me=ent.name||null; ST.viewer.pseudo=ent.pseudocode||''; try{ if(ent.driveId && ent.itemId){ ST.viewer.driveId=ent.driveId; ST.viewer.folderId=ent.itemId; } else if(ent.shareUrl){ var sid2=_stShareId(ent.shareUrl); if(sid2){ var di=await graphGet('/shares/'+sid2+'/driveItem?$select=id,parentReference',token); if(di&&di.id){ ST.viewer.folderId=di.id; ST.viewer.driveId=(di.parentReference&&di.parentReference.driveId)||null; } } } }catch(e){} } if(!ST.viewer.folderId){ try{ var sw=await graphGet('/me/drive/sharedWithMe',token); var items=(sw&&sw.value)||[]; for(var k=0;k<items.length;k++){ var it=items[k]; if(!it||!it.name) continue; var m=it.name.match(/^SAP Talk - (.+)$/i); if(!m) continue; var ri=it.remoteItem||it; if(!((ri&&ri.folder)||it.folder)) continue; if(!ST.viewer.me) ST.viewer.me=m[1].trim(); ST.viewer.folderId=(ri&&ri.id)||it.id; ST.viewer.driveId=(ri&&ri.parentReference&&ri.parentReference.driveId)||null; break; } }catch(e){} } return ST.viewer; }
+async function stLoadDirectory(token){ if(ST_DIR) return ST_DIR; try{ var cfg=(typeof _adCfg==='function')?_adCfg():((typeof _lastDashboardData!=='undefined'&&_lastDashboardData)?_lastDashboardData.config:null); if(cfg && cfg.saptalk_members && cfg.saptalk_members.length){ ST_DIR=cfg.saptalk_members; return ST_DIR; } }catch(e){} try{ if(typeof readSheetValues==='function' && typeof parseConfig==='function'){ if((typeof excelDriveId==='undefined'||!excelDriveId||!excelItemId) && typeof resolveExcelFile==='function') await resolveExcelFile(token); var vals=await readSheetValues('Config',token); var pc=parseConfig(Array.isArray(vals)?vals:[]); if(pc && pc.saptalk_members){ ST_DIR=pc.saptalk_members; return ST_DIR; } } }catch(e){} return null; }
+async function stResolveViewer(token){ if(ST.viewer && ST.viewer.resolved) return ST.viewer; if(J()){ ST.viewer={admin:true,resolved:true}; return ST.viewer; } ST.viewer={admin:false,me:null,pseudo:'',driveId:null,folderId:null,resolved:true}; var email=''; try{ email=(TK.email()||'').trim().toLowerCase(); }catch(e){} var dir=null; try{ dir=await stLoadDirectory(token); }catch(e){} var ent=null; if(dir&&email){ for(var i=0;i<dir.length;i++){ if(dir[i]&&(dir[i].email||'').trim().toLowerCase()===email){ ent=dir[i]; break; } } } if(ent){ ST.viewer.me=ent.name||null; ST.viewer.pseudo=ent.pseudocode||''; try{ if(ent.shareUrl){ var sid=_stShareId(ent.shareUrl); if(sid){ var di=await graphGet('/shares/'+sid+'/driveItem?$select=id,parentReference',token); if(di&&di.id){ ST.viewer.folderId=di.id; ST.viewer.driveId=(di.parentReference&&di.parentReference.driveId)||null; } } } }catch(e){} } return ST.viewer; }
 async function stResolve(token){
   if(ST.parentId) return true;
   if(typeof excelDriveId==='undefined'||!excelDriveId||!excelItemId){ if(typeof resolveExcelFile==='function') await resolveExcelFile(token); }
@@ -18277,7 +18279,7 @@ async function ST_onShow(){ var root=document.getElementById('st-root'); if(!roo
     try{ await Promise.all(CSS_MEMBERS.map(function(m){ return stLoad(token,m); })); }catch(e){}
     stWS();
   } else {
-    if(!ST.viewer.me){ root.innerHTML='<div class="st-err"><b>Your SAP Talk coaching profile is not available yet.</b><br>Your account could not be matched to a shared coaching folder (the member directory is not configured, or your folder has not been shared with your account). Please contact Josh.</div>'; return; }
+    if(!ST.viewer.me){ root.innerHTML='<div class="st-err"><b>Your SAP Talk coaching profile is not available yet.</b><br>Your account could not be matched to an entry in Config > Case Owner Mapping (check your SAP Login Email in Column C), or your coaching folder has not been shared with your account. Please contact Josh.</div>'; return; }
     ST.cur=ST.viewer.me;
     try{ await stLoad(token,ST.cur); }catch(e){}
     stWS();
