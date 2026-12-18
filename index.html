@@ -5123,7 +5123,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.32';
+const DASHBOARD_BUILD_VERSION = 'V165.33';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -14783,7 +14783,7 @@ function elRenderTiles() {
       : '';
 
     const _ytdMin = isAll ? elYtdTeam() : elYtdForCs(m);
-    const _ytdHtml = '<div class="el-tile-ytd"><div class="el-tile-ytd-lbl">YTD Learning</div>' +
+    const _ytdHtml = '<div class="el-tile-ytd"><div class="el-tile-ytd-lbl">Learning Hours — ' + elYear + '</div>' +
                      '<div class="el-tile-hrs">' + _elabFmtHrs(_ytdMin) + ' hrs</div>' +
                      '<div class="el-tile-mins">' + _ytdMin + ' mins</div></div>';
     return '<div class="' + cls + '" data-cs="' + cafEsc(m) + '">' +
@@ -15459,8 +15459,9 @@ function elApplyLabData(){
   elData.completionLog = newLog;
   elData.labApplied = true;
 }
-function elYtdForCs(cs){ return (elData && elData.ytd && elData.ytd.perCs[cs]) || 0; }
-function elYtdTeam(){ if(!elData||!elData.ytd) return 0; var t=0; elTeamMembers().forEach(function(m){ t+=(elData.ytd.perCs[m]||0); }); return t; }
+function elYtdYear(year){ if(!elData||!elData.labRows||!elData.labRows.length) return {perCs:{},total:0}; return elabYtd(elData.labRows, year, EL_SUPERVISOR_COURSE); }
+function elYtdForCs(cs){ return (elYtdYear(elYear).perCs[cs])||0; }
+function elYtdTeam(){ var y=elYtdYear(elYear); var t=0; elTeamMembers().forEach(function(m){ t+=(y.perCs[m]||0); }); return t; }
 function _elabFmtHrs(min){ return (min/60).toFixed(1); }
 
 /* ── Panel open/close + input capture ────────────────────────────────────── */
@@ -18346,9 +18347,9 @@ function stCard(s){ var acts=(s.actions||[]).map(function(a){ var cls=a.status==
     (s.monthly&&s.monthly.title?'<div class="st-card-theme">Theme: '+esc(s.monthly.title)+'</div>':'')+
     (s.summary?'<div class="st-fld st-fld-sum"><label>Discussion summary</label><p>'+esc(s.summary)+'</p></div>':'')+
     (s.guidance?'<div class="st-fld st-fld-guid"><label>Guidance</label><p>'+esc(s.guidance)+'</p></div>':'')+
-    (hi?'<details class="st-cdet st-cdet-hi"><summary>Highlights ('+(s.highlights?Object.keys(s.highlights).length:0)+')</summary><ul class="st-ul">'+hi+'</ul></details>':'')+
-    (op?'<details class="st-cdet st-cdet-op"><summary>Opportunities for Growth ('+(s.opportunities?Object.keys(s.opportunities).length:0)+')</summary><ul class="st-ul">'+op+'</ul></details>':'')+
-    (mq?'<details class="st-cdet"><summary>Monthly reflection responses</summary><ul class="st-ul">'+s.monthly.questions.map(function(q,i){ var r=(s.monthly.responses||[])[i]; return r&&r.trim()?('<li><b>'+esc(q)+'</b><br>'+esc(r)+'</li>'):''; }).join('')+'</ul></details>':'')+
+    (hi?'<details class="st-cdet st-cdet-hi" open><summary>Highlights ('+(s.highlights?Object.keys(s.highlights).length:0)+')</summary><ul class="st-ul">'+hi+'</ul></details>':'')+
+    (op?'<details class="st-cdet st-cdet-op" open><summary>Opportunities for Growth ('+(s.opportunities?Object.keys(s.opportunities).length:0)+')</summary><ul class="st-ul">'+op+'</ul></details>':'')+
+    (mq?'<details class="st-cdet" open><summary>Monthly reflection responses</summary><ul class="st-ul">'+s.monthly.questions.map(function(q,i){ var r=(s.monthly.responses||[])[i]; return r&&r.trim()?('<li><b>'+esc(q)+'</b><br>'+esc(r)+'</li>'):''; }).join('')+'</ul></details>':'')+
     ((s.actions||[]).length?'<div class="st-fld st-fld-act"><label>Action items</label><ul class="st-ailist">'+acts+'</ul></div>':'')+
     (s.followUp?'<div class="st-fld"><label>Follow-up</label><p>'+esc(s.followUp)+(s.followUpDate?' <i>(by '+fmtDate(s.followUpDate)+')</i>':'')+'</p></div>':'')+
     (atts?'<div class="st-fld st-fld-att"><label>Scorecards &amp; attachments</label><div class="st-gallery">'+atts+'</div></div>':'')+'</article>';
