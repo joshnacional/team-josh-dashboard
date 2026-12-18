@@ -3897,6 +3897,24 @@ html[data-theme="dark"] .el-year-bar-top{border-color:#3d2e6b;background:#241a47
 .qual-review-btn{display:inline-flex;align-items:center;gap:5px;width:auto;text-transform:none;letter-spacing:.15px;font-size:9.5px;font-weight:700;padding:7px 14px}
 .qual-review-btn svg{width:12px;height:12px}
 </style>
+<style id="ekx-v16534-css">
+.tab-ico-img{width:20px;height:20px;object-fit:contain;display:block;background:transparent}
+</style>
+<style id="ekx-v16535-css">
+.st-prof-pseudo{font-size:11px;color:rgba(255,255,255,.92);font-style:italic;margin-top:2px}
+.st-role-line{margin-top:4px}
+.st-dgroup{border:1px solid #E6DEFF;border-radius:10px;margin-bottom:10px;background:var(--cb);overflow:hidden}
+html[data-theme="dark"] .st-dgroup{border-color:#3d2e6b}
+.st-dgroup>summary{cursor:pointer;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#2E1F6B;background:linear-gradient(90deg,#F4F0FF,#EFE7FF);list-style:none}
+html[data-theme="dark"] .st-dgroup>summary{color:#E7DEFF;background:#241a47}
+.st-dgroup>summary::-webkit-details-marker{display:none}
+.st-dgroup-date{font-size:13px}
+.st-dgroup-n{font-size:10px;font-weight:700;color:#6B2FD6;background:#EDE6FF;border-radius:20px;padding:2px 10px}
+html[data-theme="dark"] .st-dgroup-n{background:#2a1f52;color:#c9bdf0}
+.st-dgroup-body{padding:10px 12px}
+.st-ai-badge{font-size:10px;font-weight:700;border-radius:20px;padding:2px 9px;background:#EDE6FF;color:#6B2FD6}
+html[data-theme="dark"] .st-ai-badge{background:#2a1f52;color:#c9bdf0}
+</style>
 </head>
 <body>
 
@@ -5123,7 +5141,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.33';
+const DASHBOARD_BUILD_VERSION = 'V165.35';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -8173,6 +8191,16 @@ async function loadLogo(token) {
     } else {
       console.warn('[Logo] File not found:', LOGO_FILE_NAME);
     }
+    /* Nav tab icons (SAP Talk / Team Portfolio) — Josh only; reuses the same Logos asset list */
+    try {
+      if (typeof _isJoshUser === 'function' && _isJoshUser()) {
+        const _tkUrl = await fetchAssetDataUrl(assetItems, 'SAP_Talk.png', token);
+        if (_tkUrl) _njIcons.talk = _tkUrl;
+        const _ptUrl = await fetchAssetDataUrl(assetItems, 'Team Portfolio.png', token);
+        if (_ptUrl) _njIcons.port = _ptUrl;
+        if (typeof _ntFillIcons === 'function') _ntFillIcons();
+      }
+    } catch (e) {}
 
     /* Step 4.1: Load thumb.png for browser-tab favicon ─────────────────────
        Uses the dedicated thumb.png icon; falls back to the Team Josh logo
@@ -12291,6 +12319,8 @@ const _NT_I_MATRIX = '<svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm10 0h8v8h-
 const _NT_I_SNAP   = '<svg viewBox="0 0 24 24"><path d="M3 3h2v16h16v2H3V3zm4 10h2v4H7v-4zm4-4h2v8h-2V9zm4-4h2v12h-2V5z"/></svg>';
 const _NT_I_PDF    = '<svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6V2zm7 1.5V7h3.5L13 3.5zM8 13h2a2 2 0 1 1 0 4H9v2H8v-6zm1 1v2a1 1 0 0 0 0-2zm5-1h2v1h-1v1h1v1h-1v2h-1v-5z"/></svg>';
 /* Fill reused Solo Pics portraits into any landing avatar (non-blocking; monogram fallback if absent) */
+var _njIcons = {};
+function _ntFillIcons(){ try{ document.querySelectorAll('img[data-nt-ico]').forEach(function(img){ var u=_njIcons[img.getAttribute('data-nt-ico')]; if(u && img.getAttribute('src')!==u){ img.src=u; img.style.display='block'; var svg=img.parentNode && img.parentNode.querySelector('svg'); if(svg) svg.style.display='none'; } }); }catch(e){} }
 function _ntFillPortraits(){
   try{
     if (typeof soloPics === 'undefined') return;
@@ -12310,15 +12340,16 @@ function _initNewTabs(){
 
   if (josh) {
     /* Two REAL, enabled tabs (names only ever rendered for Josh) */
-    const mk = (id, label, svg, tabKey) => {
+    const mk = (id, label, svg, tabKey, icoKey) => {
       const b = document.createElement('button');
       b.className = 'tab-btn'; b.id = id;
       b.setAttribute('onclick', "switchTab('" + tabKey + "')");
-      b.innerHTML = '<span class="tab-ico-svg">' + svg + '</span><span>' + label + '</span>';
+      b.innerHTML = '<span class="tab-ico-svg">' + (icoKey ? '<img class="tab-ico-img" data-nt-ico="' + icoKey + '" alt="" style="display:none">' : '') + svg + '</span><span>' + label + '</span>';
       return b;
     };
-    nav.appendChild(mk('tab-btn-saptalk',   'SAP Talk',       _NT_SVG_TALK, 'saptalk'));
-    nav.appendChild(mk('tab-btn-portfolio', 'Team Portfolio', _NT_SVG_PORT, 'portfolio'));
+    nav.appendChild(mk('tab-btn-saptalk',   'SAP Talk',       _NT_SVG_TALK, 'saptalk', 'talk'));
+    nav.appendChild(mk('tab-btn-portfolio', 'Team Portfolio', _NT_SVG_PORT, 'portfolio', 'port'));
+    try{ _ntFillIcons(); }catch(e){}
 
     /* Phase-1 dev landing sections (appended after the last existing section) */
     const host = (document.getElementById('section-peer') || {}).parentNode || document.querySelector('.dashboard') || document.body;
@@ -12362,15 +12393,29 @@ function _initNewTabs(){
       '</div>');
     try{ _ntFillPortraits(); }catch(e){}
   } else {
-    /* Two INERT placeholders — exact approved text, no real names/handlers/sections */
+    /* SAP Talk enabled for authenticated CSS members (own read-only records). Team Portfolio stays an inert placeholder. */
+    const mkc = (id, label, svg, tabKey) => {
+      const b = document.createElement('button');
+      b.className = 'tab-btn'; b.id = id;
+      b.setAttribute('onclick', "switchTab('" + tabKey + "')");
+      b.innerHTML = '<span class="tab-ico-svg">' + svg + '</span><span>' + label + '</span>';
+      return b;
+    };
+    nav.appendChild(mkc('tab-btn-saptalk', 'SAP Talk', _NT_SVG_TALK, 'saptalk'));
+    const _host = (document.getElementById('section-peer') || {}).parentNode || document.querySelector('.dashboard') || document.body;
+    if (_host && !document.getElementById('section-saptalk')) {
+      const _sd = document.createElement('div');
+      _sd.id = 'section-saptalk'; _sd.className = 'tab-section hidden';
+      _sd.innerHTML = '<div class="nt-wrap"></div>';
+      _host.appendChild(_sd);
+    }
     const ph = (id, text) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'tab-btn tab-ph'; b.id = id;
       b.disabled = true; b.setAttribute('aria-disabled', 'true'); b.tabIndex = -1;
-      b.textContent = text;   /* textContent only — no title/aria-label/alt metadata */
+      b.textContent = text;
       return b;
     };
-    nav.appendChild(ph('tab-btn-ph1', '(Baking this tab. Coming Soon!)'));
     nav.appendChild(ph('tab-btn-ph2', '(Cooking this tab. Coming Soon!)'));
     /* Deliberately NO section elements, NO switchTab cases, NO data loaders for CSS. */
   }
@@ -12391,7 +12436,7 @@ function switchTab(tab) {
     saptalk:'section-saptalk', portfolio:'section-portfolio'   /* v165.24 */
   };
   /* v165.24: default-deny — the two new tabs open ONLY for positively-identified Josh */
-  if ((tab === 'saptalk' || tab === 'portfolio')) {
+  if (tab === 'portfolio') {
     try { if (typeof _isJoshUser !== 'function' || !_isJoshUser()) return; } catch(e) { return; }
   }
   const targetEl = document.getElementById(sectionIds[tab]);
@@ -18192,6 +18237,10 @@ window.ST_aiApprove=function(){ var ta=document.getElementById('st-ai-ta'); if(!
 window.ST_aiCopy=function(){ var ta=document.getElementById('st-ai-ta'); if(!ta||!(ta.value||'').trim()) return; try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value); } else { ta.select(); document.execCommand('copy'); } var cp=document.getElementById('st-ai-copy'); if(cp){ var o=cp.textContent; cp.textContent='Copied'; setTimeout(function(){cp.textContent=o;},1500);} }catch(e){} };
 
 var ST={parentId:null,folders:{},data:{},loaded:{},cur:null,ft:'',fs:'',fd:'',_newFiles:[],range:'all',rStart:'',rEnd:''};
+ST.viewer=null;
+function stDrive(){ try{ return (ST.viewer && !ST.viewer.admin && ST.viewer.driveId) ? ST.viewer.driveId : excelDriveId; }catch(e){ return excelDriveId; } }
+function stPseudo(name){ try{ return (typeof TP!=='undefined' && TP.data && TP.data.members && TP.data.members[name] && TP.data.members[name].pseudocode) ? TP.data.members[name].pseudocode : ''; }catch(e){ return ''; } }
+async function stResolveViewer(token){ if(ST.viewer && ST.viewer.resolved) return ST.viewer; if(J()){ ST.viewer={admin:true,resolved:true}; return ST.viewer; } ST.viewer={admin:false,me:null,driveId:null,folderId:null,resolved:true}; try{ var sw=await graphGet('/me/drive/sharedWithMe',token); var items=(sw&&sw.value)||[]; for(var i=0;i<items.length;i++){ var it=items[i]; if(!it||!it.name) continue; var m=it.name.match(/^SAP Talk - (.+)$/i); if(!m) continue; var ri=it.remoteItem||it; var isFolder=(ri&&ri.folder)||it.folder; if(!isFolder) continue; ST.viewer.me=m[1].trim(); ST.viewer.folderId=(ri&&ri.id)||it.id; ST.viewer.driveId=(ri&&ri.parentReference&&ri.parentReference.driveId)||null; break; } }catch(e){} return ST.viewer; }
 async function stResolve(token){
   if(ST.parentId) return true;
   if(typeof excelDriveId==='undefined'||!excelDriveId||!excelItemId){ if(typeof resolveExcelFile==='function') await resolveExcelFile(token); }
@@ -18206,38 +18255,50 @@ async function stResolve(token){
   (mk.value||[]).forEach(function(f){ var m=f.name&&f.name.match(/^SAP Talk - (.+)$/i); if(m) ST.folders[m[1].trim()]=f.id; });
   return true;
 }
-async function stLoad(token,name){ if(ST.loaded[name]) return ST.data[name]; await stResolve(token); var fid=ST.folders[name]; if(!fid){ ST.data[name]={sessions:[]}; ST.loaded[name]=true; return ST.data[name]; } try{ var j=await graphGet('/drives/'+excelDriveId+'/items/'+fid+':/coaching.json:/content',token); ST.data[name]=(j&&Array.isArray(j.sessions))?j:{sessions:[]}; }catch(e){ ST.data[name]={sessions:[]}; } ST.loaded[name]=true; return ST.data[name]; }
-async function stSave(token,name){ var fid=ST.folders[name]; if(!fid) throw new Error('No folder "SAP Talk - '+name+'".'); var url='https://graph.microsoft.com/v1.0/drives/'+excelDriveId+'/items/'+fid+':/coaching.json:/content'; var r=await fetch(url,{method:'PUT',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/octet-stream'},body:JSON.stringify(ST.data[name]||{sessions:[]},null,2)}); if(!r.ok) throw new Error('Save HTTP '+r.status); }
+async function stLoad(token,name){ if(ST.loaded[name]) return ST.data[name]; var fid,drive; if(ST.viewer && !ST.viewer.admin){ if(name!==ST.viewer.me){ ST.data[name]={sessions:[]}; ST.loaded[name]=true; return ST.data[name]; } fid=ST.viewer.folderId; drive=ST.viewer.driveId; } else { await stResolve(token); fid=ST.folders[name]; drive=excelDriveId; } if(!fid){ ST.data[name]={sessions:[]}; ST.loaded[name]=true; return ST.data[name]; } try{ var j=await graphGet('/drives/'+drive+'/items/'+fid+':/coaching.json:/content',token); ST.data[name]=(j&&Array.isArray(j.sessions))?j:{sessions:[]}; }catch(e){ ST.data[name]={sessions:[]}; } ST.loaded[name]=true; return ST.data[name]; }
+async function stSave(token,name){ if(ST.viewer && !ST.viewer.admin) throw new Error('read-only'); var fid=ST.folders[name]; if(!fid) throw new Error('No folder "SAP Talk - '+name+'".'); var url='https://graph.microsoft.com/v1.0/drives/'+excelDriveId+'/items/'+fid+':/coaching.json:/content'; var r=await fetch(url,{method:'PUT',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/octet-stream'},body:JSON.stringify(ST.data[name]||{sessions:[]},null,2)}); if(!r.ok) throw new Error('Save HTTP '+r.status); }
 function stLogical(sessions){ var byKey={}; (sessions||[]).slice().sort(function(a,b){return (a.date||'').localeCompare(b.date||'');}).forEach(function(s){ (s.actions||[]).forEach(function(a){ var key=a.originId||a.id; var e=byKey[key]; if(!e){ e=byKey[key]={key:key,text:'',status:a.status,targetDate:a.targetDate||'',originId:key,originDate:s.date||'',lastDate:s.date||''}; } e.status=a.status; e.lastDate=s.date||''; if(a.targetDate) e.targetDate=a.targetDate; if((a.text||'').trim()&&!(e.text||'').trim()) e.text=a.text; if((s.date||'') && (!e.originDate || (s.date||'')<e.originDate)) e.originDate=s.date||''; }); }); return Object.keys(byKey).map(function(k){return byKey[k];}); }
 function stOut(ss){ return stLogical(ss).filter(function(e){return e.status!=='Completed';}).length; }
 function stSorted(d){ return (d.sessions||[]).slice().sort(function(a,b){ return (b.date||'').localeCompare(a.date||'')||(b.createdAt||'').localeCompare(a.createdAt||''); }); }
 function hiCount(s){ return s&&s.highlights?Object.keys(s.highlights).length:0; }
 function opCount(s){ return s&&s.opportunities?Object.keys(s.opportunities).length:0; }
-async function ST_onShow(){ if(!J()) return; var root=document.getElementById('st-root'); if(!root){ var sec=document.getElementById('section-saptalk'); if(sec){ sec.innerHTML='<div id="st-root" class="nt-wrap"></div>'; root=document.getElementById('st-root'); } } if(!root) return;
-  if(!ST.cur) ST.cur=CSS_MEMBERS[0];
+async function ST_onShow(){ var root=document.getElementById('st-root'); if(!root){ var sec=document.getElementById('section-saptalk'); if(sec){ sec.innerHTML='<div id="st-root" class="nt-wrap"></div>'; root=document.getElementById('st-root'); } } if(!root) return;
   root.innerHTML='<div class="st-loading">Loading coaching workspace\u2026</div>';
   var token; try{ token=await getToken(); }catch(e){ root.innerHTML='<div class="st-err">Please sign in on the Performance Dashboard tab first.</div>'; return; }
-  try{ await stResolve(token); }catch(e){ root.innerHTML='<div class="st-err"><b>SAP Talk storage not reachable.</b><br>'+esc(e&&e.message||'error')+'</div>'; return; }
-  try{ await qtLoad(token); }catch(e){}
-  try{ await Promise.all(CSS_MEMBERS.map(function(m){ return stLoad(token,m); })); }catch(e){}
-  stWS();
+  try{ await stResolveViewer(token); }catch(e){ ST.viewer={admin:J(),resolved:true}; }
+  if(ST.viewer.admin){
+    if(!ST.cur) ST.cur=CSS_MEMBERS[0];
+    try{ await stResolve(token); }catch(e){ root.innerHTML='<div class="st-err"><b>SAP Talk storage not reachable.</b><br>'+esc(e&&e.message||'error')+'</div>'; return; }
+    try{ await qtLoad(token); }catch(e){}
+    try{ if(typeof tpLoad==='function') await tpLoad(token); }catch(e){}
+    try{ await Promise.all(CSS_MEMBERS.map(function(m){ return stLoad(token,m); })); }catch(e){}
+    stWS();
+  } else {
+    if(!ST.viewer.me){ root.innerHTML='<div class="st-err"><b>No coaching records are shared with you yet.</b><br>Your personal SAP Talk coaching folder has not been shared with your account. Please contact Josh.</div>'; return; }
+    ST.cur=ST.viewer.me;
+    try{ await stLoad(token,ST.cur); }catch(e){}
+    stWS();
+  }
 }
 function stWS(){ var root=document.getElementById('st-root'); if(!root) return;
-  var rail=CSS_MEMBERS.map(function(m){ var d=ST.data[m]||{sessions:[]}; var ss=d.sessions||[]; var out=stOut(ss); var latest=stSorted(d)[0];
+  var _adm=!(ST.viewer && !ST.viewer.admin);
+  var _members=_adm?CSS_MEMBERS:[ST.cur];
+  var rail=_members.map(function(m){ var d=ST.data[m]||{sessions:[]}; var ss=d.sessions||[]; var out=stOut(ss); var latest=stSorted(d)[0];
     return '<button class="st-mcard'+(m===ST.cur?' active':'')+'" onclick="ST_select(\''+m+'\')">'+ava(m,'sm')+'<span class="st-mmeta"><span class="st-mnm">'+esc(m)+'</span><span class="st-msub">'+ss.length+' session'+(ss.length===1?'':'s')+(latest?(' \u00b7 '+fmtDate(latest.date)):'')+'</span></span>'+(out?'<span class="st-dot" title="'+out+' outstanding">'+out+'</span>':'')+'</button>';
   }).join('');
-  root.innerHTML='<div class="st-wrap"><aside class="st-rail"><div class="st-rail-h">Client Services Specialists</div>'+rail+'<button class="st-btn sm" style="margin-top:8px" onclick="ST_manageQ()">Manage Monthly Questions</button></aside><section class="st-main" id="st-main"></section></div>';
+  var _mq=_adm?'<button class="st-btn sm" style="margin-top:8px" onclick="ST_manageQ()">Manage Monthly Questions</button>':'';
+  root.innerHTML='<div class="st-wrap"><aside class="st-rail"><div class="st-rail-h">'+(_adm?'Client Services Specialists':'My Coaching Profile')+'</div>'+rail+_mq+'</aside><section class="st-main" id="st-main"></section></div>';
   fillPics(root); stMain(); setTimeout(function(){try{fillPics(root);}catch(e){}},600); setTimeout(function(){try{fillPics(root);}catch(e){}},1800);
 }
 function stMain(){ var main=document.getElementById('st-main'); if(!main) return; var m=ST.cur; var d=ST.data[m]||{sessions:[]}; var sessions=stSorted(d); var out=stOut(d.sessions); var latest=sessions[0];
   var ft=ST.ft.toLowerCase(),fs=ST.fs,fd=ST.fd;
   var shown=sessions.filter(function(s){ if(fd&&s.date!==fd) return false; if(fs&&!(s.actions||[]).some(function(a){return a.status===fs;})) return false; if(ft){ var hay=((s.topics||[]).join(' ')+' '+(s.summary||'')+' '+(s.guidance||'')+' '+(s.actions||[]).map(function(a){return a.text;}).join(' ')).toLowerCase(); if(hay.indexOf(ft)<0) return false; } return true; });
-  var header='<div class="st-prof"><div class="st-prof-l">'+avaPhoto(m,60)+'</div><div class="st-prof-r"><div class="st-prof-nm">'+esc(m)+' <span class="st-role">'+esc(ROLE[m])+'</span></div><div class="st-prof-stats"><span><b>'+(d.sessions||[]).length+'</b> sessions</span><span><b>'+(latest?fmtDate(latest.date):'\u2014')+'</b> latest</span><span class="'+(out?'st-outw':'')+'"><b>'+out+'</b> outstanding</span></div></div></div>';
-  var toolbar='<div class="st-toolbar"><button class="st-btn st-primary" onclick="ST_newSession()">+ New Coaching Session</button><input class="st-in" id="st-f-text" placeholder="Search\u2026" value="'+escAttr(ST.ft)+'" oninput="ST_filter()"><input class="st-in" type="date" id="st-f-date" value="'+escAttr(ST.fd)+'" onchange="ST_filter()"><select class="st-in" id="st-f-status" onchange="ST_filter()"><option value="">All action statuses</option>'+AISTAT.map(function(s){return '<option'+(s===fs?' selected':'')+'>'+s+'</option>';}).join('')+'</select><button class="st-btn" onclick="ST_analytics()">Analytics</button><button class="st-btn" onclick="ST_exportPDF()">Export PDF</button><button class="st-btn" onclick="ST_exportCSV()">Export Team CSV</button></div>';
-  var tl=shown.length?shown.map(stCard).join(''):'<div class="st-empty">No coaching sessions'+(ft||fs||fd?' match the filters.':' yet. Click <b>+ New Coaching Session</b>.')+'</div>';
+  var header='<div class="st-prof"><div class="st-prof-l">'+avaPhoto(m,60)+'</div><div class="st-prof-r"><div class="st-prof-nm">'+esc(m)+'</div>'+(stPseudo(m)?('<div class="st-prof-pseudo">Pseudocode: '+esc(stPseudo(m))+'</div>'):'')+'<div class="st-role-line"><span class="st-role">'+esc(ROLE[m])+'</span></div><div class="st-prof-stats"><span><b>'+(d.sessions||[]).length+'</b> sessions</span><span><b>'+(latest?fmtDate(latest.date):'\u2014')+'</b> latest</span><span class="'+(out?'st-outw':'')+'"><b>'+out+'</b> outstanding</span></div></div></div>';
+  var _adm=!(ST.viewer && !ST.viewer.admin); var toolbar='<div class="st-toolbar">'+(_adm?'<button class="st-btn st-primary" onclick="ST_newSession()">+ New Coaching Session</button>':'')+'<input class="st-in" id="st-f-text" placeholder="Search\u2026" value="'+escAttr(ST.ft)+'" oninput="ST_filter()"><input class="st-in" type="date" id="st-f-date" value="'+escAttr(ST.fd)+'" onchange="ST_filter()"><select class="st-in" id="st-f-status" onchange="ST_filter()"><option value="">All action statuses</option>'+AISTAT.map(function(s){return '<option'+(s===fs?' selected':'')+'>'+s+'</option>';}).join('')+'</select><button class="st-btn" onclick="ST_analytics()">Analytics</button>'+(_adm?'<button class="st-btn" onclick="ST_exportPDF()">Export PDF</button><button class="st-btn" onclick="ST_exportCSV()">Export Team CSV</button>':'')+'</div>';
+  var tl; if(!shown.length){ tl='<div class="st-empty">No coaching sessions'+(ft||fs||fd?' match the filters.':(_adm?' yet. Click <b>+ New Coaching Session</b>.':' recorded yet.'))+'</div>'; } else { var _grp={},_ord=[]; shown.forEach(function(s){ var _dk=s.date||'(no date)'; if(!_grp[_dk]){ _grp[_dk]=[]; _ord.push(_dk); } _grp[_dk].push(s); }); _ord.sort(function(a,b){ return b.localeCompare(a); }); tl=_ord.map(function(_dk){ var _n=_grp[_dk].length; return '<details class="st-dgroup"><summary><span class="st-dgroup-date">'+fmtDate(_dk)+'</span><span class="st-dgroup-n">'+_n+' session'+(_n===1?'':'s')+'</span></summary><div class="st-dgroup-body">'+_grp[_dk].map(stCard).join('')+'</div></details>'; }).join(''); }
   main.innerHTML=header+toolbar+'<div class="st-timeline">'+tl+'</div>'; fillPics(main); setTimeout(function(){try{fillPics(main);}catch(e){}},300); setTimeout(function(){try{fillPics(main);}catch(e){}},900); setTimeout(stThumbs,30);
 }
-window.ST_select=function(m){ ST.cur=m; ST.ft=ST.fs=ST.fd=''; stWS(); };
+window.ST_select=function(m){ if(ST.viewer && !ST.viewer.admin && m!==ST.viewer.me) return; ST.cur=m; ST.ft=ST.fs=ST.fd=''; stWS(); };
 window.ST_filter=function(){ ST.ft=(document.getElementById('st-f-text')||{}).value||''; ST.fs=(document.getElementById('st-f-status')||{}).value||''; ST.fd=(document.getElementById('st-f-date')||{}).value||''; stMain(); };
 window.ST_grow=function(t){ try{ t.style.height='auto'; t.style.height=Math.min(280,Math.max(86,t.scrollHeight))+'px'; }catch(e){} };
 window.ST_setStatus=async function(sid,aid,val){ if(!J()) return; var s=(ST.data[ST.cur].sessions||[]).filter(function(x){return x.id===sid;})[0]; if(!s) return; var a=(s.actions||[]).filter(function(x){return x.id===aid;})[0]; if(!a) return; a.status=val; s.updatedAt=new Date().toISOString(); try{ await stSave(await getToken(),ST.cur);}catch(e){ alert('Save failed: '+(e&&e.message)); } stWS(); };
@@ -18272,18 +18333,19 @@ function stCountRefresh(){ document.querySelectorAll('.st-det').forEach(function
 function topicsHTML(dr){ return TOPICS.map(function(t){ var on=(dr.topics||[]).indexOf(t)>=0; return '<label class="st-topicrow"><input type="checkbox" class="st-topicck" '+(on?'checked':'')+' onchange="ST_topic(\''+escAttr(t)+'\',this.checked)"><span class="st-topictext">'+esc(t)+'</span></label>'; }).join('')+'<div id="st-topic-other" class="st-topicother" style="'+((dr.topics||[]).indexOf('Others')>=0?'':'display:none')+'"><input class="st-in" id="st-m-topicother" placeholder="Specify other topic(s)" value="'+escAttr(dr.topicOther||'')+'"></div>'; }
 window.ST_topic=function(t,on){ var dr=ST._draft; dr.topics=dr.topics||[]; var i=dr.topics.indexOf(t); if(on&&i<0) dr.topics.push(t); if(!on&&i>=0) dr.topics.splice(i,1); if(t==='Others'){ var o=document.getElementById('st-topic-other'); if(o) o.style.display=on?'':'none'; } };
 function monthlyHTML(dr){ var cyc=cycleFromDate(dr.date); var snap=(ST._editing && dr.monthly && dr.monthly.questions && dr.monthly.questions.length)?dr.monthly:null; var tpl=snap?{cycle:(snap.cycle||cyc),title:snap.title,questions:snap.questions.slice()}:templateFor(cyc); dr._tpl={cycle:(tpl.cycle||cyc),title:tpl.title,questions:tpl.questions.slice()}; var resp=dr.monthlyResp||[]; return '<div class="st-monthly-h">'+esc(tpl.title)+' <span class="st-count">'+(tpl.cycle||cyc)+'</span></div><div class="st-note">A reflective guide \u2014 responses are optional.</div>'+tpl.questions.map(function(q,i){ return '<div class="st-q"><label>'+(i+1)+'. '+esc(q)+'</label><textarea class="st-qta" data-qi="'+i+'" oninput="ST_grow(this)">'+esc(resp[i]||'')+'</textarea></div>'; }).join(''); }
+window.ST_toggleGuide=function(){ var cb=document.getElementById('st-m-mg'); var w=document.getElementById('st-m-guidewrap'); if(!cb) return; if(!cb.checked && ST._hadGuideResponses){ if(!confirm('This session has saved monthly reflection answers. Unchecking the guide will remove those answers from this session when you save. Continue?')){ cb.checked=true; return; } } if(w) w.style.display=cb.checked?'':'none'; };
 window.ST_dateChange=function(){ var dr=ST._draft; var d=document.getElementById('st-m-date'); if(d) dr.date=d.value||dr.date; /* preserve any typed responses before re-render */ var box=document.getElementById('st-m-monthly'); if(box){ dr.monthlyResp=[]; box.querySelectorAll('textarea[data-qi]').forEach(function(ta){ dr.monthlyResp[+ta.getAttribute('data-qi')]=ta.value; }); box.innerHTML=monthlyHTML(dr); } };
 function actRow(a,i){ return '<div class="st-ai-edit" data-ai="'+i+'"><input class="st-ai-in" placeholder="Action item description (required)" value="'+escAttr(a.text||'')+'" oninput="ST_draftAct('+i+',\'text\',this.value)">'+(a.carried?'<span class="st-ai-carry">carried over</span>':'')+'<select onchange="ST_draftAct('+i+',\'status\',this.value)">'+AISTAT.map(function(x){return '<option'+(x===a.status?' selected':'')+'>'+x+'</option>';}).join('')+'</select><input type="date" value="'+escAttr(a.targetDate||'')+'" onchange="ST_draftAct('+i+',\'targetDate\',this.value)"><button class="st-mini danger" onclick="ST_delAction('+i+')">\u2715</button></div>'; }
 function stCarry(){ var d=ST.data[ST.cur]||{sessions:[]}; return stLogical(d.sessions).filter(function(e){return e.status!=='Completed';}).sort(function(a,b){return (a.originDate||'').localeCompare(b.originDate||'');}); }
 function stModal(sess){ var editing=!!sess; sess=sess||{id:uid('cs'),date:todayISO(),topics:[],topicOther:'',monthlyResp:[],summary:'',guidance:'',highlights:{},opportunities:{},actions:[],attachments:[],followUp:'',followUpDate:''};
   ST._draft=JSON.parse(JSON.stringify(sess)); ST._draft.highlights=ST._draft.highlights||{}; ST._draft.opportunities=ST._draft.opportunities||{}; ST._draft.topics=ST._draft.topics||[]; ST._draft.actions=ST._draft.actions||[]; ST._draft.attachments=ST._draft.attachments||[]; if(ST._draft.monthly && ST._draft.monthly.responses){ ST._draft.monthlyResp=(ST._draft.monthly.responses||[]).slice(); } else if(!Array.isArray(ST._draft.monthlyResp)){ ST._draft.monthlyResp=[]; }
-  ST._editing=editing; ST._newFiles=[]; ST._carry=editing?[]:stCarry();
+  ST._editing=editing; ST._guideOn = !!(editing && ST._draft.monthly && ((ST._draft.monthly.questions&&ST._draft.monthly.questions.length) || (ST._draft.monthly.responses||[]).some(function(r){return r&&r.trim();}))); ST._hadGuideResponses = !!(editing && ST._draft.monthly && (ST._draft.monthly.responses||[]).some(function(r){return r&&r.trim();})); ST._newFiles=[]; ST._carry=editing?[]:stCarry();
   var dr=ST._draft; var ov=document.getElementById('st-modal'); if(!ov){ ov=document.createElement('div'); ov.id='st-modal'; ov.className='st-ov'; document.body.appendChild(ov); }
   var carryHtml=ST._carry.length?('<details class="st-det st-det-purple" open><summary>Carry Over Unfinished Items <span class="st-count">'+ST._carry.length+'</span></summary><div class="st-items">'+ST._carry.map(function(c,i){ var miss=!(c.text||'').trim(); return '<div class="st-carry-row"><label class="st-ck"><input type="checkbox" data-carry="'+i+'" checked><span class="st-carry-meta"><b>'+(miss?'<i>(missing legacy description — add one below)</i>':esc(c.text))+'</b><span class="st-carry-sub">'+esc(c.status)+' · from '+fmtDate(c.originDate)+(c.targetDate?(' · target '+fmtDate(c.targetDate)):'')+'</span></span></label><input class="st-in st-carry-in" data-carrytext="'+i+'" placeholder="'+(miss?'Add a description before carrying':'Edit description (optional)')+'" value="'+escAttr(c.text||'')+'"></div>'; }).join('')+'</div></details>'):'';
   ov.innerHTML='<div class="st-dlg"><div class="st-dlg-h"><h3>'+(editing?'Edit':'New')+' Coaching Session \u2014 '+esc(ST.cur)+'</h3><button class="st-x" onclick="ST_closeModal()">\u2715</button></div><div class="st-dlg-b">'+
     '<div class="st-f"><label>Coaching date</label><input type="date" id="st-m-date" value="'+escAttr(dr.date)+'" onchange="ST_dateChange()"></div>'+
-    '<div class="st-f"><label>Topic</label><div class="st-topiclist">'+topicsHTML(dr)+'</div></div>'+
-    '<details class="st-det" open><summary>Monthly Coaching Conversation Guide</summary><div class="st-items" id="st-m-monthly">'+monthlyHTML(dr)+'</div></details>'+
+    '<div class="st-f"><label>Topic</label><div class="st-topiclist">'+topicsHTML(dr)+'</div></div>'+'<div class="st-f"><label class="st-ck"><input type="checkbox" id="st-m-mg" '+(ST._guideOn?'checked':'')+' onchange="ST_toggleGuide()"> Include Monthly Coaching Conversation Guide in this session</label></div>'+
+    '<div id="st-m-guidewrap" style="'+(ST._guideOn?'':'display:none')+'"><details class="st-det" open><summary>Monthly Coaching Conversation Guide</summary><div class="st-items" id="st-m-monthly">'+monthlyHTML(dr)+'</div></details></div>'+
     '<div class="st-f"><label>Discussion summary</label><textarea id="st-m-summary" rows="3">'+esc(dr.summary||'')+'</textarea></div>'+
     '<div class="st-f"><label>Guidance</label><textarea id="st-m-fb" rows="3">'+esc(dr.guidance||'')+'</textarea></div>'+
     secHTML('h',HILITE,'Highlights')+
@@ -18323,7 +18385,7 @@ window.ST_saveSession=async function(){ if(!J()) return; var msg=document.getEle
   dr.summary=(document.getElementById('st-m-summary')||{}).value||''; dr.guidance=(document.getElementById('st-m-fb')||{}).value||'';
   dr.followUp=(document.getElementById('st-m-fu')||{}).value||''; dr.followUpDate=(document.getElementById('st-m-fud')||{}).value||'';
   [dr.highlights,dr.opportunities].forEach(function(map){ if(!map) return; Object.keys(map).forEach(function(k){ var v=map[k]; if(v&&v.items){ v.items=v.items.filter(function(x){return (x||'').trim();}); if(!v.items.length) delete map[k]; } }); });
-  var box=document.getElementById('st-m-monthly'); var resp=[]; if(box) box.querySelectorAll('textarea[data-qi]').forEach(function(ta){ resp[+ta.getAttribute('data-qi')]=ta.value; }); var tpl=dr._tpl||templateFor(cycleFromDate(dr.date)); dr.monthly={cycle:tpl.cycle||cycleFromDate(dr.date),title:tpl.title,questions:(tpl.questions||[]).slice(),responses:resp};
+  var _guideOn=(document.getElementById('st-m-mg')||{}).checked; if(_guideOn){ var box=document.getElementById('st-m-monthly'); var resp=[]; if(box) box.querySelectorAll('textarea[data-qi]').forEach(function(ta){ resp[+ta.getAttribute('data-qi')]=ta.value; }); var tpl=dr._tpl||templateFor(cycleFromDate(dr.date)); dr.monthly={cycle:tpl.cycle||cycleFromDate(dr.date),title:tpl.title,questions:(tpl.questions||[]).slice(),responses:resp}; } else { delete dr.monthly; dr.monthlyResp=[]; }
   /* carry selected */
   try{ document.querySelectorAll('#st-modal [data-carry]').forEach(function(cb){ if(cb.checked){ var ci=+cb.getAttribute('data-carry'); var c=ST._carry[ci]; if(!c) return; var te=document.querySelector('#st-modal [data-carrytext="'+ci+'"]'); var txt=te?(te.value||'').trim():(c.text||''); dr.actions.push({id:uid('ai'),text:txt,status:(c.status||'Pending'),targetDate:c.targetDate||'',originId:c.originId,originDate:c.originDate,carried:true}); } }); }catch(e){}
   /* require non-empty action descriptions */
@@ -18338,12 +18400,12 @@ window.ST_saveSession=async function(){ if(!J()) return; var msg=document.getEle
   }catch(e){ if(msg){ msg.textContent='Save failed: '+(e&&e.message||'error'); msg.className='st-m-msg err'; } }
   finally{ if(btn){ btn.disabled=false; btn.textContent='Save session'; } }
 };
-function stCard(s){ var acts=(s.actions||[]).map(function(a){ var cls=a.status==='Completed'?'done':(a.status==='In Progress'?'prog':(a.status==='Carried Over'?'carry':'pend')); return '<li class="st-ai '+cls+'"><span class="st-ai-dot"></span><span class="st-ai-tx">'+esc(a.text||'(no description)')+(a.targetDate?' <i>(by '+fmtDate(a.targetDate)+')</i>':'')+(a.carried?' <span class="st-ai-carry">carried over</span>':'')+'</span><select class="st-ai-sel" onchange="ST_setStatus(\''+s.id+'\',\''+a.id+'\',this.value)">'+AISTAT.map(function(x){return '<option'+(x===a.status?' selected':'')+'>'+x+'</option>';}).join('')+'</select></li>'; }).join('');
+function stCard(s){ var _cadm=!(ST.viewer && !ST.viewer.admin); var acts=(s.actions||[]).map(function(a){ var cls=a.status==='Completed'?'done':(a.status==='In Progress'?'prog':(a.status==='Carried Over'?'carry':'pend')); return '<li class="st-ai '+cls+'"><span class="st-ai-dot"></span><span class="st-ai-tx">'+esc(a.text||'(no description)')+(a.targetDate?' <i>(by '+fmtDate(a.targetDate)+')</i>':'')+(a.carried?' <span class="st-ai-carry">carried over</span>':'')+'</span>'+(_cadm?('<select class="st-ai-sel" onchange="ST_setStatus(\''+s.id+'\',\''+a.id+'\',this.value)">'+AISTAT.map(function(x){return '<option'+(x===a.status?' selected':'')+'>'+x+'</option>';}).join('')+'</select>'):('<span class="st-ai-badge">'+esc(a.status)+'</span>'))+'</li>'; }).join('');
   var atts=(s.attachments||[]).map(function(at,i){ return '<button class="st-thumb" onclick="ST_light(\''+s.id+'\','+i+',this)" title="'+escAttr(at.name)+'"><img data-st-att="'+esc(s.id)+'|'+i+'" alt=""><span class="st-thumb-n">'+esc(at.name)+'</span></button>'; }).join('');
   var topics=(s.topics||[]).concat(((s.topics||[]).indexOf('Others')>=0&&s.topicOther)?['('+s.topicOther+')']:[]);
   var hi=selList('h',s.highlights), op=selList('o',s.opportunities);
   var mq=s.monthly&&s.monthly.questions&&(s.monthly.responses||[]).some(function(r){return r&&r.trim();});
-  return '<article class="st-card"><div class="st-card-h"><div><span class="st-card-date">'+fmtDate(s.date)+'</span>'+(topics.length?'<span class="st-card-topic">'+esc(topics.join(' \u00b7 '))+'</span>':'')+'</div><div class="st-card-act"><button class="st-mini" onclick="ST_edit(\''+s.id+'\')">Edit</button><button class="st-mini danger" onclick="ST_del(\''+s.id+'\')">Delete</button></div></div>'+
+  return '<article class="st-card"><div class="st-card-h"><div><span class="st-card-date">'+fmtDate(s.date)+'</span>'+(topics.length?'<span class="st-card-topic">'+esc(topics.join(' \u00b7 '))+'</span>':'')+'</div><div class="st-card-act">'+(_cadm?('<button class="st-mini" onclick="ST_edit(\''+s.id+'\')">Edit</button><button class="st-mini danger" onclick="ST_del(\''+s.id+'\')">Delete</button>'):'')+'</div></div>'+
     (s.monthly&&s.monthly.title?'<div class="st-card-theme">Theme: '+esc(s.monthly.title)+'</div>':'')+
     (s.summary?'<div class="st-fld st-fld-sum"><label>Discussion summary</label><p>'+esc(s.summary)+'</p></div>':'')+
     (s.guidance?'<div class="st-fld st-fld-guid"><label>Guidance</label><p>'+esc(s.guidance)+'</p></div>':'')+
@@ -18354,9 +18416,9 @@ function stCard(s){ var acts=(s.actions||[]).map(function(a){ var cls=a.status==
     (s.followUp?'<div class="st-fld"><label>Follow-up</label><p>'+esc(s.followUp)+(s.followUpDate?' <i>(by '+fmtDate(s.followUpDate)+')</i>':'')+'</p></div>':'')+
     (atts?'<div class="st-fld st-fld-att"><label>Scorecards &amp; attachments</label><div class="st-gallery">'+atts+'</div></div>':'')+'</article>';
 }
-function stThumbs(){ try{ var token; document.querySelectorAll('img[data-st-att]').forEach(async function(img){ if(img._done) return; img._done=true; var p=img.getAttribute('data-st-att').split('|'); var s=(ST.data[ST.cur].sessions||[]).filter(function(x){return x.id===p[0];})[0]; if(!s) return; var at=(s.attachments||[])[+p[1]]; if(!at) return; try{ token=token||await getToken(); var blob=await graphGetBinary('/drives/'+excelDriveId+'/items/'+at.id+'/content',token); img.src=URL.createObjectURL(blob);}catch(e){} }); }catch(e){} }
+function stThumbs(){ try{ var token; document.querySelectorAll('img[data-st-att]').forEach(async function(img){ if(img._done) return; img._done=true; var p=img.getAttribute('data-st-att').split('|'); var s=(ST.data[ST.cur].sessions||[]).filter(function(x){return x.id===p[0];})[0]; if(!s) return; var at=(s.attachments||[])[+p[1]]; if(!at) return; try{ token=token||await getToken(); var blob=await graphGetBinary('/drives/'+stDrive()+'/items/'+at.id+'/content',token); img.src=URL.createObjectURL(blob);}catch(e){} }); }catch(e){} }
 window.ST_light=async function(sid,i,thumbEl){ var s=(ST.data[ST.cur].sessions||[]).filter(function(x){return x.id===sid;})[0]; if(!s) return; var list=s.attachments||[]; if(!list.length) return; ST._lb={list:list,i:i,thumb:thumbEl||null,_zoomed:false}; var ov=document.getElementById('st-lb'); if(!ov){ ov=document.createElement('div'); ov.id='st-lb'; ov.className='st-lb'; ov.onclick=function(e){ if(e.target===ov) ST_lbClose(); }; document.body.appendChild(ov); } ov.innerHTML='<button class="st-lb-x" onclick="ST_lbClose()">\u2715</button><button class="st-lb-nav l" onclick="ST_lbMove(-1)">\u2039</button><img id="st-lb-img" alt=""><button class="st-lb-nav r" onclick="ST_lbMove(1)">\u203a</button><div class="st-lb-cap" id="st-lb-cap"></div>'; ov.classList.add('open'); document.addEventListener('keydown',ST._lbEsc=function(e){ if(e.key==='Escape') ST_lbClose(); if(e.key==='ArrowLeft') ST_lbMove(-1); if(e.key==='ArrowRight') ST_lbMove(1); }); stLbShow(); };
-async function stLbShow(){ var at=ST._lb.list[ST._lb.i]; var img=document.getElementById('st-lb-img'); var cap=document.getElementById('st-lb-cap'); if(img){ img.onload=function(){ if(ST._lb&&!ST._lb._zoomed){ ST._lb._zoomed=true; try{_lbZoomIn();}catch(e){} } }; } if(cap) cap.textContent=at.name+'  ('+(ST._lb.i+1)+'/'+ST._lb.list.length+')'; if(at._url){ if(img) img.src=at._url; } else { try{ var token=await getToken(); var blob=await graphGetBinary('/drives/'+excelDriveId+'/items/'+at.id+'/content',token); at._url=URL.createObjectURL(blob); if(img) img.src=at._url; }catch(e){ if(img) img.alt='Could not load image'; } } try{ var nx=ST._lb.list[(ST._lb.i+1)%ST._lb.list.length]; if(nx&&!nx._url){ var tk=await getToken(); graphGetBinary('/drives/'+excelDriveId+'/items/'+nx.id+'/content',tk).then(function(b){nx._url=URL.createObjectURL(b);}).catch(function(){}); } }catch(e){} }
+async function stLbShow(){ var at=ST._lb.list[ST._lb.i]; var img=document.getElementById('st-lb-img'); var cap=document.getElementById('st-lb-cap'); if(img){ img.onload=function(){ if(ST._lb&&!ST._lb._zoomed){ ST._lb._zoomed=true; try{_lbZoomIn();}catch(e){} } }; } if(cap) cap.textContent=at.name+'  ('+(ST._lb.i+1)+'/'+ST._lb.list.length+')'; if(at._url){ if(img) img.src=at._url; } else { try{ var token=await getToken(); var blob=await graphGetBinary('/drives/'+stDrive()+'/items/'+at.id+'/content',token); at._url=URL.createObjectURL(blob); if(img) img.src=at._url; }catch(e){ if(img) img.alt='Could not load image'; } } try{ var nx=ST._lb.list[(ST._lb.i+1)%ST._lb.list.length]; if(nx&&!nx._url){ var tk=await getToken(); graphGetBinary('/drives/'+stDrive()+'/items/'+nx.id+'/content',tk).then(function(b){nx._url=URL.createObjectURL(b);}).catch(function(){}); } }catch(e){} }
 function _lbRect(el){ try{ return el.getBoundingClientRect(); }catch(e){ return null; } }
 function _lbZoomIn(){ try{ var img=document.getElementById('st-lb-img'); var th=ST._lb&&ST._lb.thumb; if(!img||!th||!img.animate) return; var fr=_lbRect(th), tr=_lbRect(img); if(!fr||!tr||!tr.width||!fr.width) return; var dx=(fr.left+fr.width/2)-(tr.left+tr.width/2), dy=(fr.top+fr.height/2)-(tr.top+tr.height/2); var sx=fr.width/tr.width, sy=fr.height/tr.height; img.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:0.45},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.2,.7,.3,1)'}); }catch(e){} }
 function _lbZoomOut(cb){ var done=false; var fin=function(){ if(done) return; done=true; try{cb();}catch(e){} }; try{ var img=document.getElementById('st-lb-img'); var th=ST._lb&&ST._lb.thumb; if(!img||!th||!img.animate){ fin(); return; } var fr=_lbRect(th), tr=_lbRect(img); if(!fr||!tr||!tr.width||!fr.width){ fin(); return; } var dx=(fr.left+fr.width/2)-(tr.left+tr.width/2), dy=(fr.top+fr.height/2)-(tr.top+tr.height/2); var sx=fr.width/tr.width, sy=fr.height/tr.height; var aa=img.animate([{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:0.3}],{duration:240,easing:'cubic-bezier(.4,0,.6,1)'}); aa.onfinish=fin; setTimeout(fin,300); }catch(e){ fin(); } }
@@ -18364,7 +18426,7 @@ window.ST_lbMove=function(d){ if(!ST._lb) return; ST._lb.i=(ST._lb.i+d+ST._lb.li
 window.ST_lbClose=function(){ var ov=document.getElementById('st-lb'); if(!ov) return; _lbZoomOut(function(){ ov.classList.remove('open'); }); if(ST._lbEsc) document.removeEventListener('keydown',ST._lbEsc); };
 function inRange(dt){ if(!dt) return false; var now=todayISO(); if(ST.range==='all') return true; if(ST.range==='year') return dt.slice(0,4)===now.slice(0,4); if(ST.range==='month') return dt.slice(0,7)===now.slice(0,7); if(ST.range==='custom'){ if(ST.rStart&&dt<ST.rStart) return false; if(ST.rEnd&&dt>ST.rEnd) return false; return true; } return true; }
 function anData(){ var d=ST.data[ST.cur]||{sessions:[]}; var ss=(d.sessions||[]).filter(function(s){return inRange(s.date);}); var H=0,O=0,byMonth={},byCat={}; ss.forEach(function(s){ var hk=s.highlights?Object.keys(s.highlights):[]; var ok=s.opportunities?Object.keys(s.opportunities):[]; H+=hk.length; O+=ok.length; var mo=(s.date||'').slice(0,7); byMonth[mo]=byMonth[mo]||{h:0,o:0}; byMonth[mo].h+=hk.length; byMonth[mo].o+=ok.length; hk.concat(ok).forEach(function(k){ var cat=CATMAP[k]||'Other'; byCat[cat]=(byCat[cat]||0)+1; }); }); return {H:H,O:O,byMonth:byMonth,byCat:byCat,n:ss.length}; }
-window.ST_analytics=function(){ if(!J()) return; var ov=document.getElementById('st-an'); if(!ov){ ov=document.createElement('div'); ov.id='st-an'; ov.className='st-ov'; ov.onclick=function(e){ if(e.target===ov) ST_anClose(); }; document.body.appendChild(ov); }
+window.ST_analytics=function(){ if(!J() && !(ST.viewer && !ST.viewer.admin && ST.cur===ST.viewer.me)) return; var ov=document.getElementById('st-an'); if(!ov){ ov=document.createElement('div'); ov.id='st-an'; ov.className='st-ov'; ov.onclick=function(e){ if(e.target===ov) ST_anClose(); }; document.body.appendChild(ov); }
   ov.innerHTML='<div class="st-dlg wide"><div class="st-dlg-h"><h3>Coaching Analytics \u2014 '+esc(ST.cur)+'</h3><button class="st-x" onclick="ST_anClose()">\u2715</button></div><div class="st-dlg-b" id="st-an-b"></div></div>'; ov.classList.add('open'); ST_anRender(); };
 window.ST_anClose=function(){ var ov=document.getElementById('st-an'); if(ov) ov.classList.remove('open'); try{ if(ST._ch1)ST._ch1.destroy(); if(ST._ch2)ST._ch2.destroy(); }catch(e){} };
 window.ST_anRange=function(v){ ST.range=v; var cw=document.getElementById('st-an-custom'); if(cw) cw.style.display=(v==='custom'?'':'none'); if(v!=='custom') ST_anRender(); };
@@ -18413,7 +18475,7 @@ window.ST_exportPDF=async function(){ if(!J()) return; var JP=jsPDFns(); if(!JP)
   document.body.appendChild(node);
   try{ var canvas=await html2canvas(node,{scale:2,backgroundColor:'#ffffff'}); var pdf=new JP('p','pt','a4'); var pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(); var iw=pw-40,ratio=canvas.width/iw,sy=0,rem=canvas.height*(iw/canvas.width),pih=ph-40;
     while(rem>0){ var sh=Math.min(pih,rem)*ratio; var c2=document.createElement('canvas'); c2.width=canvas.width; c2.height=sh; c2.getContext('2d').drawImage(canvas,0,sy,canvas.width,sh,0,0,canvas.width,sh); pdf.addImage(c2.toDataURL('image/jpeg',0.92),'JPEG',20,20,iw,sh/ratio); sy+=sh; rem-=pih; if(rem>0) pdf.addPage(); }
-    var token=await getToken(); for(var si=0;si<sessions.length;si++){ var s=sessions[si]; var ats=s.attachments||[]; for(var a2=0;a2<ats.length;a2++){ var at=ats[a2]; try{ var blob=await graphGetBinary('/drives/'+excelDriveId+'/items/'+at.id+'/content',token); var durl=await blobToDataURL(blob); var dim=await imgDim(durl); pdf.addPage(); pdf.setFontSize(11); pdf.setTextColor(93,54,255); pdf.text('Appendix \u2014 '+m+' \u2014 '+fmtDate(s.date)+' \u2014 '+at.name,20,26); var mw=pw-40,mh=ph-50,sc=Math.min(mw/dim.w,mh/dim.h); pdf.addImage(durl,(durl.indexOf('image/png')>0?'PNG':'JPEG'),(pw-dim.w*sc)/2,36,dim.w*sc,dim.h*sc); }catch(e){ pdf.addPage(); pdf.setFontSize(11); pdf.text('Attachment "'+at.name+'" could not be embedded. In OneDrive: '+at.path,20,40); } } }
+    var token=await getToken(); for(var si=0;si<sessions.length;si++){ var s=sessions[si]; var ats=s.attachments||[]; for(var a2=0;a2<ats.length;a2++){ var at=ats[a2]; try{ var blob=await graphGetBinary('/drives/'+stDrive()+'/items/'+at.id+'/content',token); var durl=await blobToDataURL(blob); var dim=await imgDim(durl); pdf.addPage(); pdf.setFontSize(11); pdf.setTextColor(93,54,255); pdf.text('Appendix \u2014 '+m+' \u2014 '+fmtDate(s.date)+' \u2014 '+at.name,20,26); var mw=pw-40,mh=ph-50,sc=Math.min(mw/dim.w,mh/dim.h); pdf.addImage(durl,(durl.indexOf('image/png')>0?'PNG':'JPEG'),(pw-dim.w*sc)/2,36,dim.w*sc,dim.h*sc); }catch(e){ pdf.addPage(); pdf.setFontSize(11); pdf.text('Attachment "'+at.name+'" could not be embedded. In OneDrive: '+at.path,20,40); } } }
     pdf.save('Coaching Log - '+m+'.pdf');
   }catch(e){ alert('PDF export failed: '+(e&&e.message)); } finally{ node.remove(); }
 };
