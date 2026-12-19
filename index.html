@@ -4034,6 +4034,54 @@ html[data-theme="dark"] .lp-mini{border-color:#3d2e6b}
 @media (prefers-reduced-motion: reduce){.adopt-spin,.adopt-loading,.adopt-state{animation:none}}
 
 </style>
+<style id="ekx-v16536-1-css">
+/* V165.36.1 — Year button, Availability cards, Adoption loading alignment */
+.lp-yearbtn{min-width:104px;white-space:nowrap}
+.lp-yearbtn span{white-space:nowrap}
+.lp-yearbtn .lp-yicon{width:15px;height:14px;stroke:currentColor;stroke-width:1.4;fill:none;flex:none}
+.lp-avail-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.lp-avail-cards{grid-template-columns:1fr}}
+.lp-ac{border:1px solid #E6DEFF;border-radius:12px;background:var(--cb);overflow:hidden;display:flex;flex-direction:column}
+html[data-theme="dark"] .lp-ac{border-color:#3d2e6b}
+.lp-ac-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#6B2FD6;background:linear-gradient(90deg,#F4F0FF,#EFE7FF);padding:8px 11px;border-bottom:1px solid #EDE6FF}
+html[data-theme="dark"] .lp-ac-h{background:#241a47;border-bottom-color:#3d2e6b;color:#c9bdf0}
+.lp-ac-n{background:#5D36FF;color:#fff;border-radius:20px;font-size:10px;font-weight:800;min-width:20px;text-align:center;padding:1px 7px}
+.lp-ac-body{padding:7px 8px;display:flex;flex-direction:column;gap:3px}
+.lp-ac-row{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:8px;cursor:pointer;font-size:11px;color:var(--ct)}
+.lp-ac-row:hover{background:rgba(93,54,255,.06)}
+.lp-ac-av{width:22px;height:22px;border-radius:50%;overflow:hidden;flex:none;display:inline-flex;align-items:center;justify-content:center;background:#EDE6FF;box-shadow:0 0 0 1px rgba(93,54,255,.18)}
+.lp-ac-av img{width:100%;height:100%;object-fit:cover;display:block}
+.lp-ac-av-i{font-size:10px;font-weight:800;color:#5D36FF}
+.lp-ac-nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.lp-ac-badge{font-size:9px;font-weight:800;border-radius:5px;padding:1px 6px;flex:none}
+.lp-ac-dt{color:var(--cm,#777);font-size:10px;white-space:nowrap;flex:none}
+.lp-ac-none{font-size:10.5px;color:var(--cm,#999);font-style:italic;padding:6px 4px;text-align:center}
+.lp-ac-morebtn{margin-top:3px;font-size:10px;font-weight:700;color:#5D36FF;background:transparent;border:1px solid rgba(93,54,255,.3);border-radius:20px;padding:4px 10px;cursor:pointer;align-self:flex-start}
+.lp-ac-morebtn:hover{background:rgba(93,54,255,.08)}
+.lp-ac-more-hid{display:flex;flex-direction:column;gap:3px}
+.lp-ac-ovr{border:1px solid #EDE6FF;border-radius:9px;padding:6px 8px;cursor:pointer;background:rgba(93,54,255,.03)}
+.lp-ac-ovr:hover{background:rgba(93,54,255,.07)}
+html[data-theme="dark"] .lp-ac-ovr{border-color:#3d2e6b}
+.lp-ac-ovr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.lp-ac-ovr-d{font-size:11px;font-weight:800;color:#2E1F6B}
+html[data-theme="dark"] .lp-ac-ovr-d{color:#E7DEFF}
+.lp-ac-ovr-n{font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:#8A5B00;background:#FFF2D6;border-radius:20px;padding:1px 7px}
+html[data-theme="dark"] .lp-ac-ovr-n{background:#2e2410;color:#E8C578}
+.lp-ac-chips{display:flex;flex-wrap:wrap;gap:4px}
+.lp-ac-chip{display:inline-flex;align-items:center;gap:4px;background:#F4F0FF;border:1px solid #E6DEFF;border-radius:20px;padding:1px 8px 1px 2px;font-size:10px;font-weight:700;color:var(--ct)}
+html[data-theme="dark"] .lp-ac-chip{background:#241a47;border-color:#3d2e6b}
+.lp-ac-chip .lp-ac-av{width:16px;height:16px;box-shadow:none}
+.lp-ac-chip .lp-ac-av-i{font-size:8px}
+/* Adoption loading aligned to CS Activity Tracker Issue Reports (.csat-empty) */
+.adopt-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:220px;text-align:center;padding:40px 10px;color:#8A6FD0;animation:adoptFade .25s ease}
+.adopt-spin{width:26px;height:26px;border:3px solid rgba(138,111,208,.25);border-top-color:#8A6FD0;border-radius:50%;animation:adoptSpin .8s linear infinite}
+.adopt-loading-t{font-size:12px;font-weight:600;color:#8A6FD0;letter-spacing:.1px}
+.adopt-loading-s{font-size:11px;color:#9B8FC0}
+.adopt-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:220px;text-align:center;padding:40px 10px;color:#8A6FD0;animation:adoptFade .25s ease}
+.adopt-state-t{font-size:13px;font-weight:700;color:#5D36FF}
+.adopt-state-d{font-size:11.5px;color:#9B8FC0;max-width:360px;line-height:1.5}
+
+</style>
 </head>
 <body>
 
@@ -5260,7 +5308,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.36';
+const DASHBOARD_BUILD_VERSION = 'V165.36.1';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -18684,9 +18732,9 @@ window.ST_onShow=ST_onShow; window.TP_onShow=TP_onShow; window.PAHIST_onShow=PAH
 'use strict';
 var LP_MEMBERS=['Josh','Dhean','Hannah','Hart','Oliver','Rob','Roanne','Thor'];
 var LP_TYPE_ABBR=['VL','SL','SPL','ML/PL','UL','BL','HL','HDVL','CL','EL','OTH','TR'];
-var LP_ENTRY=[['Leave','leave'],['WFH','wfh'],['Training','training'],['Events','event'],['Tasks','event']];
+var LP_ENTRY=[['Leave','leave'],['WFH','wfh'],['Training','training'],['Event/Task','event']];
 window.lpFilters={members:[],types:[],entries:[]};
-window.lpEntryClass=function(lv){ if(!lv) return 'other'; if(lv.kind==='event') return 'event'; var lt=lv.leaveType||''; if(lt==='Training') return 'training'; if(/work\s*from\s*home|wfh/i.test(lt)||/work\s*from\s*home|wfh/i.test(lv.customType||'')) return 'wfh'; return 'leave'; };
+window.lpEntryClass=function(lv){ if(!lv) return 'other'; var txt=[lv.title,lv.customType,lv.leaveType,lv.description,lv.desc,lv.note,lv.notes,lv.remarks,lv.details,lv.reason].filter(Boolean).join(' '); if(/(^|[^a-z])wfh([^a-z]|$)/i.test(txt)||/work[\s\-]*from[\s\-]*home/i.test(txt)) return 'wfh'; if(lv.kind==='event') return 'event'; if((lv.leaveType||'')==='Training') return 'training'; return 'leave'; };
 window.lpEntryAbbr=function(lv){ try{ if(!lv||lv.kind==='event'||!lv.leaveType) return ''; var m=(typeof lpGetMeta==='function')?lpGetMeta(lv.leaveType,lv.customType):null; var a=(m&&m.abbr)||''; return a==='Other'?'OTH':a; }catch(e){ return ''; } };
 window.lpPassFilter=function(lv){ var f=window.lpFilters; if(!f) return true;
   if(f.members.length){ if(!(lv&&lv.name&&f.members.indexOf(lv.name)>=0)) return false; }
@@ -18742,25 +18790,37 @@ function lpOverlapDates(days){ var t=new Date(); t.setHours(0,0,0,0); var map={}
   return map; }
 function lpRenderAvailability(){ var el=document.getElementById('lp-availpanel'); if(!el) return;
   var l7=window.lpAvailLeaves(7), l30=window.lpAvailLeaves(30); var ov=lpOverlapDates(30);
-  function meta(lv){ try{ return lpGetMeta(lv.leaveType,lv.customType); }catch(e){ return {abbr:'',bg:'#eee',fg:'#333'}; } }
-  function row(lv){ var m=meta(lv); var dr=(lv.startDate===lv.endDate)?(typeof lpFmtDate==='function'?lpFmtDate(lv.startDate):lv.startDate):((typeof lpFmtDate==='function'?lpFmtDate(lv.startDate):lv.startDate)+' \u2013 '+(typeof lpFmtDate==='function'?lpFmtDate(lv.endDate):lv.endDate));
-    var mo=parseInt(lv.startDate.slice(5,7),10)-1, yr=parseInt(lv.startDate.slice(0,4),10);
-    return '<div class="lp-avail-row" onclick="lpGotoMonth('+yr+','+mo+')" title="Go to this month"><span class="lp-avail-pill" style="background:'+m.bg+';color:'+m.fg+'">'+esc2(m.abbr)+'</span><span class="lp-avail-nm">'+esc2(lv.name)+'</span><span class="lp-avail-dt">'+esc2(dr)+'</span></div>'; }
-  var h='<div class="lp-avail-h"><span>Upcoming Team Availability</span><span class="lp-avail-sub">actual leaves only'+(window.lpFilterActive()?' \u00b7 filtered':'')+'</span></div>';
-  h+='<div class="lp-avail-cols">';
-  h+='<div class="lp-avail-col"><div class="lp-avail-ct">Next 7 days ('+l7.length+')</div>'+(l7.length?l7.map(row).join(''):'<div class="lp-avail-none">No leaves scheduled.</div>')+'</div>';
-  h+='<div class="lp-avail-col"><div class="lp-avail-ct">Next 30 days ('+l30.length+')</div>'+(l30.length?l30.slice(0,8).map(row).join(''):'<div class="lp-avail-none">No leaves scheduled.</div>')+(l30.length>8?'<div class="lp-avail-more">+'+(l30.length-8)+' more</div>':'')+'</div>';
+  function meta(lv){ try{ return lpGetMeta(lv.leaveType,lv.customType); }catch(e){ return {abbr:'',bg:'#EDE6FF',fg:'#5D36FF'}; } }
+  function fmt(d){ return (typeof lpFmtDate==='function')?lpFmtDate(d):d; }
+  function avat(name){ var pic=(typeof soloPics!=='undefined'&&soloPics)?soloPics[name]:null; var ini=((name||'?').trim().charAt(0)||'?').toUpperCase(); return pic?('<span class="lp-ac-av"><img src="'+pic+'" alt="" draggable="false"></span>'):('<span class="lp-ac-av lp-ac-av-i">'+esc2(ini)+'</span>'); }
+  function dr(lv){ return (lv.startDate===lv.endDate)?fmt(lv.startDate):(fmt(lv.startDate)+' \u2013 '+fmt(lv.endDate)); }
+  function row(lv){ var m=meta(lv); var mo=parseInt(lv.startDate.slice(5,7),10)-1, yr=parseInt(lv.startDate.slice(0,4),10);
+    return '<div class="lp-ac-row" onclick="lpGotoMonth('+yr+','+mo+')" title="Go to this month">'+avat(lv.name)+'<span class="lp-ac-nm">'+esc2(lv.name)+'</span><span class="lp-ac-badge" style="background:'+m.bg+';color:'+m.fg+'">'+esc2(m.abbr)+'</span><span class="lp-ac-dt">'+esc2(dr(lv))+'</span></div>'; }
+  var none='<div class="lp-ac-none">No leaves scheduled.</div>';
+  var sub='actual leaves only'+(window.lpFilterActive()?' \u00b7 filtered':'');
+  var H='<div class="lp-avail-h"><span>Upcoming Team Availability</span><span class="lp-avail-sub">'+sub+'</span></div><div class="lp-avail-cards">';
+  /* A: Next 7 Days */
+  H+='<div class="lp-ac"><div class="lp-ac-h">Next 7 Days<span class="lp-ac-n">'+l7.length+'</span></div><div class="lp-ac-body">'+(l7.length?l7.map(row).join(''):none)+'</div></div>';
+  /* B: Next 30 Days with Show More */
+  var vis=l30.slice(0,5), hid=l30.slice(5);
+  var bbody=l30.length?(vis.map(row).join('')+(hid.length?('<div class="lp-ac-more-hid" style="display:none">'+hid.map(row).join('')+'</div><button type="button" class="lp-ac-morebtn" onclick="lpAvShowMore(this)">Show '+hid.length+' more</button>'):'')):none;
+  H+='<div class="lp-ac"><div class="lp-ac-h">Next 30 Days<span class="lp-ac-n">'+l30.length+'</span></div><div class="lp-ac-body">'+bbody+'</div></div>';
+  /* C: Overlapping Absences */
   var odates=Object.keys(ov).sort();
-  h+='<div class="lp-avail-col"><div class="lp-avail-ct">Overlapping absences ('+odates.length+')</div>'+(odates.length?odates.slice(0,8).map(function(ds){ var mo=parseInt(ds.slice(5,7),10)-1, yr=parseInt(ds.slice(0,4),10); return '<div class="lp-avail-row lp-avail-ovr" onclick="lpGotoMonth('+yr+','+mo+')"><span class="lp-ovr-dot">\u25CF</span><span class="lp-avail-dt">'+esc2(typeof lpFmtDate==='function'?lpFmtDate(ds):ds)+'</span><span class="lp-avail-nm">'+esc2(ov[ds].join(', '))+'</span></div>'; }).join(''):'<div class="lp-avail-none">No overlapping leave dates.</div>')+'</div>';
-  h+='</div>';
-  el.innerHTML=h;
+  function chip(nm){ return '<span class="lp-ac-chip">'+avat(nm)+'<span class="lp-ac-chip-nm">'+esc2(nm)+'</span></span>'; }
+  var cbody=odates.length?odates.slice(0,10).map(function(ds){ var mo=parseInt(ds.slice(5,7),10)-1, yr=parseInt(ds.slice(0,4),10);
+      return '<div class="lp-ac-ovr" onclick="lpGotoMonth('+yr+','+mo+')" title="Go to this month"><div class="lp-ac-ovr-top"><span class="lp-ac-ovr-d">'+esc2(fmt(ds))+'</span><span class="lp-ac-ovr-n">'+ov[ds].length+' away</span></div><div class="lp-ac-chips">'+ov[ds].map(chip).join('')+'</div></div>'; }).join(''):'<div class="lp-ac-none">No overlapping leave dates.</div>';
+  H+='<div class="lp-ac"><div class="lp-ac-h">Overlapping Absences<span class="lp-ac-n">'+odates.length+'</span></div><div class="lp-ac-body">'+cbody+'</div></div>';
+  H+='</div>';
+  el.innerHTML=H;
 }
+window.lpAvShowMore=function(btn){ try{ var hid=btn.previousElementSibling; if(hid&&hid.classList.contains('lp-ac-more-hid')){ var open=hid.style.display==='none'; hid.style.display=open?'':'none'; btn.textContent=open?'Show less':('Show '+hid.childElementCount+' more'); } }catch(e){} };
 
 /* ---- Year View ---- */
 window.lpToggleYear=function(){ window._lpYearOpen=!window._lpYearOpen; lpApplyYearView(); };
 function lpApplyYearView(){ var wrap=document.querySelector('.lp-calendar-wrap'); var ms=document.getElementById('lp-month-summary'); var av=document.getElementById('lp-availpanel'); var yc=document.getElementById('lp-year'); var btn=document.getElementById('lp-yearbtn');
-  if(window._lpYearOpen){ if(wrap)wrap.style.display='none'; if(ms)ms.style.display='none'; if(av)av.style.display='none'; if(yc)yc.style.display=''; if(btn)btn.textContent='Month View'; lpRenderYear(); }
-  else { if(wrap)wrap.style.display=''; if(ms)ms.style.display=''; if(av)av.style.display=''; if(yc)yc.style.display='none'; if(btn)btn.textContent='Year View'; } }
+  if(window._lpYearOpen){ if(wrap)wrap.style.display='none'; if(ms)ms.style.display='none'; if(av)av.style.display='none'; if(yc)yc.style.display=''; if(btn){ var _s=btn.querySelector('span'); if(_s){_s.textContent='Month View';} else {btn.textContent='Month View';} } lpRenderYear(); }
+  else { if(wrap)wrap.style.display=''; if(ms)ms.style.display=''; if(av)av.style.display=''; if(yc)yc.style.display='none'; if(btn){ var _s2=btn.querySelector('span'); if(_s2){_s2.textContent='Year View';} else {btn.textContent='Year View';} } } }
 window.lpYearNav=function(d){ if(typeof lpYear!=='undefined'){ window._lpYearForView=(window._lpYearForView||lpYear)+d; } lpRenderYear(); };
 function lpCurYear(){ return (typeof window._lpYearForView==='number')?window._lpYearForView:(typeof lpYear!=='undefined'?lpYear:new Date().getFullYear()); }
 function lpMiniMonth(y,mo){ var MN=(typeof MONTH_NAMES!=='undefined')?MONTH_NAMES:['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -18776,7 +18836,7 @@ window.lpGotoMonth=function(y,mo){ if(typeof lpYear!=='undefined'){ lpYear=y; lp
 /* ---- one-time UI insertion ---- */
 window.lpEnhSetup=function(){ if(document.getElementById('lp-filterbar')) return;
   var legend=document.getElementById('lp-legend'); var ms=document.getElementById('lp-month-summary'); var hdr=document.querySelector('.lp-header'); var wrap=document.querySelector('.lp-calendar-wrap');
-  if(hdr && !document.getElementById('lp-yearbtn')){ var yb=document.createElement('button'); yb.id='lp-yearbtn'; yb.className='lp-nav-btn lp-yearbtn'; yb.textContent='Year View'; yb.title='Toggle a 12-month overview'; yb.setAttribute('onclick','lpToggleYear()'); var addEv=hdr.querySelector('.lp-addevent-btn'); if(addEv){ addEv.insertAdjacentElement('afterend', yb); } else { hdr.appendChild(yb); } }
+  if(hdr && !document.getElementById('lp-yearbtn')){ var yb=document.createElement('button'); yb.id='lp-yearbtn'; yb.className='lp-today-btn lp-yearbtn'; yb.innerHTML='<svg class="lp-yicon" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5"></rect><line x1="1.5" y1="6" x2="14.5" y2="6"></line><line x1="5" y1="1" x2="5" y2="3.5"></line><line x1="11" y1="1" x2="11" y2="3.5"></line></svg><span>Year View</span>'; yb.title='Toggle a 12-month overview'; yb.setAttribute('onclick','lpToggleYear()'); var addEv=hdr.querySelector('.lp-addevent-btn'); if(addEv){ addEv.insertAdjacentElement('afterend', yb); } else { hdr.appendChild(yb); } }
   if(legend){ var fb=document.createElement('div'); fb.id='lp-filterbar'; fb.className='lp-filterbar'; fb.innerHTML=lpFilterBarHTML(); legend.parentNode.insertBefore(fb, legend); }
   if(ms){ var av=document.createElement('div'); av.id='lp-availpanel'; av.className='lp-availpanel'; ms.parentNode.insertBefore(av, ms.nextSibling); }
   if(wrap && !document.getElementById('lp-year')){ var yc=document.createElement('div'); yc.id='lp-year'; yc.className='lp-year'; yc.style.display='none'; wrap.parentNode.insertBefore(yc, wrap.nextSibling); }
