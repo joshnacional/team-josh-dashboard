@@ -3969,6 +3969,71 @@ html[data-theme="dark"] .st-det-op>.st-coll-h{background:#2e2410;color:#E8C578}
  .st-mcard{transition:none}
 }
 </style>
+<style id="ekx-v16536-css">
+/* V165.36 — Leave Planner filters/availability/year + Adoption loading */
+.lp-filterbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px;padding:8px 10px;border:1px solid #E6DEFF;border-radius:10px;background:var(--cb)}
+html[data-theme="dark"] .lp-filterbar{border-color:#3d2e6b}
+.lp-fbar-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#5D36FF}
+.lp-fdrop{position:relative}
+.lp-fdrop>summary{list-style:none;cursor:pointer;font-size:11px;font-weight:700;color:var(--ct);background:#F4F0FF;border:1px solid #DED2FA;border-radius:20px;padding:5px 12px}
+html[data-theme="dark"] .lp-fdrop>summary{background:#241a47;border-color:#3d2e6b;color:#E7DEFF}
+.lp-fdrop>summary::-webkit-details-marker{display:none}
+.lp-fcnt{background:#5D36FF;color:#fff;border-radius:20px;padding:0 6px;font-size:9px;margin-left:4px}
+.lp-fopts{position:absolute;z-index:30;margin-top:4px;background:var(--cb);border:1px solid #DED2FA;border-radius:10px;box-shadow:0 8px 24px rgba(29,19,64,.18);padding:8px;min-width:170px;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+html[data-theme="dark"] .lp-fopts{border-color:#3d2e6b}
+.lp-fchk{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ct);cursor:pointer;white-space:nowrap}
+.lp-fclear{font-size:11px;font-weight:700;color:#5D36FF;background:transparent;border:1px solid rgba(93,54,255,.3);border-radius:20px;padding:5px 12px;cursor:pointer}
+.lp-fclear:hover{background:rgba(93,54,255,.08)}
+.lp-filtered-chip{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#6B2FD6;background:#EDE6FF;border-radius:20px;padding:3px 10px}
+html[data-theme="dark"] .lp-filtered-chip{background:#2a1f52;color:#c9bdf0}
+.lp-yearbtn{font-size:11px;font-weight:700}
+.lp-availpanel{border:1px solid #E6DEFF;border-left:3px solid #5D36FF;border-radius:10px;background:var(--cb);padding:10px 12px;margin:0 0 10px}
+html[data-theme="dark"] .lp-availpanel{border-color:#3d2e6b;border-left-color:#7E57FF}
+.lp-avail-h{display:flex;align-items:baseline;gap:10px;font-size:12px;font-weight:800;color:#2E1F6B;margin-bottom:8px}
+html[data-theme="dark"] .lp-avail-h{color:#E7DEFF}
+.lp-avail-sub{font-size:9.5px;font-weight:600;color:var(--cm,#888)}
+.lp-avail-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.lp-avail-cols{grid-template-columns:1fr}}
+.lp-avail-ct{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:#6B2FD6;margin-bottom:5px}
+.lp-avail-row{display:flex;align-items:center;gap:7px;padding:4px 5px;border-radius:7px;cursor:pointer;font-size:11px;color:var(--ct)}
+.lp-avail-row:hover{background:rgba(93,54,255,.06)}
+.lp-avail-pill{font-size:9px;font-weight:800;border-radius:5px;padding:1px 6px;flex:none}
+.lp-avail-nm{font-weight:700}
+.lp-avail-dt{color:var(--cm,#777);margin-left:auto;font-size:10px;white-space:nowrap}
+.lp-avail-none{font-size:10.5px;color:var(--cm,#999);font-style:italic;padding:3px 2px}
+.lp-avail-more{font-size:10px;color:#6B2FD6;padding:3px 5px}
+.lp-ovr-dot{color:#E6A817;font-size:9px;flex:none}
+.lp-avail-ovr .lp-avail-nm{font-weight:600;margin-left:4px}
+.lp-year-nav{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.lp-year-lbl{font-size:16px;font-weight:800;color:#2E1F6B}
+html[data-theme="dark"] .lp-year-lbl{color:#E7DEFF}
+.lp-year-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.lp-year-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.lp-year-grid{grid-template-columns:repeat(2,1fr)}}
+.lp-mini{border:1px solid #E6DEFF;border-radius:10px;padding:8px;background:var(--cb)}
+html[data-theme="dark"] .lp-mini{border-color:#3d2e6b}
+.lp-mini-h{font-size:12px;font-weight:800;color:#5D36FF;cursor:pointer;margin-bottom:5px;text-align:center}
+.lp-mini-h:hover{text-decoration:underline}
+.lp-mini-dow{display:grid;grid-template-columns:repeat(7,1fr);font-size:8px;color:var(--cm,#999);text-align:center;margin-bottom:2px}
+.lp-mini-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.lp-mini-day{position:relative;font-size:9px;text-align:center;color:var(--ct);padding:2px 0;border-radius:3px}
+.lp-mini-day.has{font-weight:800}
+.lp-mini-pad{visibility:hidden}
+.lp-mini-dot{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%}
+.adopt-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:220px;animation:adoptFade .25s ease}
+.adopt-spin{width:34px;height:34px;border:3px solid rgba(93,54,255,.2);border-top-color:#5D36FF;border-radius:50%;animation:adoptSpin .8s linear infinite}
+.adopt-loading-t{font-size:14px;font-weight:800;color:#5D36FF;letter-spacing:.2px}
+.adopt-loading-s{font-size:11px;color:var(--cm,#888)}
+.adopt-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:220px;text-align:center;animation:adoptFade .25s ease;padding:0 16px}
+.adopt-state-t{font-size:14px;font-weight:800;color:var(--ct,#2E1F6B)}
+.adopt-state-d{font-size:11.5px;color:var(--cm,#777);max-width:360px;line-height:1.5}
+.adopt-retry-btn{margin-top:6px;font-size:11px;font-weight:700;border:none;background:#5D36FF;color:#fff;border-radius:8px;padding:7px 18px;cursor:pointer}
+.adopt-retry-btn:hover{filter:brightness(1.08)}
+@keyframes adoptSpin{to{transform:rotate(360deg)}}
+@keyframes adoptFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.adopt-spin,.adopt-loading,.adopt-state{animation:none}}
+
+</style>
 </head>
 <body>
 
@@ -5195,7 +5260,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.35.5';
+const DASHBOARD_BUILD_VERSION = 'V165.36';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -7353,14 +7418,22 @@ var WHATS_NEW_RELEASES = [
   },
   {
     id: '2026-12-r1',
-    rev: 1,
+    rev: 2,
     title: "What's New",
-    window: { start: '2026-12-01', end: '2026-12-19' },
+    window: { start: '2026-12-01', end: '2026-12-31' },
     items: [
       { n:1, title:'CS Experts Case Quality Review', tab:'performance', target:'#qual-quality-review-btn',
         text:'Added a direct-access button in the Performance Dashboard\u2019s Quality section, allowing supervisors to open the CS Experts Case Quality Review application without manually navigating to the external dashboard.' },
       { n:2, title:'eLearning Compliance \u2014 SAP Deadline Year Selection', tab:'el', target:'#el-year-bar',
-        text:'Added a year selector that lets team members view course compliance, completion percentages, and pending assignments based on the selected SAP Deadline Year, including 2026 and 2027. The selected year controls the applicable compliance metrics and course list.' }
+        text:'Added a year selector that lets team members view course compliance, completion percentages, pending assignments, and learning hours based on the selected SAP Deadline Year, including 2026 and 2027.' },
+      { n:3, title:'SAP Talk \u2014 Individual Coaching Records and Analytics', tab:'saptalk', target:'#tab-btn-saptalk',
+        text:'Introduced individual SAP Talk access for Team Josh members. Each CSS can view their own coaching history, supporting attachments, and personal Analytics, while other members\u2019 coaching records remain private. Josh retains administrator access.' },
+      { n:4, title:'Leave Planner \u2014 Calendar Filters', tab:'leave', target:'#lp-filterbar',
+        text:'Added calendar filters by CSS member, leave type, and entry type, making it easier to locate scheduled leaves, WFH, training, and team activities.' },
+      { n:5, title:'Leave Planner \u2014 Upcoming Team Availability', tab:'leave', target:'#lp-availpanel',
+        text:'Added a quick overview of upcoming team leaves and overlapping absences within the next 7 and 30 days.' },
+      { n:6, title:'Leave Planner \u2014 Year View', tab:'leave', target:'#lp-yearbtn',
+        text:'Added an optional Year View to see the team\u2019s calendar distribution across all 12 months, while keeping the monthly calendar as the default.' }
     ]
   }
 ];
@@ -12983,7 +13056,8 @@ function lpRenderMonthSummary() {
 
   const overlapping = lpLeaves.filter(lv =>
     lv.startDate && lv.endDate && lv.kind !== 'event' &&
-    lv.startDate <= mEndStr && lv.endDate >= mStartStr
+    lv.startDate <= mEndStr && lv.endDate >= mStartStr &&
+    (typeof lpPassFilter!=='function' || lpPassFilter(lv))
   );
 
   if (overlapping.length === 0) {
@@ -18050,8 +18124,10 @@ window.adoptRenderReport=async function(){
   var sel=document.getElementById('adopt-month');
   var month=(sel&&sel.value)||_adMonth();
   if(sel && !sel.options.length){ sel.innerHTML=_adMonthOptions().map(function(m){ return '<option value="'+m+'">'+m+'</option>'; }).join(''); sel.value=month; }
-  var status=document.getElementById('adopt-status'); if(status) status.textContent='Loading '+month+'…';
-  var stores=[]; try{ stores=await _adReadAll(month); }catch(e){ if(status) status.textContent='Could not load adoption data.'; root.innerHTML='<div class="adopt-flag">Could not read adoption records. Ensure the adoption folder exists and you have Read access.</div>'; return; }
+  var status=document.getElementById('adopt-status'); if(status) status.textContent='';
+  root.innerHTML='<div class="adopt-loading"><span class="adopt-spin"></span><div class="adopt-loading-t">Loading Adoption Data…</div><div class="adopt-loading-s">Reporting month: '+month+'</div></div>';
+  var stores=[]; try{ stores=await _adReadAll(month); }catch(e){ root.innerHTML='<div class="adopt-state adopt-state-err"><div class="adopt-state-t">Could not load Adoption data</div><div class="adopt-state-d">Ensure the adoption folder exists and you have Read access.</div><button class="adopt-retry-btn" onclick="adoptRenderReport()">Retry</button></div>'; return; }
+  if(!stores || !stores.length){ root.innerHTML='<div class="adopt-state"><div class="adopt-state-t">No adoption data available</div><div class="adopt-state-d">No authenticated usage has been recorded for '+month+' yet.</div></div>'; return; }
   var agg=_adAggregate(stores); var denom=_adCssDenominator();
   var rate=denom>0?Math.round((agg.cssActiveCount/denom)*100):0;
 
@@ -18599,6 +18675,112 @@ function pahRender(){ var host=document.getElementById('pahist-root'); if(!host)
 window.PAHIST_pick=function(c){ var host=document.getElementById('pahist-root'); if(host){ host._sel=c; pahBody(); } };
 function pahBody(){ var host=document.getElementById('pahist-root'); var body=document.getElementById('pah-body'); if(!host||!body) return; var s=paStore(); var c=host._sel; var mo=s&&s.months&&s.months[c]; var names=paWN(mo&&mo.winner); var cards=names.length?('<div class="pah-cards">'+names.map(function(n){ return '<div class="pah-card">'+avaPhoto(n,60)+'<div class="pah-nm">'+esc(n)+'</div><div class="pah-badge">Peer Appreciation Awardee</div><div class="pah-mo">'+esc(cycLabel(c))+'</div></div>'; }).join('')+'</div>'+(names.length>1?'<div class="pah-joint">Joint awardees this cycle</div>':'')):'<div class="pah-empty">No awardees recorded for this cycle.</div>'; var part=''; try{ var em=selfEmail(); var entries=(typeof _paEntries==='function')?_paEntries(c):((mo&&mo.entries)||[]); if(em){ var mine=entries.filter(function(e){ return (e.voter||'').toLowerCase()===em; }); var voted=mine.length>0; var noms=0; mine.forEach(function(e){ if(e.n1) noms++; if(e.n2) noms++; }); part='<div class="pah-part"><div class="pah-part-h">Your Participation</div><div class="pah-part-b"><span class="pah-pill '+(voted?'yes':'no')+'">'+(voted?'Voted':'Not Voted')+'</span>'+(voted?('<span class="pah-pill ntl">'+noms+' nominee'+(noms===1?'':'s')+' submitted</span>'):'')+'</div></div>'; } else { part='<div class="pah-part"><div class="pah-part-h">Your Participation</div><div class="pah-part-b"><span class="pah-pill ntl">Unavailable \u2014 sign-in required</span></div></div>'; } }catch(e){ part='<div class="pah-part"><div class="pah-part-h">Your Participation</div><div class="pah-part-b"><span class="pah-pill ntl">Unavailable for this cycle</span></div></div>'; } body.innerHTML=cards+part; fillPics(host); setTimeout(function(){try{fillPics(host);}catch(e){}},500); setTimeout(function(){try{fillPics(host);}catch(e){}},1500); }
 window.ST_onShow=ST_onShow; window.TP_onShow=TP_onShow; window.PAHIST_onShow=PAHIST_onShow;
+})();
+
+</script>
+<script id="ekx-v16536-lpenh">
+/* V165.36 Leave Planner enhancements: filters, upcoming availability, year view. Classic script. */
+(function(){
+'use strict';
+var LP_MEMBERS=['Josh','Dhean','Hannah','Hart','Oliver','Rob','Roanne','Thor'];
+var LP_TYPE_ABBR=['VL','SL','SPL','ML/PL','UL','BL','HL','HDVL','CL','EL','OTH','TR'];
+var LP_ENTRY=[['Leave','leave'],['WFH','wfh'],['Training','training'],['Events','event'],['Tasks','event']];
+window.lpFilters={members:[],types:[],entries:[]};
+window.lpEntryClass=function(lv){ if(!lv) return 'other'; if(lv.kind==='event') return 'event'; var lt=lv.leaveType||''; if(lt==='Training') return 'training'; if(/work\s*from\s*home|wfh/i.test(lt)||/work\s*from\s*home|wfh/i.test(lv.customType||'')) return 'wfh'; return 'leave'; };
+window.lpEntryAbbr=function(lv){ try{ if(!lv||lv.kind==='event'||!lv.leaveType) return ''; var m=(typeof lpGetMeta==='function')?lpGetMeta(lv.leaveType,lv.customType):null; var a=(m&&m.abbr)||''; return a==='Other'?'OTH':a; }catch(e){ return ''; } };
+window.lpPassFilter=function(lv){ var f=window.lpFilters; if(!f) return true;
+  if(f.members.length){ if(!(lv&&lv.name&&f.members.indexOf(lv.name)>=0)) return false; }
+  if(f.entries.length){ if(f.entries.indexOf(window.lpEntryClass(lv))<0) return false; }
+  if(f.types.length){ var ab=window.lpEntryAbbr(lv); if(!(ab&&f.types.indexOf(ab)>=0)) return false; }
+  return true; };
+window.lpFilterActive=function(){ var f=window.lpFilters; return !!(f&&(f.members.length||f.types.length||f.entries.length)); };
+
+/* ---- wrap core renderers to honor filters + draw enhancements ---- */
+(function(){
+  if(typeof lpLeavesForDate==='function'){ var _a=lpLeavesForDate; window.lpLeavesForDate=function(d){ return _a(d).filter(window.lpPassFilter); }; }
+  if(typeof lpEventsForDate==='function'){ var _b=lpEventsForDate; window.lpEventsForDate=function(d){ return _b(d).filter(window.lpPassFilter); }; }
+  if(typeof lpRenderCalendar==='function'){ var _c=lpRenderCalendar; window.lpRenderCalendar=function(){ _c.apply(this,arguments); try{ lpEnhSetup(); lpRenderAvailability(); lpFilterIndicator(); if(window._lpYearOpen) lpRenderYear(); }catch(e){} }; }
+})();
+
+function lpEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&quot;'.replace('&quot;','&gt;')); }
+function esc2(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function lpFilterBarHTML(){
+  function drop(id,label,opts,sel){ var checked=opts.filter(function(o){return sel.indexOf(o[1])>=0;}).length;
+    return '<details class="lp-fdrop" id="lp-fd-'+id+'"><summary class="lp-fdrop-h">'+label+(checked?(' <span class="lp-fcnt">'+checked+'</span>'):'')+'</summary><div class="lp-fopts">'+
+      opts.map(function(o){ return '<label class="lp-fchk"><input type="checkbox" value="'+esc2(o[1])+'" '+(sel.indexOf(o[1])>=0?'checked':'')+' onchange="lpOnFilterChange()"> '+esc2(o[0])+'</label>'; }).join('')+'</div></details>'; }
+  var mem=LP_MEMBERS.map(function(m){return [m,m];});
+  var typ=LP_TYPE_ABBR.map(function(t){return [t,t];});
+  return '<span class="lp-fbar-lbl">Filters</span>'+
+    drop('mem','CSS Member',mem,window.lpFilters.members)+
+    drop('typ','Leave Type',typ,window.lpFilters.types)+
+    drop('ent','Entry Type',LP_ENTRY,window.lpFilters.entries)+
+    '<button class="lp-fclear" onclick="lpClearFilters()">Clear Filters</button>'+
+    '<span class="lp-filtered-chip" id="lp-filtered-chip" style="display:none">Filtered</span>';
+}
+window.lpOnFilterChange=function(){
+  function read(id){ var box=document.getElementById('lp-fd-'+id); var out=[]; if(box){ box.querySelectorAll('input[type=checkbox]:checked').forEach(function(c){ if(out.indexOf(c.value)<0) out.push(c.value); }); } return out; }
+  window.lpFilters.members=read('mem'); window.lpFilters.types=read('typ'); window.lpFilters.entries=read('ent');
+  if(typeof lpRenderCalendar==='function') lpRenderCalendar();
+  if(typeof lpRenderMonthSummary==='function') try{ lpRenderMonthSummary(); }catch(e){}
+};
+window.lpClearFilters=function(){ window.lpFilters={members:[],types:[],entries:[]}; var fb=document.getElementById('lp-filterbar'); if(fb) fb.innerHTML=lpFilterBarHTML(); if(typeof lpRenderCalendar==='function') lpRenderCalendar(); if(typeof lpRenderMonthSummary==='function') try{ lpRenderMonthSummary(); }catch(e){} };
+function lpFilterIndicator(){ var chip=document.getElementById('lp-filtered-chip'); if(chip) chip.style.display=window.lpFilterActive()?'':'none'; }
+
+/* ---- Upcoming Team Availability (actual leaves only) ---- */
+function lpYmd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+window.lpAvailLeaves=function(days){ var out=[]; var t=new Date(); t.setHours(0,0,0,0); var end=new Date(t); end.setDate(end.getDate()+days); var f=window.lpFilters;
+  (typeof lpLeaves!=='undefined'?lpLeaves:[]).forEach(function(lv){ if(!lv||lv.kind==='event') return; if(window.lpEntryClass(lv)!=='leave') return;
+    if(f&&f.members.length&&!(lv.name&&f.members.indexOf(lv.name)>=0)) return;
+    if(f&&f.types.length){ var ab=window.lpEntryAbbr(lv); if(!(ab&&f.types.indexOf(ab)>=0)) return; }
+    if(!lv.startDate||!lv.endDate) return; var s=new Date(lv.startDate+'T00:00:00'), e=new Date(lv.endDate+'T00:00:00');
+    if(e>=t&&s<=end) out.push(lv); });
+  out.sort(function(a,b){ return (a.startDate||'').localeCompare(b.startDate||''); }); return out; };
+function lpOverlapDates(days){ var t=new Date(); t.setHours(0,0,0,0); var map={}; var lv7=window.lpAvailLeaves(days);
+  for(var i=0;i<days;i++){ var d=new Date(t); d.setDate(d.getDate()+i); var dow=d.getDay(); if(dow===0||dow===6) continue; var ds=lpYmd(d); var mem={};
+    lv7.forEach(function(lv){ if(lv.startDate<=ds&&lv.endDate>=ds&&lv.name) mem[lv.name]=1; }); var names=Object.keys(mem); if(names.length>=2) map[ds]=names; }
+  return map; }
+function lpRenderAvailability(){ var el=document.getElementById('lp-availpanel'); if(!el) return;
+  var l7=window.lpAvailLeaves(7), l30=window.lpAvailLeaves(30); var ov=lpOverlapDates(30);
+  function meta(lv){ try{ return lpGetMeta(lv.leaveType,lv.customType); }catch(e){ return {abbr:'',bg:'#eee',fg:'#333'}; } }
+  function row(lv){ var m=meta(lv); var dr=(lv.startDate===lv.endDate)?(typeof lpFmtDate==='function'?lpFmtDate(lv.startDate):lv.startDate):((typeof lpFmtDate==='function'?lpFmtDate(lv.startDate):lv.startDate)+' \u2013 '+(typeof lpFmtDate==='function'?lpFmtDate(lv.endDate):lv.endDate));
+    var mo=parseInt(lv.startDate.slice(5,7),10)-1, yr=parseInt(lv.startDate.slice(0,4),10);
+    return '<div class="lp-avail-row" onclick="lpGotoMonth('+yr+','+mo+')" title="Go to this month"><span class="lp-avail-pill" style="background:'+m.bg+';color:'+m.fg+'">'+esc2(m.abbr)+'</span><span class="lp-avail-nm">'+esc2(lv.name)+'</span><span class="lp-avail-dt">'+esc2(dr)+'</span></div>'; }
+  var h='<div class="lp-avail-h"><span>Upcoming Team Availability</span><span class="lp-avail-sub">actual leaves only'+(window.lpFilterActive()?' \u00b7 filtered':'')+'</span></div>';
+  h+='<div class="lp-avail-cols">';
+  h+='<div class="lp-avail-col"><div class="lp-avail-ct">Next 7 days ('+l7.length+')</div>'+(l7.length?l7.map(row).join(''):'<div class="lp-avail-none">No leaves scheduled.</div>')+'</div>';
+  h+='<div class="lp-avail-col"><div class="lp-avail-ct">Next 30 days ('+l30.length+')</div>'+(l30.length?l30.slice(0,8).map(row).join(''):'<div class="lp-avail-none">No leaves scheduled.</div>')+(l30.length>8?'<div class="lp-avail-more">+'+(l30.length-8)+' more</div>':'')+'</div>';
+  var odates=Object.keys(ov).sort();
+  h+='<div class="lp-avail-col"><div class="lp-avail-ct">Overlapping absences ('+odates.length+')</div>'+(odates.length?odates.slice(0,8).map(function(ds){ var mo=parseInt(ds.slice(5,7),10)-1, yr=parseInt(ds.slice(0,4),10); return '<div class="lp-avail-row lp-avail-ovr" onclick="lpGotoMonth('+yr+','+mo+')"><span class="lp-ovr-dot">\u25CF</span><span class="lp-avail-dt">'+esc2(typeof lpFmtDate==='function'?lpFmtDate(ds):ds)+'</span><span class="lp-avail-nm">'+esc2(ov[ds].join(', '))+'</span></div>'; }).join(''):'<div class="lp-avail-none">No overlapping leave dates.</div>')+'</div>';
+  h+='</div>';
+  el.innerHTML=h;
+}
+
+/* ---- Year View ---- */
+window.lpToggleYear=function(){ window._lpYearOpen=!window._lpYearOpen; lpApplyYearView(); };
+function lpApplyYearView(){ var wrap=document.querySelector('.lp-calendar-wrap'); var ms=document.getElementById('lp-month-summary'); var av=document.getElementById('lp-availpanel'); var yc=document.getElementById('lp-year'); var btn=document.getElementById('lp-yearbtn');
+  if(window._lpYearOpen){ if(wrap)wrap.style.display='none'; if(ms)ms.style.display='none'; if(av)av.style.display='none'; if(yc)yc.style.display=''; if(btn)btn.textContent='Month View'; lpRenderYear(); }
+  else { if(wrap)wrap.style.display=''; if(ms)ms.style.display=''; if(av)av.style.display=''; if(yc)yc.style.display='none'; if(btn)btn.textContent='Year View'; } }
+window.lpYearNav=function(d){ if(typeof lpYear!=='undefined'){ window._lpYearForView=(window._lpYearForView||lpYear)+d; } lpRenderYear(); };
+function lpCurYear(){ return (typeof window._lpYearForView==='number')?window._lpYearForView:(typeof lpYear!=='undefined'?lpYear:new Date().getFullYear()); }
+function lpMiniMonth(y,mo){ var MN=(typeof MONTH_NAMES!=='undefined')?MONTH_NAMES:['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var first=new Date(y,mo,1).getDay(); var dim=new Date(y,mo+1,0).getDate();
+  var cells=''; for(var i=0;i<first;i++) cells+='<span class="lp-mini-day lp-mini-pad"></span>';
+  for(var d=1;d<=dim;d++){ var ds=y+'-'+String(mo+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'); var dow=new Date(ds+'T00:00:00').getDay(); var dot='';
+    if(dow!==0&&dow!==6){ var ents=(typeof lpLeavesForDate==='function')?lpLeavesForDate(ds):[]; if(ents.length){ var m0=null; try{ m0=lpGetMeta(ents[0].leaveType,ents[0].customType); }catch(e){} dot='<span class="lp-mini-dot" style="background:'+((m0&&m0.fg)||'#5D36FF')+'"></span>'; } }
+    cells+='<span class="lp-mini-day'+(dot?' has':'')+'">'+d+dot+'</span>'; }
+  return '<div class="lp-mini"><div class="lp-mini-h" onclick="lpGotoMonth('+y+','+mo+')" title="Open this month">'+MN[mo]+'</div><div class="lp-mini-dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="lp-mini-grid">'+cells+'</div></div>'; }
+function lpRenderYear(){ var yc=document.getElementById('lp-year'); if(!yc) return; var y=lpCurYear(); var h='<div class="lp-year-nav"><button class="lp-nav-btn" onclick="lpYearNav(-1)">\u2039</button><span class="lp-year-lbl">'+y+'</span><button class="lp-nav-btn" onclick="lpYearNav(1)">\u203a</button><button class="lp-fclear" onclick="lpToggleYear()">Back to Month View</button></div><div class="lp-year-grid">'; for(var mo=0;mo<12;mo++) h+=lpMiniMonth(y,mo); h+='</div>'; yc.innerHTML=h; }
+window.lpGotoMonth=function(y,mo){ if(typeof lpYear!=='undefined'){ lpYear=y; lpMonth=mo; } window._lpYearForView=y; window._lpYearOpen=false; lpApplyYearView(); if(typeof lpRenderCalendar==='function') lpRenderCalendar(); if(typeof lpRenderMonthSummary==='function') try{ lpRenderMonthSummary(); }catch(e){} };
+
+/* ---- one-time UI insertion ---- */
+window.lpEnhSetup=function(){ if(document.getElementById('lp-filterbar')) return;
+  var legend=document.getElementById('lp-legend'); var ms=document.getElementById('lp-month-summary'); var hdr=document.querySelector('.lp-header'); var wrap=document.querySelector('.lp-calendar-wrap');
+  if(hdr && !document.getElementById('lp-yearbtn')){ var yb=document.createElement('button'); yb.id='lp-yearbtn'; yb.className='lp-nav-btn lp-yearbtn'; yb.textContent='Year View'; yb.title='Toggle a 12-month overview'; yb.setAttribute('onclick','lpToggleYear()'); var addEv=hdr.querySelector('.lp-addevent-btn'); if(addEv){ addEv.insertAdjacentElement('afterend', yb); } else { hdr.appendChild(yb); } }
+  if(legend){ var fb=document.createElement('div'); fb.id='lp-filterbar'; fb.className='lp-filterbar'; fb.innerHTML=lpFilterBarHTML(); legend.parentNode.insertBefore(fb, legend); }
+  if(ms){ var av=document.createElement('div'); av.id='lp-availpanel'; av.className='lp-availpanel'; ms.parentNode.insertBefore(av, ms.nextSibling); }
+  if(wrap && !document.getElementById('lp-year')){ var yc=document.createElement('div'); yc.id='lp-year'; yc.className='lp-year'; yc.style.display='none'; wrap.parentNode.insertBefore(yc, wrap.nextSibling); }
+};
 })();
 
 </script>
