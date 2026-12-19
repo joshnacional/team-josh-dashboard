@@ -3915,6 +3915,11 @@ html[data-theme="dark"] .st-dgroup-n{background:#2a1f52;color:#c9bdf0}
 .st-ai-badge{font-size:10px;font-weight:700;border-radius:20px;padding:2px 9px;background:#EDE6FF;color:#6B2FD6}
 html[data-theme="dark"] .st-ai-badge{background:#2a1f52;color:#c9bdf0}
 </style>
+<style id="ekx-v16535-3-css">
+.st-f>label.st-mgrow{display:flex;align-items:center;gap:8px;width:100%;font-size:11.5px;font-weight:600;letter-spacing:normal;text-transform:none;color:var(--ct);line-height:1.45;margin-bottom:0;cursor:pointer}
+.st-f>label.st-mgrow>input{flex:0 0 16px;width:16px;height:16px;min-width:16px;margin:0;padding:0;box-sizing:border-box}
+.st-f>label.st-mgrow>span{flex:1 1 auto;min-width:0;text-align:left;overflow-wrap:anywhere;white-space:normal}
+</style>
 </head>
 <body>
 
@@ -5141,7 +5146,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.35.2';
+const DASHBOARD_BUILD_VERSION = 'V165.35.3';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -18349,7 +18354,7 @@ function stModal(sess){ var editing=!!sess; sess=sess||{id:uid('cs'),date:todayI
   var carryHtml=ST._carry.length?('<details class="st-det st-det-purple" open><summary>Carry Over Unfinished Items <span class="st-count">'+ST._carry.length+'</span></summary><div class="st-items">'+ST._carry.map(function(c,i){ var miss=!(c.text||'').trim(); return '<div class="st-carry-row"><label class="st-ck"><input type="checkbox" data-carry="'+i+'" checked><span class="st-carry-meta"><b>'+(miss?'<i>(missing legacy description — add one below)</i>':esc(c.text))+'</b><span class="st-carry-sub">'+esc(c.status)+' · from '+fmtDate(c.originDate)+(c.targetDate?(' · target '+fmtDate(c.targetDate)):'')+'</span></span></label><input class="st-in st-carry-in" data-carrytext="'+i+'" placeholder="'+(miss?'Add a description before carrying':'Edit description (optional)')+'" value="'+escAttr(c.text||'')+'"></div>'; }).join('')+'</div></details>'):'';
   ov.innerHTML='<div class="st-dlg"><div class="st-dlg-h"><h3>'+(editing?'Edit':'New')+' Coaching Session \u2014 '+esc(ST.cur)+'</h3><button class="st-x" onclick="ST_closeModal()">\u2715</button></div><div class="st-dlg-b">'+
     '<div class="st-f"><label>Coaching date</label><input type="date" id="st-m-date" value="'+escAttr(dr.date)+'" onchange="ST_dateChange()"></div>'+
-    '<div class="st-f"><label>Topic</label><div class="st-topiclist">'+topicsHTML(dr)+'</div></div>'+'<div class="st-f"><label class="st-ck"><input type="checkbox" id="st-m-mg" '+(ST._guideOn?'checked':'')+' onchange="ST_toggleGuide()"> Include Monthly Coaching Conversation Guide in this session</label></div>'+
+    '<div class="st-f"><label>Topic</label><div class="st-topiclist">'+topicsHTML(dr)+'</div></div>'+'<div class="st-f"><label class="st-mgrow"><input type="checkbox" id="st-m-mg" '+(ST._guideOn?'checked':'')+' onchange="ST_toggleGuide()"><span>Include Monthly Coaching Conversation Guide in this session</span></label></div>'+
     '<div id="st-m-guidewrap" style="'+(ST._guideOn?'':'display:none')+'"><details class="st-det" open><summary>Monthly Coaching Conversation Guide</summary><div class="st-items" id="st-m-monthly">'+monthlyHTML(dr)+'</div></details></div>'+
     '<div class="st-f"><label>Discussion summary</label><textarea id="st-m-summary" rows="3">'+esc(dr.summary||'')+'</textarea></div>'+
     '<div class="st-f"><label>Guidance</label><textarea id="st-m-fb" rows="3">'+esc(dr.guidance||'')+'</textarea></div>'+
