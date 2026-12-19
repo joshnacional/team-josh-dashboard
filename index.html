@@ -3920,6 +3920,36 @@ html[data-theme="dark"] .st-ai-badge{background:#2a1f52;color:#c9bdf0}
 .st-f>label.st-mgrow>input{flex:0 0 16px;width:16px;height:16px;min-width:16px;margin:0;padding:0;box-sizing:border-box}
 .st-f>label.st-mgrow>span{flex:1 1 auto;min-width:0;text-align:left;overflow-wrap:anywhere;white-space:normal}
 </style>
+<style id="ekx-v16535-4-css">
+#st-m-date{border:1px solid #C9B6F7;border-radius:8px}
+#st-m-date:focus{outline:none;border-color:#5D36FF;box-shadow:0 0 0 2px rgba(93,54,255,.14)}
+.st-dlg-b .st-f>label:not(.st-mgrow){font-size:12px;font-weight:800;letter-spacing:.2px;text-transform:none;color:#2E1F6B;margin-bottom:5px}
+html[data-theme="dark"] .st-dlg-b .st-f>label:not(.st-mgrow){color:#E7DEFF}
+.st-sec>label,.st-sec-h{font-size:12px;font-weight:800;letter-spacing:.2px;text-transform:none;color:#2E1F6B;margin-bottom:6px;display:block}
+html[data-theme="dark"] .st-sec>label,html[data-theme="dark"] .st-sec-h{color:#E7DEFF}
+.st-collapse{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s cubic-bezier(.33,1,.68,1)}
+.st-collapse.open{grid-template-rows:1fr}
+.st-collapse>.st-collapse-i{overflow:hidden;min-height:0;opacity:0;visibility:hidden;transition:opacity .24s ease,visibility 0s linear .34s}
+.st-collapse.open>.st-collapse-i{opacity:1;visibility:visible;transition:opacity .24s ease .06s,visibility 0s}
+@media (prefers-reduced-motion: reduce){.st-collapse,.st-collapse>.st-collapse-i{transition:none}}
+.st-coll{overflow:hidden}
+.st-coll-h{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:none;cursor:pointer;padding:10px 12px;font-weight:800;font-size:12px;color:#2E1F6B;background:linear-gradient(90deg,#F4F0FF,#EFE7FF);border-left:3px solid #5D36FF;font-family:inherit}
+html[data-theme="dark"] .st-coll-h{color:#E7DEFF;background:#241a47;border-left-color:#7E57FF}
+.st-coll-h::before{content:'\25B8';flex:none;opacity:.55;font-size:10px;transition:transform .3s ease}
+.st-coll.open>.st-coll-h::before{transform:rotate(90deg)}
+.st-coll-h .st-count{margin-left:auto}
+@media (prefers-reduced-motion: reduce){.st-coll-h::before{transition:none}}
+.st-det-hi{border:1px solid #BFE3CD;background:rgba(46,163,90,.05)}
+.st-det-hi>.st-coll-h{border-left-color:#2EA35A;background:linear-gradient(90deg,#EAF7F0,#E6F5ED);color:#1E6B3C}
+html[data-theme="dark"] .st-det-hi{border-color:#1f4a31;background:rgba(46,163,90,.08)}
+html[data-theme="dark"] .st-det-hi>.st-coll-h{background:#16301f;color:#8FE0AC}
+.st-det-op{border:1px solid #F0DCA6;background:rgba(230,168,23,.06)}
+.st-det-op>.st-coll-h{border-left-color:#E6A817;background:linear-gradient(90deg,#FFF6E6,#FDF0D6);color:#8A5B00}
+html[data-theme="dark"] .st-det-op{border-color:#4a3a14;background:rgba(230,168,23,.09)}
+html[data-theme="dark"] .st-det-op>.st-coll-h{background:#2e2410;color:#E8C578}
+.st-det-purple>.st-coll-h{border-left-color:#5D36FF}
+.st-mg-frame .st-collapse.open>.st-collapse-i .st-items{padding-top:8px}
+</style>
 </head>
 <body>
 
@@ -5146,7 +5176,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.35.3';
+const DASHBOARD_BUILD_VERSION = 'V165.35.4';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -18326,7 +18356,7 @@ function condHTML(sec,id,kind,v){ v=v||{};
   return ''; }
 function secMap(sec){ return sec==='h'?ST._draft.highlights:ST._draft.opportunities; }
 function itemRow(sec,def){ var id=def[0],label=def[1],kind=def[2]; var map=secMap(sec); var v=map[id]; var on=!!v; return '<div class="st-item" id="'+sec+'-row-'+id+'"><label class="st-ck"><input type="checkbox" '+(on?'checked':'')+' onchange="ST_toggle(\''+sec+'\',\''+id+'\',this.checked)"> '+esc(label)+'</label>'+(on&&kind?condHTML(sec,id,kind,v):'')+'</div>'; }
-function secHTML(sec,list,title){ var map=secMap(sec); var n=Object.keys(map).length; return '<details class="st-det '+(sec==='h'?'st-det-hi':'st-det-op')+'"'+(n?' open':'')+'><summary>'+title+' <span class="st-count">'+n+' selected</span></summary><div class="st-items">'+list.map(function(d){return itemRow(sec,d);}).join('')+'</div></details>'; }
+function secHTML(sec,list,title){ var map=secMap(sec); var n=Object.keys(map).length; return '<div class="st-det st-coll '+(sec==='h'?'st-det-hi':'st-det-op')+(n?' open':'')+'"><button type="button" class="st-coll-h" onclick="ST_coll(this)">'+title+' <span class="st-count">'+n+' selected</span></button><div class="st-collapse'+(n?' open':'')+'"><div class="st-collapse-i st-items">'+list.map(function(d){return itemRow(sec,d);}).join('')+'</div></div></div>'; }
 window.ST_toggle=function(sec,id,on){ var map=secMap(sec); if(on){ map[id]=map[id]||{}; /* mutual-exclusion for prof dims across H/O handled in ST_prof */ } else { delete map[id]; } var row=document.getElementById(sec+'-row-'+id); if(row){ var def=(sec==='h'?HILITE:OPP).filter(function(d){return d[0]===id;})[0]; row.outerHTML=itemRow(sec,def); } stCountRefresh(); };
 window.ST_cond=function(sec,id,field,val){ var map=secMap(sec); if(!map[id]) map[id]={}; map[id][field]=val; };
 window.ST_condArr=function(sec,id,field,tok,on){ var map=secMap(sec); if(!map[id]) map[id]={}; var arr=map[id][field]||[]; var i=arr.indexOf(tok); if(on&&i<0) arr.push(tok); if(!on&&i>=0) arr.splice(i,1); map[id][field]=arr; var row=document.getElementById(sec+'-row-'+id); if(row){ var def=(sec==='h'?HILITE:OPP).filter(function(d){return d[0]===id;})[0]; row.outerHTML=itemRow(sec,def); } };
@@ -18339,11 +18369,12 @@ function _otherRerender(sec,id){ var row=document.getElementById(sec+'-row-'+id)
 window.ST_otherAdd=function(sec,id){ var it=_stItems(secMap(sec),id); it.push(''); _otherRerender(sec,id); };
 window.ST_otherDel=function(sec,id,k){ var it=_stItems(secMap(sec),id); it.splice(k,1); if(!it.length) it.push(''); _otherRerender(sec,id); };
 window.ST_otherEdit=function(sec,id,k,val){ var it=_stItems(secMap(sec),id); it[k]=val; };
-function stCountRefresh(){ document.querySelectorAll('.st-det').forEach(function(d){ var s=d.querySelector('summary .st-count'); var items=d.querySelectorAll('.st-ck input:checked'); if(s) s.textContent=items.length+' selected'; }); }
+window.ST_coll=function(btn){ try{ var box=btn.closest('.st-coll'); if(!box) return; var open=!box.classList.contains('open'); box.classList.toggle('open',open); var col=box.querySelector('.st-collapse'); if(col) col.classList.toggle('open',open); }catch(e){} };
+function stCountRefresh(){ document.querySelectorAll('.st-det-hi,.st-det-op').forEach(function(d){ var s=d.querySelector('.st-coll-h .st-count'); var items=d.querySelectorAll('.st-ck input:checked'); if(s) s.textContent=items.length+' selected'; }); }
 function topicsHTML(dr){ return TOPICS.map(function(t){ var on=(dr.topics||[]).indexOf(t)>=0; return '<label class="st-topicrow"><input type="checkbox" class="st-topicck" '+(on?'checked':'')+' onchange="ST_topic(\''+escAttr(t)+'\',this.checked)"><span class="st-topictext">'+esc(t)+'</span></label>'; }).join('')+'<div id="st-topic-other" class="st-topicother" style="'+((dr.topics||[]).indexOf('Others')>=0?'':'display:none')+'"><input class="st-in" id="st-m-topicother" placeholder="Specify other topic(s)" value="'+escAttr(dr.topicOther||'')+'"></div>'; }
 window.ST_topic=function(t,on){ var dr=ST._draft; dr.topics=dr.topics||[]; var i=dr.topics.indexOf(t); if(on&&i<0) dr.topics.push(t); if(!on&&i>=0) dr.topics.splice(i,1); if(t==='Others'){ var o=document.getElementById('st-topic-other'); if(o) o.style.display=on?'':'none'; } };
 function monthlyHTML(dr){ var cyc=cycleFromDate(dr.date); var snap=(ST._editing && dr.monthly && dr.monthly.questions && dr.monthly.questions.length)?dr.monthly:null; var tpl=snap?{cycle:(snap.cycle||cyc),title:snap.title,questions:snap.questions.slice()}:templateFor(cyc); dr._tpl={cycle:(tpl.cycle||cyc),title:tpl.title,questions:tpl.questions.slice()}; var resp=dr.monthlyResp||[]; return '<div class="st-monthly-h">'+esc(tpl.title)+' <span class="st-count">'+(tpl.cycle||cyc)+'</span></div><div class="st-note">A reflective guide \u2014 responses are optional.</div>'+tpl.questions.map(function(q,i){ return '<div class="st-q"><label>'+(i+1)+'. '+esc(q)+'</label><textarea class="st-qta" data-qi="'+i+'" oninput="ST_grow(this)">'+esc(resp[i]||'')+'</textarea></div>'; }).join(''); }
-window.ST_toggleGuide=function(){ var cb=document.getElementById('st-m-mg'); var w=document.getElementById('st-m-guidewrap'); if(!cb) return; if(!cb.checked && ST._hadGuideResponses){ if(!confirm('This session has saved monthly reflection answers. Unchecking the guide will remove those answers from this session when you save. Continue?')){ cb.checked=true; return; } } if(w) w.style.display=cb.checked?'':'none'; };
+window.ST_toggleGuide=function(){ var cb=document.getElementById('st-m-mg'); var w=document.getElementById('st-m-guidewrap'); if(!cb) return; if(!cb.checked && ST._hadGuideResponses){ if(!confirm('This session has saved monthly reflection answers. Unchecking the guide will remove those answers from this session when you save. Continue?')){ cb.checked=true; return; } } if(w){ w.classList.toggle('open', cb.checked); } };
 window.ST_dateChange=function(){ var dr=ST._draft; var d=document.getElementById('st-m-date'); if(d) dr.date=d.value||dr.date; /* preserve any typed responses before re-render */ var box=document.getElementById('st-m-monthly'); if(box){ dr.monthlyResp=[]; box.querySelectorAll('textarea[data-qi]').forEach(function(ta){ dr.monthlyResp[+ta.getAttribute('data-qi')]=ta.value; }); box.innerHTML=monthlyHTML(dr); } };
 function actRow(a,i){ return '<div class="st-ai-edit" data-ai="'+i+'"><input class="st-ai-in" placeholder="Action item description (required)" value="'+escAttr(a.text||'')+'" oninput="ST_draftAct('+i+',\'text\',this.value)">'+(a.carried?'<span class="st-ai-carry">carried over</span>':'')+'<select onchange="ST_draftAct('+i+',\'status\',this.value)">'+AISTAT.map(function(x){return '<option'+(x===a.status?' selected':'')+'>'+x+'</option>';}).join('')+'</select><input type="date" value="'+escAttr(a.targetDate||'')+'" onchange="ST_draftAct('+i+',\'targetDate\',this.value)"><button class="st-mini danger" onclick="ST_delAction('+i+')">\u2715</button></div>'; }
 function stCarry(){ var d=ST.data[ST.cur]||{sessions:[]}; return stLogical(d.sessions).filter(function(e){return e.status!=='Completed';}).sort(function(a,b){return (a.originDate||'').localeCompare(b.originDate||'');}); }
@@ -18351,18 +18382,17 @@ function stModal(sess){ var editing=!!sess; sess=sess||{id:uid('cs'),date:todayI
   ST._draft=JSON.parse(JSON.stringify(sess)); ST._draft.highlights=ST._draft.highlights||{}; ST._draft.opportunities=ST._draft.opportunities||{}; ST._draft.topics=ST._draft.topics||[]; ST._draft.actions=ST._draft.actions||[]; ST._draft.attachments=ST._draft.attachments||[]; if(ST._draft.monthly && ST._draft.monthly.responses){ ST._draft.monthlyResp=(ST._draft.monthly.responses||[]).slice(); } else if(!Array.isArray(ST._draft.monthlyResp)){ ST._draft.monthlyResp=[]; }
   ST._editing=editing; ST._guideOn = !!(editing && ST._draft.monthly && ((ST._draft.monthly.questions&&ST._draft.monthly.questions.length) || (ST._draft.monthly.responses||[]).some(function(r){return r&&r.trim();}))); ST._hadGuideResponses = !!(editing && ST._draft.monthly && (ST._draft.monthly.responses||[]).some(function(r){return r&&r.trim();})); ST._newFiles=[]; ST._carry=editing?[]:stCarry();
   var dr=ST._draft; var ov=document.getElementById('st-modal'); if(!ov){ ov=document.createElement('div'); ov.id='st-modal'; ov.className='st-ov'; document.body.appendChild(ov); }
-  var carryHtml=ST._carry.length?('<details class="st-det st-det-purple" open><summary>Carry Over Unfinished Items <span class="st-count">'+ST._carry.length+'</span></summary><div class="st-items">'+ST._carry.map(function(c,i){ var miss=!(c.text||'').trim(); return '<div class="st-carry-row"><label class="st-ck"><input type="checkbox" data-carry="'+i+'" checked><span class="st-carry-meta"><b>'+(miss?'<i>(missing legacy description — add one below)</i>':esc(c.text))+'</b><span class="st-carry-sub">'+esc(c.status)+' · from '+fmtDate(c.originDate)+(c.targetDate?(' · target '+fmtDate(c.targetDate)):'')+'</span></span></label><input class="st-in st-carry-in" data-carrytext="'+i+'" placeholder="'+(miss?'Add a description before carrying':'Edit description (optional)')+'" value="'+escAttr(c.text||'')+'"></div>'; }).join('')+'</div></details>'):'';
+  var carryHtml=ST._carry.length?('<div class="st-det st-coll st-det-purple open"><button type="button" class="st-coll-h" onclick="ST_coll(this)">Carry Over Unfinished Items <span class="st-count">'+ST._carry.length+'</span></button><div class="st-collapse open"><div class="st-collapse-i st-items">'+ST._carry.map(function(c,i){ var miss=!(c.text||'').trim(); return '<div class="st-carry-row"><label class="st-ck"><input type="checkbox" data-carry="'+i+'" checked><span class="st-carry-meta"><b>'+(miss?'<i>(missing legacy description — add one below)</i>':esc(c.text))+'</b><span class="st-carry-sub">'+esc(c.status)+' · from '+fmtDate(c.originDate)+(c.targetDate?(' · target '+fmtDate(c.targetDate)):'')+'</span></span></label><input class="st-in st-carry-in" data-carrytext="'+i+'" placeholder="'+(miss?'Add a description before carrying':'Edit description (optional)')+'" value="'+escAttr(c.text||'')+'"></div>'; }).join('')+'</div></div></div>'):'';
   ov.innerHTML='<div class="st-dlg"><div class="st-dlg-h"><h3>'+(editing?'Edit':'New')+' Coaching Session \u2014 '+esc(ST.cur)+'</h3><button class="st-x" onclick="ST_closeModal()">\u2715</button></div><div class="st-dlg-b">'+
     '<div class="st-f"><label>Coaching date</label><input type="date" id="st-m-date" value="'+escAttr(dr.date)+'" onchange="ST_dateChange()"></div>'+
-    '<div class="st-f"><label>Topic</label><div class="st-topiclist">'+topicsHTML(dr)+'</div></div>'+'<div class="st-f"><label class="st-mgrow"><input type="checkbox" id="st-m-mg" '+(ST._guideOn?'checked':'')+' onchange="ST_toggleGuide()"><span>Include Monthly Coaching Conversation Guide in this session</span></label></div>'+
-    '<div id="st-m-guidewrap" style="'+(ST._guideOn?'':'display:none')+'"><details class="st-det" open><summary>Monthly Coaching Conversation Guide</summary><div class="st-items" id="st-m-monthly">'+monthlyHTML(dr)+'</div></details></div>'+
+    '<div class="st-f st-sec"><label>Topic</label><div class="st-topiclist">'+topicsHTML(dr)+'</div></div>'+'<div class="st-f st-sec st-mg-frame"><label class="st-mgrow"><input type="checkbox" id="st-m-mg" '+(ST._guideOn?'checked':'')+' onchange="ST_toggleGuide()"><span>Include Monthly Coaching Conversation Guide in this session</span></label><div id="st-m-guidewrap" class="st-collapse'+(ST._guideOn?' open':'')+'"><div class="st-collapse-i"><div class="st-items" id="st-m-monthly">'+monthlyHTML(dr)+'</div></div></div></div>'+
     '<div class="st-f"><label>Discussion summary</label><textarea id="st-m-summary" rows="3">'+esc(dr.summary||'')+'</textarea></div>'+
     '<div class="st-f"><label>Guidance</label><textarea id="st-m-fb" rows="3">'+esc(dr.guidance||'')+'</textarea></div>'+
     secHTML('h',HILITE,'Highlights')+
     secHTML('o',OPP,'Opportunities for Growth')+
     '<div class="st-f st-sec"><label>Action items</label><div id="st-m-actions">'+(dr.actions||[]).map(actRow).join('')+'</div><button class="st-btn sm" onclick="ST_addAction()">+ Add action item</button></div>'+
     carryHtml+
-    '<div class="st-row"><div class="st-f"><label>Follow-up commitments</label><input id="st-m-fu" value="'+escAttr(dr.followUp||'')+'"></div><div class="st-f"><label>Follow-up date</label><input type="date" id="st-m-fud" value="'+escAttr(dr.followUpDate||'')+'"></div></div>'+
+    '<div class="st-sec st-fu-frame"><div class="st-sec-h">Follow-up</div><div class="st-row"><div class="st-f"><label>Follow-up commitments</label><input id="st-m-fu" value="'+escAttr(dr.followUp||'')+'"></div><div class="st-f"><label>Follow-up date</label><input type="date" id="st-m-fud" value="'+escAttr(dr.followUpDate||'')+'"></div></div></div>'+
     '<div class="st-f st-sec"><label>Scorecard attachments</label><input type="file" id="st-m-file" accept="image/*" multiple onchange="ST_pickFiles(event)"><div class="st-att-pending" id="st-att-pending"></div><div class="st-att-exist" id="st-att-exist"></div></div>'+
     '</div><div class="st-dlg-f"><span id="st-m-msg" class="st-m-msg"></span><button class="st-btn" onclick="ST_closeModal()">Cancel</button><button class="st-btn st-primary" id="st-m-save" onclick="ST_saveSession()">Save session</button></div></div>';
   ov.classList.add('open'); stExistAtt(); document.addEventListener('keydown',ST._esc=function(e){ if(e.key==='Escape') ST_closeModal(); });
