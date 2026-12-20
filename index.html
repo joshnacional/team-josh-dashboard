@@ -4082,6 +4082,33 @@ html[data-theme="dark"] .lp-ac-chip{background:#241a47;border-color:#3d2e6b}
 .adopt-state-d{font-size:11.5px;color:#9B8FC0;max-width:360px;line-height:1.5}
 
 </style>
+<style id="ekx-v16536-2-css">
+/* V165.36.2 — Year button icon spacing, csat loading spinner, send-confirm modal */
+.lp-yearbtn{display:inline-flex;align-items:center;gap:6px;min-width:104px;white-space:nowrap;vertical-align:middle}
+.csat-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px 10px;animation:adoptFade .25s ease}
+.csat-spin{width:26px;height:26px;border:3px solid rgba(138,111,208,.25);border-top-color:#8A6FD0;border-radius:50%;animation:adoptSpin .8s linear infinite}
+.csat-loading .csat-empty{padding:0}
+@media (prefers-reduced-motion: reduce){.csat-spin{animation:none}.csat-loading{animation:none}}
+/* Send confirmation modal (reuses shared .st-ov/.st-dlg iOS transition) */
+.tj-cf-ov{align-items:center!important}
+.tj-cf-dlg{width:440px!important;max-width:92vw!important;padding:0;overflow:hidden}
+.tj-cf-h{font-size:14px;font-weight:800;color:#2E1F6B;padding:16px 20px 8px;letter-spacing:.2px}
+html[data-theme="dark"] .tj-cf-h{color:#E7DEFF}
+.tj-cf-body{padding:0 20px 14px;font-size:12.5px;line-height:1.55;color:var(--ct,#3b3357)}
+.tj-cf-body p{margin:0 0 9px}
+.tj-cf-body p:last-child{margin-bottom:0;font-weight:700;color:#2E1F6B}
+html[data-theme="dark"] .tj-cf-body p:last-child{color:#E7DEFF}
+.tj-cf-foot{display:flex;justify-content:flex-end;gap:10px;padding:12px 20px 18px;border-top:1px solid #EDE6FF;background:rgba(93,54,255,.03)}
+html[data-theme="dark"] .tj-cf-foot{border-top-color:#3d2e6b;background:rgba(126,87,255,.06)}
+.tj-cf-btn{font-size:12px;font-weight:700;border-radius:9px;padding:8px 18px;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s,filter .15s}
+.tj-cf-cancel{background:transparent;border:1px solid #D7CBF5;color:#5D36FF}
+.tj-cf-cancel:hover{background:rgba(93,54,255,.08)}
+html[data-theme="dark"] .tj-cf-cancel{border-color:#4a3a7e;color:#C9BDF0}
+.tj-cf-proceed{background:#5D36FF;border:1px solid #5D36FF;color:#fff}
+.tj-cf-proceed:hover{filter:brightness(1.08)}
+.tj-cf-proceed:disabled{opacity:.6;cursor:default;filter:none}
+
+</style>
 </head>
 <body>
 
@@ -4162,14 +4189,14 @@ html[data-theme="dark"] .lp-ac-chip{background:#241a47;border-color:#3d2e6b}
     <!-- v89: iOS-inspired compact icon toolbar -->
     <div class="hdr-toolbar" id="hdr-toolbar">
       <button class="tb-icon-btn" id="btnTeams"
-              onclick="teamsDashboard()" data-tip="MS Teams Dashboard">
+              onclick="tjConfirmSend('teams')" data-tip="MS Teams Dashboard">
         <svg viewBox="0 0 24 24">
           <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M3 5 a2 2 0 0 1 2-2 h7 a2 2 0 0 1 2 2 v4 a2 2 0 0 1-2 2 h-4 l-3 3 v-3 a2 2 0 0 1-2-2 z"/>
           <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M10 10 a2 2 0 0 1 2-2 h7 a2 2 0 0 1 2 2 v4 a2 2 0 0 1-2 2 h-2 l-3 3 v-3 h-2 a2 2 0 0 1-2-2 z"/>
         </svg>
       </button>
       <button class="tb-icon-btn" id="btnEmail"
-              onclick="emailDashboard()" data-tip="Email Dashboard">
+              onclick="tjConfirmSend('email')" data-tip="Email Dashboard">
         <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
       </button>
       <button class="tb-icon-btn" id="btnFullscreen"
@@ -5308,7 +5335,7 @@ const SIGNIN_BG_FILE_NAME = 'SignIn_Page.jpg';
 const XMAS_SIGNIN_BG      = 'Christmas_SignIn_Page.jpg';   /* v161: seasonal sign-in background */
 /* v162: single source of truth for the displayed dashboard build version (no longer Config B6).
    EKX updates this on every new canonical build. Convention: V162 major, V162.1 minor, etc. */
-const DASHBOARD_BUILD_VERSION = 'V165.36.1';
+const DASHBOARD_BUILD_VERSION = 'V165.36.2';
 const THUMB_FILE_NAME     = 'thumb.png';
 const GRAPH_SCOPES    = ['Files.ReadWrite.All', 'Mail.ReadWrite', 'Mail.Send', 'ChatMessage.Send'];
 /* v112: Team Josh 3.0 Microsoft Teams group chat ID — non-UI configuration
@@ -17712,7 +17739,7 @@ window.csatOpenReports=async function(){
   csatBuild(); var ov=document.getElementById('csat-dlg-ov'); if(!ov) return;
   var tl=document.getElementById('csat-tlbadge'); if(tl) tl.style.display=csatIsJosh()?'':'none';
   void ov.offsetWidth; ov.classList.add('open');
-  var box=document.getElementById('csat-reports'); if(box) box.innerHTML='<div class="csat-empty">Loading team reports\u2026</div>';
+  var box=document.getElementById('csat-reports'); if(box) box.innerHTML='<div class="csat-loading"><span class="csat-spin"></span><div class="csat-empty">Loading team reports\u2026</div></div>';
   try{ var token=await getToken(); _csatStore=await csatRead(token); }catch(e){ if(box) box.innerHTML='<div class="csat-empty">Could not load reports. '+csatEsc(e&&e.message||'')+'</div>'; return; }
   csatRenderReports();
 };
@@ -18840,6 +18867,42 @@ window.lpEnhSetup=function(){ if(document.getElementById('lp-filterbar')) return
   if(legend){ var fb=document.createElement('div'); fb.id='lp-filterbar'; fb.className='lp-filterbar'; fb.innerHTML=lpFilterBarHTML(); legend.parentNode.insertBefore(fb, legend); }
   if(ms){ var av=document.createElement('div'); av.id='lp-availpanel'; av.className='lp-availpanel'; ms.parentNode.insertBefore(av, ms.nextSibling); }
   if(wrap && !document.getElementById('lp-year')){ var yc=document.createElement('div'); yc.id='lp-year'; yc.className='lp-year'; yc.style.display='none'; wrap.parentNode.insertBefore(yc, wrap.nextSibling); }
+};
+})();
+
+</script>
+<script id="ekx-v16536-2-confirm">
+/* V165.36.2 — confirmation gate for toolbar screenshot sends (Teams / Email). Classic script. */
+(function(){
+'use strict';
+var _tjCfKind=null, _tjCfTrigger=null, _tjCfEsc=null;
+function build(){ if(document.getElementById('tj-confirm-ov')) return;
+  var ov=document.createElement('div'); ov.className='st-ov tj-cf-ov'; ov.id='tj-confirm-ov';
+  ov.innerHTML='<div class="st-dlg tj-cf-dlg" role="dialog" aria-modal="true" aria-labelledby="tj-cf-title">'+
+    '<div class="tj-cf-h" id="tj-cf-title">Confirm</div>'+
+    '<div class="tj-cf-body" id="tj-cf-msg"></div>'+
+    '<div class="tj-cf-foot"><button type="button" class="tj-cf-btn tj-cf-cancel" id="tj-cf-cancel">Cancel</button>'+
+    '<button type="button" class="tj-cf-btn tj-cf-proceed" id="tj-cf-proceed">Yes, Proceed</button></div></div>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click', function(ev){ if(ev.target===ov) tjCfClose(); });
+  document.getElementById('tj-cf-cancel').addEventListener('click', tjCfClose);
+  document.getElementById('tj-cf-proceed').addEventListener('click', tjCfProceed);
+}
+function tjCfClose(){ var ov=document.getElementById('tj-confirm-ov'); if(ov) ov.classList.remove('open'); if(_tjCfEsc){ document.removeEventListener('keydown',_tjCfEsc); _tjCfEsc=null; } _tjCfKind=null; try{ if(_tjCfTrigger&&_tjCfTrigger.focus) _tjCfTrigger.focus(); }catch(e){} }
+function tjCfProceed(){ var pb=document.getElementById('tj-cf-proceed'); if(!pb||pb.disabled) return; var old=pb.textContent; pb.disabled=true; pb.textContent='Working\u2026'; var k=_tjCfKind;
+  try{ if(k==='teams'){ if(typeof teamsDashboard==='function') teamsDashboard(); } else if(k==='email'){ if(typeof emailDashboard==='function') emailDashboard(); } }
+  catch(e){ if(typeof showToast==='function') showToast('Could not start sending: '+(e&&e.message||'error')); }
+  finally{ tjCfClose(); setTimeout(function(){ if(pb){ pb.disabled=false; pb.textContent=old; } }, 500); }
+}
+window.tjConfirmSend=function(kind){ build(); var ov=document.getElementById('tj-confirm-ov'); if(!ov) return; _tjCfKind=kind; _tjCfTrigger=document.activeElement;
+  var t=document.getElementById('tj-cf-title'), m=document.getElementById('tj-cf-msg');
+  if(kind==='teams'){ if(t)t.textContent='Send to MS Teams'; if(m)m.innerHTML='<p>You\u2019re about to capture a screenshot of the current dashboard and send it to the <b>Team Josh Group Chat</b>. The screenshot may contain information currently visible on your dashboard.</p><p>Do you want to proceed?</p>'; }
+  else { if(t)t.textContent='Send via Email'; if(m)m.innerHTML='<p>You\u2019re about to capture a screenshot of the current dashboard and send it to the <b>Team Josh Distribution List</b> via email.</p><p>Do you want to proceed?</p>'; }
+  var pb=document.getElementById('tj-cf-proceed'); if(pb){ pb.disabled=false; pb.textContent='Yes, Proceed'; }
+  _tjCfEsc=function(e){ if(e.key==='Escape'||e.keyCode===27){ tjCfClose(); } };
+  document.addEventListener('keydown', _tjCfEsc);
+  void ov.offsetWidth; ov.classList.add('open');
+  try{ if(pb) pb.focus(); }catch(e){}
 };
 })();
 
